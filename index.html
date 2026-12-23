@@ -160,6 +160,8 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 .listenWrap{display:flex;flex-direction:column;gap:13px;flex:1}
 .listenBtn{font-size:23px;padding:21px 16px;background:linear-gradient(135deg,#fbbf24,#f97316);color:#431407;box-shadow:0 12px 26px #f9731655}
 .listenWrap .acard{min-height:104px}
+.listenWrap .picard{min-height:118px}
+.listenWrap .picard .pic{font-size:52px}
 .cumleWrap{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}
 .slots{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;align-items:center;padding:18px 10px;background:#ffffff1c;border:2px solid #ffffff33;border-radius:20px;min-height:82px}
 .slot{flex:1;min-width:29px;max-width:43px;height:50px;border-radius:12px;border:3px dashed #ffffff77;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:950;color:#fff;background:#0f172a66}
@@ -201,6 +203,19 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 .storyTr{font-size:18px;font-weight:750;line-height:1.4;color:#fde68a;margin-top:7px}
 .storyBtns{display:flex;gap:8px;margin-top:12px}
 .storyBtns button{flex:1;padding:11px 6px;font-size:14px}
+.aboutCard{background:linear-gradient(160deg,#ffffff14,#ffffff08);border:1px solid #ffffff2e;border-radius:20px;padding:18px 16px;text-align:left}
+.aboutCard h2{margin:0 0 10px;font-size:20px;text-align:center}
+.aboutCard p{margin:0 0 12px;line-height:1.55;font-size:15px;opacity:.95}
+.aboutCard p:last-child{margin-bottom:0}
+.aboutCard b{color:#ffd84d}
+.shareCard{background:linear-gradient(150deg,#1d4ed8,#7c3aed 55%,#dc2626);border:2px solid #ffd84d;border-radius:24px;padding:20px 16px;text-align:center;box-shadow:0 16px 34px #0009}
+.shareBrand{font-weight:900;letter-spacing:1px;font-size:15px;text-transform:uppercase;opacity:.95}
+.shareTitle{font-size:25px;font-weight:900;line-height:1.25;margin-top:10px}
+.shareScore{font-size:21px;font-weight:800;margin-top:10px;background:#00000038;border-radius:14px;padding:10px 8px;line-height:1.4}
+.shareQuote{font-style:italic;line-height:1.5;margin:14px 2px 6px;font-size:16px}
+.shareInvite{line-height:1.5;margin:6px 2px 14px;font-size:15px;opacity:.96}
+.shareBtn{background:linear-gradient(135deg,#ffd84d,#f59e0b);color:#431407;font-size:18px;box-shadow:0 10px 22px #0007}
+.shareHint{font-size:13px;opacity:.9;line-height:1.45;margin:10px 2px 0}
 </style>
 </head>
 <body>
@@ -223,6 +238,11 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <button onclick="saveName()">Continuer / Devam et</button>
     <p id="nameErr" class="muted center"></p>
   </div>
+  <div class="aboutCard">
+    <h2>ℹ️ À propos / Hakkımızda</h2>
+    <p>🇫🇷 <b>Parle Türkçe</b> rapproche les francophones et les turcophones autour d'un jeu simple et joyeux. Notre objectif : apprendre les mots du quotidien en jouant, écouter la prononciation, découvrir l'autre culture et créer de vrais échanges entre les deux langues. Notre vision : faire de chaque partie un petit pont entre la France et la Turquie, où l'on apprend sans peur de se tromper et où chaque mot rapproche les personnes.</p>
+    <p>🇹🇷 <b>Parle Türkçe</b>, Fransızca ve Türkçe konuşanları basit ve eğlenceli bir oyunda buluşturur. Amacımız: günlük kelimeleri oynayarak öğretmek, telaffuzu duyurmak, diğer kültürü tanıtmak ve iki dil arasında gerçek bir bağ kurmak. Vizyonumuz: her oyunu Fransa ile Türkiye arasında küçük bir köprü yapmak; hata yapmaktan korkmadan öğrenilen, her kelimenin insanları birbirine yaklaştırdığı bir alan oluşturmak.</p>
+  </div>
 </section>
 
 <section id="scrMode" class="screen">
@@ -236,6 +256,8 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <small>Trouve le mot manquant avec les lettres / Eksik kelimeyi harflerle bul</small></button>
   <button class="modeBtn" onclick="enterMode('dinle')">🔊 Parle Écoute / Parle Dinle ve Bul
     <small>Écoute le français et choisis le sens / Fransızcayı dinle, anlamını seç</small></button>
+  <button class="modeBtn" onclick="enterMode('dinresim')">🔊🖼️ Parle Écoute Image / Parle Dinle ve Resim Bul
+    <small>Écoute le français et trouve la bonne image / Fransızcayı dinle, doğru resmi bul</small></button>
   <button class="modeBtn" onclick="enterMode('resim')">🖼️ Parle Image / Parle Yazıdan Resim Bul
     <small>Lis et trouve la bonne image / Yazıyı oku, doğru resmi bul</small></button>
   <button class="modeBtn" onclick="openStory()">📖 Parle Histoire / Parle Hikaye Alanı
@@ -245,7 +267,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 <section id="scrStory" class="screen">
   <div class="row">
     <button class="btn2 leave" onclick="show('scrMode')">← Retour / Geri</button>
-    <span class="pill">v26</span>
+    <span class="pill">v29</span>
   </div>
   <h1 style="font-size:31px">📖 Histoire / Hikaye</h1>
   <p class="sub">Le français et le turc ensemble, phrase par phrase<br>Fransızca ve Türkçesi birlikte, cümle cümle</p>
@@ -268,7 +290,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <span id="conn" class="pill" style="cursor:pointer" onclick="enterMode(mode)">…</span>
   </div>
   <div id="connErr" class="muted center"></div>
-  <div class="muted center">v26</div>
+  <div class="muted center">v29</div>
   <h1 id="lobbyTitle" style="font-size:27px;margin:2px 0"></h1>
   <div class="card">
     <h2>Catégorie / Kategori</h2>
@@ -343,6 +365,16 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
   <div class="card center">
     <div class="big" id="resultText"></div>
     <div class="big" id="resultScore" style="margin-top:14px"></div>
+  </div>
+  <div class="shareCard" id="shareCard">
+    <div class="shareBrand">🇫🇷 Parle Türkçe 🇹🇷</div>
+    <div class="shareTitle" id="shareTitle"></div>
+    <div class="shareScore" id="shareScore"></div>
+    <p class="shareQuote" id="shareQuote"></p>
+    <p class="shareInvite" id="shareInvite"></p>
+    <button class="shareBtn" id="shareBtn" onclick="shareResult()">📣 Partager / Paylaş</button>
+    <p class="shareHint">En touchant Partager, l'image de ton score se prépare toute seule et les applications de partage s'ouvrent : Instagram, WhatsApp… / Paylaşa basınca skor resmin kendiliğinden hazırlanır, Instagram, WhatsApp gibi paylaşım alanları açılır 📲</p>
+    <p class="shareHint" id="shareMsg"></p>
   </div>
   <button onclick="backLobby()">Retour au salon / Lobiye dön</button>
   <button class="btn2" onclick="backMode()">Changer de jeu / Oyunu değiştir</button>
@@ -432,7 +464,7 @@ function paintChips(){
   document.querySelectorAll("#catChips .chip").forEach(b=>b.classList.toggle("sel",+b.dataset.cat===category));
   document.querySelectorAll("#diffChips .chip").forEach(b=>b.classList.toggle("sel",b.dataset.diff===difficulty));
 }
-const MODE_TITLES={dart:"🎯 Parle Dart",kelime:"🔎 Parle Chasse aux Mots / Parle Kelime Avı",cumle:"✏️ Parle Complète / Parle Cümleyi Tamamla",dinle:"🔊 Parle Écoute / Parle Dinle ve Bul",resim:"🖼️ Parle Image / Parle Yazıdan Resim Bul",hikayeFr:"📖 Parle Histoire / Parle Hikaye Çevir",hikayeTr:"📚 Parle Histoire / Parle Hikaye Çevir"};
+const MODE_TITLES={dart:"🎯 Parle Dart",kelime:"🔎 Parle Chasse aux Mots / Parle Kelime Avı",cumle:"✏️ Parle Complète / Parle Cümleyi Tamamla",dinle:"🔊 Parle Écoute / Parle Dinle ve Bul",dinresim:"🔊🖼️ Parle Écoute Image / Parle Dinle ve Resim Bul",resim:"🖼️ Parle Image / Parle Yazıdan Resim Bul",hikayeFr:"📖 Parle Histoire / Parle Hikaye Çevir",hikayeTr:"📚 Parle Histoire / Parle Hikaye Çevir"};
 async function enterMode(m){
   mode=m;sentInvite=null;match=null;curStatus="lobby";paintChips();
   $("lobbyTitle").textContent=MODE_TITLES[m]||m;
@@ -650,12 +682,12 @@ function renderQuestion(){
     $("qPron").textContent=pronFor();
     $("speakBtn").classList.add("hidden");
     $("gameStatus").textContent=match.mode==="hikayeFr"?"Traduis en turc / Türkçeye çevir":"Traduis en français / Fransızcaya çevir";
-  }else if(match.mode==="dinle"){
+  }else if(match.mode==="dinle"||match.mode==="dinresim"){
     $("qAsk").textContent="Écoute et trouve / Dinle ve bul";
     $("qWord").textContent="🔊 ?";
     $("qPron").textContent="Touche le bouton pour écouter / Dinlemek için düğmeye bas";
     $("speakBtn").classList.add("hidden");
-    $("gameStatus").textContent="Écoute et choisis / Dinle ve seç";
+    $("gameStatus").textContent=match.mode==="dinresim"?"Écoute et trouve la bonne image / Dinle ve doğru resmi bul":"Écoute et choisis / Dinle ve seç";
   }else{
     $("qAsk").textContent="Que veut dire ceci ? / Bu ne demek?";
     $("qWord").textContent=promptText(it);
@@ -668,6 +700,9 @@ function renderQuestion(){
     $("playArea").className="boardWrap";
     const nums=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5].map((n,i)=>{const a=(-90+i*18)*Math.PI/180;return '<span class="num" style="left:'+(50+45.5*Math.cos(a))+'%;top:'+(50+45.5*Math.sin(a))+'%">'+n+'</span>';}).join("");
     $("playArea").innerHTML='<div class="board" id="board"><div class="wires"></div><div class="ring ringOuter"></div><div class="ring ringInner"></div><div class="bull"></div>'+nums+labels.map((t,i)=>'<button class="target t'+i+'" onclick="choose('+i+')"><span class="letter">'+'ABCD'[i]+'</span><span>'+esc(t)+'</span></button>').join("")+'</div>';
+  }else if(match.mode==="dinresim"){
+    $("playArea").className="listenWrap";
+    $("playArea").innerHTML='<button class="listenBtn" id="listenBtn" onclick="speakWord()">🔊 Écouter / Dinle</button><div class="cards">'+match.opts.map((oi,i)=>'<button class="picard" onclick="choose('+i+')"><span class="letter">'+'ABCD'[i]+'</span><span class="pic">'+EMOJI[match.category][oi]+'</span></button>').join("")+'</div>';
   }else if(match.mode==="resim"){
     $("playArea").className="cards";
     $("playArea").innerHTML=match.opts.map((oi,i)=>'<button class="picard" onclick="choose('+i+')"><span class="letter">'+'ABCD'[i]+'</span><span class="pic">'+EMOJI[match.category][oi]+'</span></button>').join("");
@@ -727,7 +762,7 @@ async function choose(i,text){
 }
 function paintChoices(){
   if(match.mode==="cumle"){renderCumle();return;}
-  const els=document.querySelectorAll(match.mode==="dart"?".target":match.mode==="resim"?".picard":".acard");
+  const els=document.querySelectorAll(match.mode==="dart"?".target":(match.mode==="resim"||match.mode==="dinresim")?".picard":".acard");
   els.forEach((el,i)=>{
     el.classList.toggle("sel",i===match.myChoice&&!match.revealed);
     if(match.revealed){
@@ -881,6 +916,7 @@ function opponentLeft(){
   clearInterval(matchPoll);clearInterval(timerInt);
   $("resultText").textContent="L'adversaire est parti / Rakip ayrıldı";
   $("resultScore").textContent=match?match.scores[0]+" — "+match.scores[1]:"";
+  $("shareCard").classList.add("hidden");
   match=null;curStatus="lobby";show("scrResult");
 }
 async function recordStats(a,b){
@@ -893,11 +929,146 @@ async function recordStats(a,b){
     await fb("players/"+me+"/stats","PUT",st);
   }catch(e){}
 }
+let lastShareText="",lastShareData=null,lastShareBtn="";
+function gameLink(){
+  try{if(typeof location!=="undefined"&&/^https?:$/.test(location.protocol))return location.origin+location.pathname;}catch(e){}
+  return "https://ferhatmelanie-del.github.io/parle-t%C3%BCrkce-oyun/";
+}
+function buildShare(a,b){
+  const modeTitle=MODE_TITLES[match.mode]||"Parle Türkçe";
+  const quotes=[
+    ["Chaque mot est un petit pont entre deux cultures.","Her kelime, iki kültür arasında küçük bir köprüdür."],
+    ["On apprend mieux en jouant.","En güzel öğrenme, oynarken olur."],
+    ["Une langue de plus, un monde de plus.","Bir dil daha, bir dünya daha."],
+    ["Le courage de parler est déjà une victoire.","Konuşmaya cesaret etmek zaten bir zaferdir."]
+  ];
+  const q=quotes[(a*3+b)%quotes.length];
+  const scoreLine=flag(myOrigin)+fullName()+" "+a+" — "+b+" "+(flag(match.oppOrigin)||"🤖 ")+match.oppName;
+  let headline,title,invite,btn,titleFr,titleTr;
+  if(a>b){
+    headline="🏆 J'ai gagné sur Parle Türkçe ! / Parle Türkçe'de kazandım!";
+    title="🏆 Champion du jour / Günün şampiyonu<br>"+esc(fullName());
+    invite="Partage ta victoire et défie tes amis ! / Zaferini paylaş, arkadaşlarına meydan oku!";
+    btn="📣 Partager ma victoire / Zaferimi paylaş";
+    titleFr="🏆 Champion du jour";titleTr="Günün Şampiyonu";
+  }else if(a<b){
+    headline="💪 Je reviendrai plus fort sur Parle Türkçe ! / Parle Türkçe'de daha güçlü döneceğim!";
+    title="💪 Plus fort la prochaine fois / Bir dahaki sefere daha güçlü";
+    invite="Partage et demande ta revanche ! / Paylaş ve rövanşını iste!";
+    btn="📣 Demander ma revanche / Rövanşımı iste";
+    titleFr="💪 Plus fort la prochaine fois";titleTr="Bir dahaki sefere daha güçlü";
+  }else{
+    headline="🤝 Beau match sur Parle Türkçe ! / Parle Türkçe'de güzel maçtı!";
+    title="🤝 Beau match ! / Güzel maçtı!";
+    invite="Partage ce beau match et invite tes amis ! / Bu güzel maçı paylaş, arkadaşlarını davet et!";
+    btn="📣 Partager mon résultat / Sonucumu paylaş";
+    titleFr="🤝 Beau match !";titleTr="Güzel maçtı!";
+  }
+  $("shareCard").classList.remove("hidden");
+  $("shareTitle").innerHTML=title;
+  $("shareScore").textContent=scoreLine+"\n🎮 "+modeTitle;
+  $("shareScore").style.whiteSpace="pre-line";
+  $("shareQuote").innerHTML="“"+esc(q[0])+"”<br>“"+esc(q[1])+"”";
+  $("shareInvite").textContent=invite;
+  $("shareBtn").textContent=btn;lastShareBtn=btn;
+  lastShareData={a:a,b:b,modeTitle:modeTitle,q:q,titleFr:titleFr,titleTr:titleTr,name:fullName(),origin:myOrigin,oppName:match.oppName,oppOrigin:match.oppOrigin};
+  $("shareMsg").textContent="";
+  lastShareText=[headline,scoreLine,"🎮 "+modeTitle+" • "+a+" points / puan","“"+q[0]+"”","“"+q[1]+"”","Viens jouer avec moi en français et en turc ! / Sen de gel, Fransızca-Türkçe kapışalım! 👇",gameLink(),"#ParleTurkce #Francais #Turc #Fransizca #Turkce"].join("\n");
+}
+function rrPath(x,cx,cy,w,h,r){
+  x.beginPath();
+  x.moveTo(cx+r,cy);x.lineTo(cx+w-r,cy);x.arcTo(cx+w,cy,cx+w,cy+r,r);
+  x.lineTo(cx+w,cy+h-r);x.arcTo(cx+w,cy+h,cx+w-r,cy+h,r);
+  x.lineTo(cx+r,cy+h);x.arcTo(cx,cy+h,cx,cy+h-r,r);
+  x.lineTo(cx,cy+r);x.arcTo(cx,cy,cx+r,cy,r);x.closePath();
+}
+function wrapLines(x,text,maxW){
+  const words=String(text).split(" "),lines=[];let line="";
+  for(const w of words){
+    const t=line?line+" "+w:w;
+    if(x.measureText(t).width>maxW&&line){lines.push(line);line=w;}else line=t;
+  }
+  if(line)lines.push(line);
+  return lines;
+}
+function fitFont(x,text,weight,size,maxW){
+  let s=size;
+  x.font=weight+" "+s+"px Arial, sans-serif";
+  while(x.measureText(text).width>maxW&&s>34){s-=4;x.font=weight+" "+s+"px Arial, sans-serif";}
+  return s;
+}
+async function makeShareImage(){
+  const d=lastShareData;if(!d)return null;
+  const cv=document.createElement("canvas");cv.width=1080;cv.height=1350;
+  const x=cv.getContext("2d");if(!x)return null;
+  const g=x.createLinearGradient(0,0,1080,1350);
+  g.addColorStop(0,"#1d4ed8");g.addColorStop(.55,"#7c3aed");g.addColorStop(1,"#dc2626");
+  x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  x.fillStyle="rgba(255,255,255,.10)";
+  [[120,180,150],[980,320,190],[140,1180,170],[960,1220,130]].forEach(c=>{x.beginPath();x.arc(c[0],c[1],c[2],0,7);x.fill();});
+  x.strokeStyle="#ffd84d";x.lineWidth=10;rrPath(x,36,36,1008,1278,48);x.stroke();
+  x.textAlign="center";x.fillStyle="#ffffff";
+  x.font="900 56px Arial, sans-serif";
+  x.fillText("🇫🇷 PARLE TÜRKÇE 🇹🇷",540,150);
+  let y=275;
+  fitFont(x,d.titleFr,"900",74,920);x.fillText(d.titleFr,540,y);y+=82;
+  fitFont(x,d.titleTr,"900",66,920);x.fillStyle="#ffd84d";x.fillText(d.titleTr,540,y);y+=118;
+  x.fillStyle="#ffffff";
+  fitFont(x,flag(d.origin)+d.name,"900",86,920);
+  x.fillText(flag(d.origin)+d.name,540,y);y+=150;
+  x.font="900 170px Arial, sans-serif";
+  x.fillText(d.a+" — "+d.b,540,y);y+=78;
+  x.font="700 50px Arial, sans-serif";
+  const opp="Adversaire / Rakip : "+(flag(d.oppOrigin)||"🤖 ")+d.oppName;
+  fitFont(x,opp,"700",50,920);x.fillText(opp,540,y);y+=92;
+  fitFont(x,"🎮 "+d.modeTitle,"800",48,920);
+  x.fillText("🎮 "+d.modeTitle,540,y);y+=86;
+  x.fillStyle="#ffe9a8";
+  fitFont(x,"“"+d.q[0]+"”","italic 700",44,900);x.fillText("“"+d.q[0]+"”",540,y);y+=62;
+  fitFont(x,"“"+d.q[1]+"”","italic 700",44,900);x.fillText("“"+d.q[1]+"”",540,y);y+=96;
+  x.fillStyle="#ffffff";
+  fitFont(x,"Viens jouer avec moi ! / Sen de gel, kapışalım!","900",48,920);
+  x.fillText("Viens jouer avec moi ! / Sen de gel, kapışalım!",540,y);y+=60;
+  x.font="700 38px Arial, sans-serif";x.fillStyle="#ffd84d";
+  x.fillText("#ParleTurkce",540,1272);
+  const blob=await new Promise(res=>{try{cv.toBlob(res,"image/png");}catch(e){res(null);}});
+  if(!blob)return null;
+  try{return new File([blob],"parle-turkce-skor.png",{type:"image/png"});}catch(e){return blob;}
+}
+async function shareResult(){
+  if(!lastShareText)return;
+  const btn=$("shareBtn");
+  btn.disabled=true;btn.textContent="⏳ Préparation / Hazırlanıyor…";
+  try{
+    let file=null;
+    try{file=await makeShareImage();}catch(e){}
+    if(file&&typeof navigator!=="undefined"&&navigator.canShare&&navigator.canShare({files:[file]})){
+      await navigator.share({files:[file],title:"Parle Türkçe",text:lastShareText});
+      return;
+    }
+    if(typeof navigator!=="undefined"&&navigator.share){
+      await navigator.share({title:"Parle Türkçe",text:lastShareText});
+      return;
+    }
+    if(file){
+      const url=URL.createObjectURL(file);
+      const a=document.createElement("a");a.href=url;a.download="parle-turkce-skor.png";
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),4000);
+      $("shareMsg").textContent="✅ Image téléchargée / Resim indirildi, Instagram'da paylaşabilirsin";
+    }
+  }catch(e){
+    if(!(e&&e.name==="AbortError"))$("shareMsg").textContent="⚠️ Réessaie / Bir daha dene";
+  }finally{
+    btn.disabled=false;btn.textContent=lastShareBtn||"📣 Partager / Paylaş";
+  }
+}
 function showResult(){
   clearInterval(matchPoll);clearInterval(timerInt);
   const a=match.scores[0],b=match.scores[1];
   $("resultText").textContent=a>b?"🏆 Tu as gagné ! / Kazandın!":a<b?"🏆 "+match.oppName+" a gagné / kazandı":"🤝 Égalité / Berabere";
   $("resultScore").textContent=flag(myOrigin)+fullName()+" "+a+" — "+b+" "+flag(match.oppOrigin)+match.oppName;
+  buildShare(a,b);
   if(match.type==="online"&&match.isHost)fb("games/"+match.id,"PATCH",{status:"finished"}).catch(()=>{});
   if(!match.recorded){match.recorded=true;recordStats(a,b);}
   match=null;curStatus="lobby";show("scrResult");
