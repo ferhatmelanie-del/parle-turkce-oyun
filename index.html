@@ -186,6 +186,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <span id="conn" class="pill" style="cursor:pointer" onclick="enterMode(mode)">…</span>
   </div>
   <div id="connErr" class="muted center"></div>
+  <div class="muted center">v12</div>
   <h1 id="lobbyTitle" style="font-size:27px;margin:2px 0"></h1>
   <div class="card">
     <h2>Catégorie / Kategori</h2>
@@ -283,7 +284,7 @@ function now(){return Date.now()+serverOffset;}
 function show(id){document.querySelectorAll(".screen").forEach(e=>e.classList.remove("on"));$(id).classList.add("on");}
 let connFails=0;
 function noteOk(){connFails=0;if(!connected)setConn(true);}
-function noteFail(err){connFails++;if(connFails>=3)setConn(false,err);}
+function noteFail(err){connFails++;if(connFails>=6)setConn(false,err);}
 async function fb(path,method,body){
   let r;
   try{
@@ -329,6 +330,7 @@ async function enterMode(m){
   heartbeat=setInterval(async()=>{try{await fb("players/"+me,"PATCH",{name:myName,surname:mySurname,category:category,lastSeen:now(),status:curStatus,mode:mode});}catch(e){}},4000);
   clearInterval(lobbyPoll);pollLobby();lobbyPoll=setInterval(pollLobby,2000);
 }
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&mode&&myName)fb("players/"+me,"PATCH",{name:myName,surname:mySurname,category:category,lastSeen:now(),status:curStatus,mode:mode}).catch(()=>{});});
 let lobbyBusy=false;
 async function pollLobby(){
   if(!$("scrLobby").classList.contains("on")||lobbyBusy)return;
@@ -338,7 +340,7 @@ async function pollLobby(){
     const players=res[0]||{};
     invitesCache=res[1]||{};
     const nowTs=now();
-    const act=Object.entries(players).filter(([id,p])=>id!==me&&p&&p.mode===mode&&p.status==="lobby"&&(nowTs-(p.lastSeen||0)<30000));
+    const act=Object.entries(players).filter(([id,p])=>id!==me&&p&&p.mode===mode&&p.status==="lobby"&&(nowTs-(p.lastSeen||0)<90000));
     $("conn").textContent="🟢 Connecté / Bağlı • "+(act.length+1)+" actif / aktif";
     const selfRow='<div class="player"><div class="avatar">'+esc(((myName||"?")[0]+((mySurname||"")[0]||"")).toUpperCase())+'</div><div><b>'+esc(fullName())+'</b><div class="muted">Toi / Sen • En ligne / Aktif</div></div></div>';
     $("activeList").innerHTML=selfRow+(act.length?act.map(([id,p])=>
