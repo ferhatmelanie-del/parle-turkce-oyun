@@ -186,7 +186,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <span id="conn" class="pill" style="cursor:pointer" onclick="enterMode(mode)">…</span>
   </div>
   <div id="connErr" class="muted center"></div>
-  <div class="muted center">v12</div>
+  <div class="muted center">v15</div>
   <h1 id="lobbyTitle" style="font-size:27px;margin:2px 0"></h1>
   <div class="card">
     <h2>Catégorie / Kategori</h2>
@@ -200,6 +200,10 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
   <div class="card">
     <h2>Joueurs actifs / Aktif oyuncular</h2>
     <div id="activeList"><p class="muted">Chargement… / Yükleniyor…</p></div>
+  </div>
+  <div class="card">
+    <h2>🏆 Plus de victoires / En çok kazananlar</h2>
+    <div id="leaderList"><p class="muted">Chargement… / Yükleniyor…</p></div>
   </div>
   <div class="card">
     <h2>Personne ? Joue avec Parle / Kimse yok mu? Parle ile oyna</h2>
@@ -321,7 +325,7 @@ async function enterMode(m){
   $("lobbyTitle").textContent=m==="dart"?"🎯 Parle Dart":"🔎 Parle Chasse aux Mots / Parle Kelime Avı";
   $("inviteBox").innerHTML="";show("scrLobby");
   try{
-    await fb("players/"+me,"PUT",{name:myName,surname:mySurname,mode:mode,status:"lobby",category:category,lastSeen:now()});
+    await fb("players/"+me,"PATCH",{name:myName,surname:mySurname,mode:mode,status:"lobby",category:category,lastSeen:now()});
     const back=await fb("players/"+me);
     if(!back||back.name!==myName)throw new Error("write check");
     setConn(true);
@@ -329,6 +333,16 @@ async function enterMode(m){
   clearInterval(heartbeat);
   heartbeat=setInterval(async()=>{try{await fb("players/"+me,"PATCH",{name:myName,surname:mySurname,category:category,lastSeen:now(),status:curStatus,mode:mode});}catch(e){}},4000);
   clearInterval(lobbyPoll);pollLobby();lobbyPoll=setInterval(pollLobby,2000);
+}
+function renderLeaders(players){
+  const rows=Object.entries(players||{}).filter(([id,p])=>p&&p.stats&&(p.stats.games||0)>0)
+    .map(([id,p])=>({name:((p.name||"")+" "+(p.surname||"")).trim()||"?",wins:p.stats.wins||0,points:p.stats.points||0,games:p.stats.games||0}))
+    .sort((x,y)=>y.wins-x.wins||y.points-x.points).slice(0,10);
+  const medals=["🥇","🥈","🥉"];
+  $("leaderList").innerHTML=rows.length?rows.map((r,i)=>
+    '<div class="player"><div class="avatar">'+(medals[i]||(i+1))+'</div><div><b>'+esc(r.name)+'</b>'+
+    '<div class="muted">'+r.wins+' victoire / galibiyet • '+r.points+' points / puan • '+r.games+' partie / maç</div></div></div>').join("")
+    :'<p class="muted">Pas encore de résultat. / Henüz sonuç yok. İlk maçı bitiren listeye girer.</p>';
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&mode&&myName)fb("players/"+me,"PATCH",{name:myName,surname:mySurname,category:category,lastSeen:now(),status:curStatus,mode:mode}).catch(()=>{});});
 let lobbyBusy=false;
@@ -347,11 +361,13 @@ async function pollLobby(){
       '<div class="player"><div class="avatar">'+esc(((p.name||"?")[0]+((p.surname||"")[0]||"")).toUpperCase())+'</div><div><b>'+esc(p.name+" "+(p.surname||""))+'</b><div class="muted">En ligne / Aktif</div></div>'+
       '<button onclick="sendInvite(\''+id+'\',\''+esc((p.name+" "+(p.surname||"")).replace(/'/g,""))+'\')">Envoyer une demande<br>İstek Gönder</button></div>').join("")
       :'<p class="muted">Aucun autre joueur actif. La deuxième personne apparaîtra ici quand elle entrera dans le même jeu.<br>Başka aktif oyuncu yok. İkinci kişi aynı oyuna girince burada görünür.</p>');
+    renderLeaders(players);
     renderInvites();
   }catch(e){}
   lobbyBusy=false;
 }
 function renderInvites(){
+  if(match)return;
   const nowTs=now();let html="";
   const incoming=Object.entries(invitesCache).find(([id,v])=>v&&v.to===me&&v.status==="pending"&&v.mode===mode&&(nowTs-(v.createdAt||0)<90000));
   if(incoming){
@@ -373,10 +389,13 @@ function renderInvites(){
 }
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function makeQids(cat){return shuffle(DATA[cat].map((_,i)=>i)).slice(0,10);}
+function seededQids(mid,cat){const rnd=seeded(hashCode(mid+"-qids-"+cat));const a=DATA[cat].map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,10);}
 async function sendInvite(toId,toName){
-  if(sentInvite)return;
+  if(sentInvite||match)return;
+  const inc=Object.entries(invitesCache).find(([id,v])=>v&&v.from===toId&&v.to===me&&v.status==="pending"&&v.mode===mode);
+  if(inc){acceptInvite(inc[0]);return;}
   const matchId="g"+Math.random().toString(36).slice(2,10),invId="i"+Math.random().toString(36).slice(2,10);
-  const qids=makeQids(category);
+  const qids=seededQids(matchId,category);
   try{
     await fb("games/"+matchId,"PUT",{mode:mode,category:category,host:me,guest:toId,hostName:fullName(),guestName:toName,questionIds:qids,round:0,status:"waiting",createdAt:now()});
     await fb("invites/"+invId,"PUT",{from:me,to:toId,fromName:fullName(),mode:mode,matchId:matchId,status:"pending",createdAt:now()});
@@ -390,8 +409,9 @@ async function cancelInvite(){
 }
 async function rejectInvite(id){try{await fb("invites/"+id,"PATCH",{status:"rejected"});}catch(e){}pollLobby();}
 async function acceptInvite(id){
-  const v=invitesCache[id];if(!v)return;
+  const v=invitesCache[id];if(!v||match)return;
   try{
+    if(sentInvite&&sentInvite.toId===v.from){const s=sentInvite;sentInvite=null;try{await fb("invites/"+s.id,"PATCH",{status:"cancelled"});}catch(e){}}
     await fb("invites/"+id,"PATCH",{status:"accepted"});
     await fb("games/"+v.matchId,"PATCH",{status:"playing",roundStartedAt:now()+1500});
     const g=await fb("games/"+v.matchId);g.id=v.matchId;
@@ -399,11 +419,11 @@ async function acceptInvite(id){
   }catch(e){noteFail(e&&e.message);}
 }
 async function hostEnter(s){
-  try{const g=await fb("games/"+s.matchId);enterOnline(g,true);}catch(e){noteFail(e&&e.message);}
+  try{const g=await fb("games/"+s.matchId);g.id=s.matchId;enterOnline(g,true);}catch(e){noteFail(e&&e.message);}
 }
 function newMatchBase(type,g,isHost){
   return{type:type,id:g?g.id||sentInvite&&sentInvite.matchId:"bot",mode:g?g.mode:mode,category:g?g.category:category,
-  qids:g?g.questionIds:makeQids(category),round:g?(g.round||0):0,roundStartedAt:g?(g.roundStartedAt||now()):now(),
+  qids:g?(Array.isArray(g.questionIds)&&g.questionIds.length===10?g.questionIds.slice():seededQids(g.id||(sentInvite&&sentInvite.matchId)||"",g.category||category)):makeQids(category),round:g?(g.round||0):0,roundStartedAt:g?(g.roundStartedAt||now()):now(),
   oppId:g?(isHost?g.guest:g.host):"bot-parle",oppName:g?(isHost?g.guestName:g.hostName):"Parle",isHost:!!isHost,
   scores:[0,0],roundResults:{},myChoice:null,oppChoice:null,revealed:false,readyMe:false,readyOpp:false,scored:{},advancing:false,pollCount:0,opts:[],correct:0};
 }
@@ -412,6 +432,7 @@ function startBot(){
   show("scrGame");startRound();
 }
 function enterOnline(g,isHost){
+  if(match&&match.type==="online")return;
   clearInterval(lobbyPoll);curStatus="match";
   if(!g.id)g.id=isHost&&sentInvite?sentInvite.matchId:(Object.values(invitesCache).find(v=>v&&v.to===me&&v.status==="accepted")||{}).matchId;
   match=newMatchBase("online",g,isHost);
@@ -593,6 +614,10 @@ async function pollMatch(){
     if(g.round>match.round){
       match.round=g.round;match.roundStartedAt=g.roundStartedAt||now();startRound();return;
     }
+    let qChanged=false;
+    if(g.category&&g.category!==match.category){match.category=g.category;qChanged=true;}
+    if(Array.isArray(g.questionIds)&&g.questionIds.length===10&&g.questionIds.join(",")!==match.qids.join(",")){match.qids=g.questionIds.slice();qChanged=true;}
+    if(qChanged&&match.myChoice===null&&!match.revealed&&$("scrGame").classList.contains("on")){startRound();return;}
     const oa=g.answers&&g.answers[match.oppId];
     if(oa&&oa.round===match.round&&match.oppChoice===null){
       match.oppChoice=oa.choice;
@@ -616,7 +641,7 @@ async function pollMatch(){
       if(!p||now()-(p.lastSeen||0)>30000)opponentLeft();
     }
   }catch(e){noteFail(e&&e.message);}
-  if(match)match.pollBusy=false;
+  finally{if(match)match.pollBusy=false;}
 }
 function opponentLeft(){
   clearInterval(matchPoll);clearInterval(timerInt);
@@ -624,12 +649,23 @@ function opponentLeft(){
   $("resultScore").textContent=match?match.scores[0]+" — "+match.scores[1]:"";
   match=null;curStatus="lobby";show("scrResult");
 }
+async function recordStats(a,b){
+  try{
+    const st=await fb("players/"+me+"/stats")||{};
+    st.games=(st.games||0)+1;
+    st.wins=(st.wins||0)+(a>b?1:0);
+    st.points=(st.points||0)+a;
+    st.updatedAt=now();
+    await fb("players/"+me+"/stats","PUT",st);
+  }catch(e){}
+}
 function showResult(){
   clearInterval(matchPoll);clearInterval(timerInt);
   const a=match.scores[0],b=match.scores[1];
   $("resultText").textContent=a>b?"🏆 Tu as gagné ! / Kazandın!":a<b?"🏆 "+match.oppName+" a gagné / kazandı":"🤝 Égalité / Berabere";
   $("resultScore").textContent=fullName()+" "+a+" — "+b+" "+match.oppName;
   if(match.type==="online"&&match.isHost)fb("games/"+match.id,"PATCH",{status:"finished"}).catch(()=>{});
+  if(!match.recorded){match.recorded=true;recordStats(a,b);}
   match=null;curStatus="lobby";show("scrResult");
 }
 async function leaveMatch(){
@@ -642,11 +678,11 @@ function backLobby(){enterMode(mode);}
 async function backMode(){
   clearInterval(lobbyPoll);clearInterval(matchPoll);clearInterval(timerInt);clearInterval(heartbeat);
   curStatus="idle";match=null;sentInvite=null;
-  try{await fb("players/"+me,"DELETE");}catch(e){}
+  try{await fb("players/"+me,"PATCH",{status:"idle",lastSeen:0});}catch(e){}
   show("scrMode");
 }
 window.addEventListener("pagehide",()=>{
-  try{fetch(DB+"/players/"+me+".json",{method:"DELETE",keepalive:true});}catch(e){}
+  try{fetch(DB+"/players/"+me+".json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:"offline",lastSeen:0}),keepalive:true});}catch(e){}
 });
 if(myName&&mySurname)$("hello").textContent="Bonjour / Merhaba, "+fullName();
 </script>
