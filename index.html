@@ -152,6 +152,55 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 .acard:nth-child(3) .letter{background:#d97706}
 .acard:nth-child(4) .letter{background:#16a34a}
 .status{background:linear-gradient(135deg,#fde68a,#facc15);color:#422006;border:0;box-shadow:0 10px 22px #0006}
+
+#scrMode .modeBtn{padding:19px 20px;font-size:21px}
+#scrMode .modeBtn:nth-of-type(2){background:linear-gradient(135deg,#a855f7,#6d28d9 55%,#312e81);border:3px solid #ffffff44}
+#scrMode .modeBtn:nth-of-type(3){background:linear-gradient(135deg,#34d399,#059669 55%,#065f46);border:3px solid #ffffff44}
+#scrMode .modeBtn:nth-of-type(4){background:linear-gradient(135deg,#fbbf24,#f97316 55%,#9a3412);border:3px solid #ffffff44}
+.listenWrap{display:flex;flex-direction:column;gap:13px;flex:1}
+.listenBtn{font-size:23px;padding:21px 16px;background:linear-gradient(135deg,#fbbf24,#f97316);color:#431407;box-shadow:0 12px 26px #f9731655}
+.listenWrap .acard{min-height:104px}
+.cumleWrap{display:flex;flex-direction:column;gap:14px;flex:1;justify-content:center}
+.slots{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;align-items:center;padding:18px 10px;background:#ffffff1c;border:2px solid #ffffff33;border-radius:20px;min-height:82px}
+.slot{flex:1;min-width:29px;max-width:43px;height:50px;border-radius:12px;border:3px dashed #ffffff77;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:950;color:#fff;background:#0f172a66}
+.slot.filled{border-style:solid;border-color:#fff;background:#fff;color:#14213d}
+.slot.good{background:linear-gradient(145deg,#4ade80,#15803d);color:#fff;border-color:#fff}
+.slot.bad{background:linear-gradient(145deg,#fb7185,#be123c);color:#fff;border-color:#fff}
+.letters{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.letterTile{width:52px;height:58px;padding:0;font-size:24px;border-radius:16px;background:linear-gradient(150deg,#fff,#dbeafe);color:#14213d;border:3px solid #ffffffaa;box-shadow:0 9px 20px #0006}
+.letterTile:disabled{opacity:.22;transform:scale(.94)}
+.cumleBtns{display:flex;gap:9px}
+.cumleBtns button{font-size:14px;padding:14px 8px}
+.cumleBtns .checkBtn{flex:1.35;background:linear-gradient(135deg,#35c759,#147a3d)}
+
+#scrMode .modeBtn:nth-of-type(5){background:linear-gradient(135deg,#38bdf8,#2563eb 55%,#1e3a8a);border:3px solid #ffffff44}
+.picard{min-height:148px;color:#14213d;border:4px solid #ffffffaa;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 10px;box-shadow:0 14px 28px #0007}
+.picard .pic{font-size:62px;line-height:1.15}
+.picard:nth-child(1){background:linear-gradient(150deg,#fff1f2,#fda4af);transform:rotate(-1deg)}
+.picard:nth-child(2){background:linear-gradient(150deg,#eff6ff,#93c5fd);transform:rotate(1deg)}
+.picard:nth-child(3){background:linear-gradient(150deg,#fffbeb,#fcd34d);transform:rotate(1deg)}
+.picard:nth-child(4){background:linear-gradient(150deg,#f0fdf4,#86efac);transform:rotate(-1deg)}
+.picard.sel{background:linear-gradient(150deg,#bfdbfe,#93c5fd);border-color:#2f6fed;transform:rotate(0) scale(1.04)}
+.picard.good{background:linear-gradient(145deg,#4ade80,#15803d)!important;color:#fff}
+.picard.bad{background:linear-gradient(145deg,#fb7185,#be123c)!important;color:#fff}
+.picard.opp{outline:5px solid #f2b705}
+.picard:nth-child(1) .letter{background:#e11d48}
+.picard:nth-child(2) .letter{background:#2563eb}
+.picard:nth-child(3) .letter{background:#d97706}
+.picard:nth-child(4) .letter{background:#16a34a}
+.originBtn{min-height:66px;font-size:17px}
+#scrMode .modeBtn:nth-of-type(6){background:linear-gradient(135deg,#14b8a6,#0f766e 55%,#134e4a);border:3px solid #ffffff44}
+#scrMode .modeBtn:nth-of-type(7){background:linear-gradient(135deg,#f472b6,#db2777 55%,#831843);border:3px solid #ffffff44}
+#qWord.story{font-size:clamp(19px,5.4vw,25px);margin:5px 34px;line-height:1.3}
+.storyCards .acard{min-height:104px;font-size:16px;line-height:1.35;text-align:left;align-items:flex-start}
+.infoWord.story{font-size:clamp(21px,6vw,29px)}
+.storyList{display:flex;flex-direction:column;gap:12px}
+.storyPair{background:linear-gradient(160deg,#ffffff22,#ffffff0d);border:2px solid #ffffff33;border-radius:20px;padding:15px}
+.storyNum{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#f2b705;color:#201600;font-size:14px;font-weight:950;margin-bottom:9px}
+.storyFr{font-size:20px;font-weight:900;line-height:1.4}
+.storyTr{font-size:18px;font-weight:750;line-height:1.4;color:#fde68a;margin-top:7px}
+.storyBtns{display:flex;gap:8px;margin-top:12px}
+.storyBtns button{flex:1;padding:11px 6px;font-size:14px}
 </style>
 </head>
 <body>
@@ -165,6 +214,11 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <input id="inpName" autocomplete="given-name" placeholder="Prénom / İsim">
     <label>Nom / Soy isim</label>
     <input id="inpSurname" autocomplete="family-name" placeholder="Nom / Soy isim">
+    <label>Tu es turc ou français ? / Türk müsün Fransız mısın?</label>
+    <div class="chips" id="originChips">
+      <button class="chip originBtn" data-origin="tr">🇹🇷 Turc<br>Türk</button>
+      <button class="chip originBtn" data-origin="fr">🇫🇷 Français<br>Fransız</button>
+    </div>
     <div style="height:16px"></div>
     <button onclick="saveName()">Continuer / Devam et</button>
     <p id="nameErr" class="muted center"></p>
@@ -178,6 +232,34 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <small>Lance une fléchette sur la bonne réponse / Doğru cevaba dart at</small></button>
   <button class="modeBtn" onclick="enterMode('kelime')">🔎 Parle Chasse aux Mots / Parle Kelime Avı
     <small>Choisis la bonne carte / Doğru kelime kartını seç</small></button>
+  <button class="modeBtn" onclick="enterMode('cumle')">✏️ Parle Complète / Parle Cümleyi Tamamla
+    <small>Trouve le mot manquant avec les lettres / Eksik kelimeyi harflerle bul</small></button>
+  <button class="modeBtn" onclick="enterMode('dinle')">🔊 Parle Écoute / Parle Dinle ve Bul
+    <small>Écoute le français et choisis le sens / Fransızcayı dinle, anlamını seç</small></button>
+  <button class="modeBtn" onclick="enterMode('resim')">🖼️ Parle Image / Parle Yazıdan Resim Bul
+    <small>Lis et trouve la bonne image / Yazıyı oku, doğru resmi bul</small></button>
+  <button class="modeBtn" onclick="openStory()">📖 Parle Histoire / Parle Hikaye Alanı
+    <small>Lis en français et en turc ensemble / Fransızca ve Türkçesi birlikte oku</small></button>
+</section>
+
+<section id="scrStory" class="screen">
+  <div class="row">
+    <button class="btn2 leave" onclick="show('scrMode')">← Retour / Geri</button>
+    <span class="pill">v26</span>
+  </div>
+  <h1 style="font-size:31px">📖 Histoire / Hikaye</h1>
+  <p class="sub">Le français et le turc ensemble, phrase par phrase<br>Fransızca ve Türkçesi birlikte, cümle cümle</p>
+  <div class="chips" id="storyCatChips">
+    <button class="chip" data-scat="1">Facile<br>Kolay</button>
+    <button class="chip" data-scat="2">Moyen<br>Orta</button>
+    <button class="chip" data-scat="3">Difficile<br>Zor</button>
+  </div>
+  <div class="chips">
+    <button class="chip" id="storyPick0" onclick="pickStory(0)"></button>
+    <button class="chip" id="storyPick1" onclick="pickStory(1)"></button>
+  </div>
+  <h2 id="storyTitle" class="center" style="font-size:23px;margin:4px 0"></h2>
+  <div class="storyList" id="storyList"></div>
 </section>
 
 <section id="scrLobby" class="screen">
@@ -186,7 +268,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <span id="conn" class="pill" style="cursor:pointer" onclick="enterMode(mode)">…</span>
   </div>
   <div id="connErr" class="muted center"></div>
-  <div class="muted center">v16</div>
+  <div class="muted center">v26</div>
   <h1 id="lobbyTitle" style="font-size:27px;margin:2px 0"></h1>
   <div class="card">
     <h2>Catégorie / Kategori</h2>
@@ -226,10 +308,10 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
   </div>
   <div class="muted center" id="roundInfo"></div>
   <div class="qstrip">
-    <div class="ask">Que veut dire ceci ? / Bu ne demek?</div>
+    <div class="ask" id="qAsk">Que veut dire ceci ? / Bu ne demek?</div>
     <div class="word" id="qWord"></div>
     <div class="pron" id="qPron"></div>
-    <button class="speak" onclick="speakWord()">🔊</button>
+    <button class="speak" id="speakBtn" onclick="speakWord()">🔊</button>
   </div>
   <div id="playArea"></div>
   <div class="status" id="gameStatus"></div>
@@ -274,15 +356,44 @@ const DATA={
 2:[["Comment ça va ?","Nasılsın?","koman sa va"],["Je vais bien","İyiyim","jö ve byen"],["Où sont les toilettes ?","Tuvalet nerede?","u son le tualet"],["Combien ça coûte ?","Bu ne kadar?","kombyen sa kut"],["Je ne comprends pas","Anlamıyorum","jö nö kompran pa"],["Pouvez-vous répéter ?","Tekrar eder misiniz?","puve vu repete"],["À demain","Yarın görüşürüz","a dömen"],["Bonne nuit","İyi geceler","bon nüi"],["S'il vous plaît","Lütfen","sil vu ple"],["Excusez-moi","Affedersiniz","eksküze mua"],["Je suis fatigué","Yorgunum","jö süi fatige"],["C'est délicieux","Çok lezzetli","se delisyö"]],
 3:[["Je voudrais apprendre le turc","Türkçe öğrenmek istiyorum","jö vudre aprandr lö türk"],["Nous nous verrons la semaine prochaine","Gelecek hafta görüşeceğiz","nu nu verron la sömen proşen"],["Pourriez-vous m'aider, s'il vous plaît ?","Bana yardım eder misiniz, lütfen?","purye vu mede sil vu ple"],["Je cherche la gare depuis une heure","Bir saattir tren istasyonunu arıyorum","jö şerş la gar döpüi ün ör"],["Ce restaurant est très recommandé","Bu restoran çok tavsiye ediliyor","sö restoran e tre rekomande"],["Nous avons réservé une table pour deux","İki kişilik masa ayırttık","nu zavon rezerve ün tabl pur dö"],["Il fait très froid aujourd'hui","Bugün hava çok soğuk","il fe tre frua ojur düi"],["Je dois partir tôt demain matin","Yarın sabah erken çıkmalıyım","jö dua partir to dömen maten"],["Pouvez-vous parler plus lentement ?","Daha yavaş konuşur musunuz?","puve vu parle plü lantman"],["C'est la première fois que je viens ici","Buraya ilk defa geliyorum","se la prömyer fua kö jö vyen isi"],["Nous aimons voyager en famille","Ailece seyahat etmeyi seviyoruz","nu zemon vuayaje an famiy"],["Le train part dans dix minutes","Tren on dakikaya kalkıyor","lö tren par dan di minüt"]]
 };
+const EMOJI={
+1:["👋","🙏","👍","👎","🐱","🐶","🏠","💧","🍞","📖","👫","🏫"],
+2:["🤔","😊","🚻","💰","🤷","🔁","👋🌅","🌙","🥺","🙇","😴","😋"],
+3:["🇹🇷📚","📅👋","🤝","🚉🔎","🍽️⭐","🍽️2️⃣","🥶","🌅⏰","🐢🗣️","🆕📍","👨‍👩‍👧✈️","🚆⏰"]
+};
+const PRON={
+1:["mèr-ha-ba","té-ché-kur-lèr","é-vèt","ha-yur","ké-di","keu-pèk","èv","sou","èk-mèk","ki-tap","bir ar-ka-dach","o-koul"],
+2:["na-sul-sun","i-yi-yim","tou-va-lèt nè-rè-dè","bou nè ka-dar","an-la-mu-yo-roum","tèk-rar é-dèr mi-si-niz","ya-run gueu-ru-chu-ruz","i-yi gué-djé-lèr","lut-fèn","af-fé-dèr-si-niz","yor-gou-noum","tçok lèz-zèt-li"],
+3:["turk-tché eu-rèn-mèk is-ti-yo-roum","gué-lé-djèk haf-ta gueu-ru-ché-djé-iz","ba-na yar-dum é-dèr mi-si-niz lut-fèn","bir sa-at-tir trèn is-tas-yo-nou-nou a-ru-yo-roum","bou rès-to-ran tçok tav-si-yé é-di-li-yor","i-ki ki-chi-lik ma-sa a-yurt-tuk","bou-gun ha-va tçok so-ouk","ya-run sa-bah èr-kèn tchuk-ma-lu-yum","da-ha ya-vach ko-nou-chour mou-sou-nouz","bou-ra-ya ilk dé-fa gué-li-yo-roum","a-i-lé-djé sé-ya-hat èt-mé-yi sé-vi-yo-rouz","trèn on da-ki-ka-ya kal-ku-yor"]
+};
+const STORIES={
+1:[["Le petit chat s'appelle Mimi.", "Küçük kedinin adı Mimi."], ["Mimi habite dans une petite maison.", "Mimi küçük bir evde yaşıyor."], ["Le matin, Mimi boit du lait.", "Sabah Mimi süt içiyor."], ["Après, elle joue dans le jardin.", "Sonra bahçede oynuyor."], ["Elle voit un petit oiseau.", "Küçük bir kuş görüyor."], ["L'oiseau chante dans l'arbre.", "Kuş ağaçta şarkı söylüyor."], ["Mimi court après un papillon.", "Mimi bir kelebeğin arkasından koşuyor."], ["Le papillon est jaune et bleu.", "Kelebek sarı ve mavi."], ["Le soir, Mimi rentre à la maison.", "Akşam Mimi eve dönüyor."], ["Elle dort sur un coussin rouge.", "Kırmızı bir yastığın üstünde uyuyor."], ["Ali se lève tôt le matin.", "Ali sabah erken kalkıyor."], ["Il mange du pain et du fromage.", "Ekmek ve peynir yiyor."], ["Il met son livre dans son sac.", "Kitabını çantasına koyuyor."], ["Sa mère lui dit au revoir.", "Annesi ona güle güle diyor."], ["Ali marche avec son ami.", "Ali arkadaşıyla yürüyor."], ["Ils arrivent devant l'école.", "Okulun önüne geliyorlar."], ["La maîtresse ouvre la porte.", "Öğretmen kapıyı açıyor."], ["Les enfants entrent dans la classe.", "Çocuklar sınıfa giriyor."], ["Ali écrit son nom sur le cahier.", "Ali deftere adını yazıyor."], ["Après l'école, il joue au ballon.", "Okuldan sonra top oynuyor."]],
+2:[["Samedi matin, Léa va au marché avec sa grand-mère.", "Cumartesi sabahı Léa büyükannesiyle pazara gidiyor."], ["Elles achètent des tomates, des pommes et du pain frais.", "Domates, elma ve taze ekmek alıyorlar."], ["Le vendeur leur offre une petite fleur.", "Satıcı onlara küçük bir çiçek veriyor."], ["Léa met les pommes dans son panier rouge.", "Léa elmaları kırmızı sepetine koyuyor."], ["Soudain, elle entend un chat derrière les caisses.", "Birden kasaların arkasında bir kedi duyuyor."], ["Le petit chat a faim et il tremble un peu.", "Küçük kedi aç ve biraz titriyor."], ["La grand-mère achète du lait pour le chat.", "Büyükanne kedi için süt alıyor."], ["Léa donne le lait doucement au petit chat.", "Léa sütü küçük kediye yavaşça veriyor."], ["Le chat boit tout et commence à ronronner.", "Kedi hepsini içiyor ve mırlamaya başlıyor."], ["Elles rentrent à la maison avec un nouvel ami.", "Eve yeni bir arkadaşla dönüyorlar."], ["Deniz attend le train à la gare avec son père.", "Deniz babasıyla istasyonda treni bekliyor."], ["Il tient son billet dans la main droite.", "Biletini sağ elinde tutuyor."], ["Le train arrive lentement sur le quai.", "Tren yavaşça perona geliyor."], ["Ils montent et cherchent leurs places près de la fenêtre.", "Biniyorlar ve pencerenin yanındaki yerlerini arıyorlar."], ["Deniz regarde les champs et les petites maisons.", "Deniz tarlalara ve küçük evlere bakıyor."], ["Son père lui achète un jus d'orange.", "Babası ona bir portakal suyu alıyor."], ["Après une heure, le train traverse un grand pont.", "Bir saat sonra tren büyük bir köprüden geçiyor."], ["Deniz voit la mer pour la première fois.", "Deniz denizi ilk kez görüyor."], ["Il prend une photo avec le téléphone de son père.", "Babasının telefonuyla bir fotoğraf çekiyor."], ["Le soir, ils arrivent chez sa tante.", "Akşam teyzesinin evine varıyorlar."]],
+3:[["En rangeant le grenier, Nora trouve une vieille lettre sans adresse.", "Tavan arasını toplarken Nora adresi olmayan eski bir mektup buluyor."], ["La lettre parle d'un jardin secret derrière la vieille école.", "Mektup eski okulun arkasındaki gizli bir bahçeden bahsediyor."], ["Le lendemain, elle décide d'y aller avec son frère.", "Ertesi gün kardeşiyle oraya gitmeye karar veriyor."], ["Ils traversent la cour sans faire de bruit.", "Avluyu hiç ses çıkarmadan geçiyorlar."], ["Derrière le mur, ils découvrent une porte en bois couverte de lierre.", "Duvarın arkasında sarmaşıkla kaplı ahşap bir kapı keşfediyorlar."], ["Nora pousse la porte, mais elle reste fermée.", "Nora kapıyı itiyor ama kapı kapalı kalıyor."], ["Son frère remarque une petite clé cachée sous une pierre.", "Kardeşi bir taşın altında saklı küçük bir anahtar fark ediyor."], ["Quand la porte s'ouvre, une odeur de fleurs remplit l'air.", "Kapı açılınca havayı çiçek kokusu dolduruyor."], ["Au milieu du jardin, un vieux pommier porte encore des fruits.", "Bahçenin ortasında yaşlı bir elma ağacı hâlâ meyve veriyor."], ["Ils promettent de revenir chaque semaine pour s'occuper du jardin.", "Bahçeyle ilgilenmek için her hafta geri gelmeye söz veriyorlar."], ["Marie a toujours rêvé de visiter Istanbul au printemps.", "Marie her zaman ilkbaharda İstanbul'u ziyaret etmeyi hayal etmişti."], ["Elle réserve un petit hôtel près du Bosphore.", "Boğaz'ın yakınında küçük bir otel ayırtıyor."], ["Le premier matin, elle prend un ferry avec les habitants.", "İlk sabah halkla birlikte bir vapura biniyor."], ["Elle écoute les mouettes et boit un thé chaud.", "Martıları dinliyor ve sıcak bir çay içiyor."], ["Dans un marché, un vendeur lui apprend quelques mots turcs.", "Bir pazarda bir satıcı ona birkaç Türkçe kelime öğretiyor."], ["Elle répète les mots et tout le monde sourit.", "Kelimeleri tekrar ediyor ve herkes gülümsüyor."], ["L'après-midi, elle se perd dans les petites rues.", "Öğleden sonra küçük sokaklarda kayboluyor."], ["Une vieille dame lui montre le chemin avec gentillesse.", "Yaşlı bir kadın ona nazikçe yolu gösteriyor."], ["Le soir, Marie écrit son voyage dans un cahier bleu.", "Akşam Marie yolculuğunu mavi bir deftere yazıyor."], ["Elle se promet de revenir avec sa famille l'année prochaine.", "Gelecek yıl ailesiyle geri gelmeye söz veriyor."]],
+};
+const STORY_TITLES={"1": [["Le petit chat", "Küçük kedi"], ["Ali va à l'école", "Ali okula gidiyor"]], "2": [["Au marché", "Pazarda"], ["Le train de Deniz", "Deniz'in treni"]], "3": [["La lettre perdue", "Kayıp mektup"], ["Le voyage de Marie", "Marie'nin yolculuğu"]]};
 const $=id=>document.getElementById(id);
 let me=localStorage.getItem("pt_id");
 if(!me){me="p"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);localStorage.setItem("pt_id",me);}
-let myName=localStorage.getItem("pt_name")||"",mySurname=localStorage.getItem("pt_surname")||"";
+let myName=localStorage.getItem("pt_name")||"",mySurname=localStorage.getItem("pt_surname")||"",myOrigin=localStorage.getItem("pt_origin")||"";
 let mode="dart",category=2,difficulty="orta",connected=false,curStatus="idle";
 let heartbeat=null,lobbyPoll=null,matchPoll=null,timerInt=null,sentInvite=null,match=null,invitesCache={};
 $("inpName").value=myName;$("inpSurname").value=mySurname;
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function fullName(){return (myName+" "+mySurname).trim();}
+function isFr(){return myOrigin==="fr";}
+function flag(o){return o==="fr"?"🇫🇷 ":o==="tr"?"🇹🇷 ":"";}
+function originLabel(o){return o==="fr"?"Français / Fransız":o==="tr"?"Turc / Türk":"";}
+function isStoryMode(m){return m==="hikayeFr"||m==="hikayeTr";}
+function itemAt(i){return (match&&isStoryMode(match.mode)?STORIES[match.category]:DATA[match.category])[i];}
+function promptText(it){if(match&&match.mode==="hikayeFr")return it[0];if(match&&match.mode==="hikayeTr")return it[1];return isFr()?it[1]:it[0];}
+function answerText(it){if(match&&match.mode==="hikayeFr")return it[1];if(match&&match.mode==="hikayeTr")return it[0];return isFr()?it[0]:it[1];}
+function pronFor(){if(match&&isStoryMode(match.mode)){const qid=match.qids[match.round];return "Histoire / Hikaye "+(Math.floor(qid/10)+1)+" • Phrase / Cümle "+((qid%10)+1)+" / 10";}const it=curItem();return isFr()?PRON[match.category][match.qids[match.round]]:it[2];}
+function speakLang(){if(match&&match.mode==="hikayeFr")return "fr-FR";if(match&&match.mode==="hikayeTr")return "tr-TR";return isFr()?"tr-TR":"fr-FR";}
+function roundLimitMs(){return match&&isStoryMode(match.mode)?30000:20000;}
+function paintOrigin(){document.querySelectorAll("#originChips .chip").forEach(b=>b.classList.toggle("sel",b.dataset.origin===myOrigin));}
+document.querySelectorAll("#originChips .chip").forEach(b=>b.onclick=()=>{myOrigin=b.dataset.origin;paintOrigin();$("nameErr").textContent="";});
+paintOrigin();
 let serverOffset=0;
 function now(){return Date.now()+serverOffset;}
 function show(id){document.querySelectorAll(".screen").forEach(e=>e.classList.remove("on"));$(id).classList.add("on");}
@@ -310,8 +421,9 @@ function setConn(ok,err){
 function saveName(){
   myName=$("inpName").value.trim();mySurname=$("inpSurname").value.trim();
   if(!myName||!mySurname){$("nameErr").textContent="Écris ton prénom et ton nom. / İsim ve soy ismin ikisini de yaz.";return;}
-  localStorage.setItem("pt_name",myName);localStorage.setItem("pt_surname",mySurname);
-  $("hello").textContent="Bonjour / Merhaba, "+fullName();
+  if(!myOrigin){$("nameErr").textContent="Choisis : turc ou français ? / Seç: Türk müsün Fransız mısın?";return;}
+  localStorage.setItem("pt_name",myName);localStorage.setItem("pt_surname",mySurname);localStorage.setItem("pt_origin",myOrigin);
+  $("hello").textContent="Bonjour / Merhaba, "+flag(myOrigin)+fullName();
   show("scrMode");
 }
 document.querySelectorAll("#catChips .chip").forEach(b=>b.onclick=()=>{category=+b.dataset.cat;paintChips();});
@@ -320,31 +432,32 @@ function paintChips(){
   document.querySelectorAll("#catChips .chip").forEach(b=>b.classList.toggle("sel",+b.dataset.cat===category));
   document.querySelectorAll("#diffChips .chip").forEach(b=>b.classList.toggle("sel",b.dataset.diff===difficulty));
 }
+const MODE_TITLES={dart:"🎯 Parle Dart",kelime:"🔎 Parle Chasse aux Mots / Parle Kelime Avı",cumle:"✏️ Parle Complète / Parle Cümleyi Tamamla",dinle:"🔊 Parle Écoute / Parle Dinle ve Bul",resim:"🖼️ Parle Image / Parle Yazıdan Resim Bul",hikayeFr:"📖 Parle Histoire / Parle Hikaye Çevir",hikayeTr:"📚 Parle Histoire / Parle Hikaye Çevir"};
 async function enterMode(m){
   mode=m;sentInvite=null;match=null;curStatus="lobby";paintChips();
-  $("lobbyTitle").textContent=m==="dart"?"🎯 Parle Dart":"🔎 Parle Chasse aux Mots / Parle Kelime Avı";
+  $("lobbyTitle").textContent=MODE_TITLES[m]||m;
   $("inviteBox").innerHTML="";show("scrLobby");
   try{
-    await fb("players/"+me,"PATCH",{name:myName,surname:mySurname,mode:mode,status:"lobby",category:category,lastSeen:now()});
+    await fb("players/"+me,"PATCH",{name:myName,surname:mySurname,origin:myOrigin,mode:mode,status:"lobby",category:category,lastSeen:now()});
     const back=await fb("players/"+me);
     if(!back||back.name!==myName)throw new Error("write check");
     setConn(true);
   }catch(e){noteFail(e&&e.message);$("activeList").innerHTML='<p class="muted">Connexion impossible / Bağlantı kurulamadı.<br>Tu peux jouer avec Parle. / Parle ile oynayabilirsin.</p>';}
   clearInterval(heartbeat);
-  heartbeat=setInterval(async()=>{try{await fb("players/"+me,"PATCH",{name:myName,surname:mySurname,category:category,lastSeen:now(),status:curStatus,mode:mode});}catch(e){}},4000);
+  heartbeat=setInterval(async()=>{try{await fb("players/"+me,"PATCH",{name:myName,surname:mySurname,origin:myOrigin,category:category,lastSeen:now(),status:curStatus,mode:mode});}catch(e){}},4000);
   clearInterval(lobbyPoll);pollLobby();lobbyPoll=setInterval(pollLobby,2000);
 }
 function renderLeaders(players){
   const rows=Object.entries(players||{}).filter(([id,p])=>p&&p.stats&&(p.stats.games||0)>0)
-    .map(([id,p])=>({name:((p.name||"")+" "+(p.surname||"")).trim()||"?",wins:p.stats.wins||0,points:p.stats.points||0,games:p.stats.games||0}))
+    .map(([id,p])=>({name:((p.name||"")+" "+(p.surname||"")).trim()||"?",origin:p.origin||"",wins:p.stats.wins||0,points:p.stats.points||0,games:p.stats.games||0}))
     .sort((x,y)=>y.wins-x.wins||y.points-x.points).slice(0,10);
   const medals=["🥇","🥈","🥉"];
   $("leaderList").innerHTML=rows.length?rows.map((r,i)=>
-    '<div class="player"><div class="avatar">'+(medals[i]||(i+1))+'</div><div><b>'+esc(r.name)+'</b>'+
+    '<div class="player"><div class="avatar">'+(medals[i]||(i+1))+'</div><div><b>'+flag(r.origin)+esc(r.name)+'</b>'+
     '<div class="muted">'+r.wins+' victoire / galibiyet • '+r.points+' points / puan • '+r.games+' partie / maç</div></div></div>').join("")
     :'<p class="muted">Pas encore de résultat. / Henüz sonuç yok. İlk maçı bitiren listeye girer.</p>';
 }
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&mode&&myName)fb("players/"+me,"PATCH",{name:myName,surname:mySurname,category:category,lastSeen:now(),status:curStatus,mode:mode}).catch(()=>{});});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&mode&&myName)fb("players/"+me,"PATCH",{name:myName,surname:mySurname,origin:myOrigin,category:category,lastSeen:now(),status:curStatus,mode:mode}).catch(()=>{});});
 let lobbyBusy=false;
 async function pollLobby(){
   if(!$("scrLobby").classList.contains("on")||lobbyBusy)return;
@@ -356,10 +469,10 @@ async function pollLobby(){
     const nowTs=now();
     const act=Object.entries(players).filter(([id,p])=>id!==me&&p&&p.mode===mode&&p.status==="lobby"&&(nowTs-(p.lastSeen||0)<90000));
     $("conn").textContent="🟢 Connecté / Bağlı • "+(act.length+1)+" actif / aktif";
-    const selfRow='<div class="player"><div class="avatar">'+esc(((myName||"?")[0]+((mySurname||"")[0]||"")).toUpperCase())+'</div><div><b>'+esc(fullName())+'</b><div class="muted">Toi / Sen • En ligne / Aktif</div></div></div>';
+    const selfRow='<div class="player"><div class="avatar">'+esc(((myName||"?")[0]+((mySurname||"")[0]||"")).toUpperCase())+'</div><div><b>'+flag(myOrigin)+esc(fullName())+'</b><div class="muted">'+flag(myOrigin)+originLabel(myOrigin)+' • Toi / Sen • En ligne / Aktif</div></div></div>';
     $("activeList").innerHTML=selfRow+(act.length?act.map(([id,p])=>
-      '<div class="player"><div class="avatar">'+esc(((p.name||"?")[0]+((p.surname||"")[0]||"")).toUpperCase())+'</div><div><b>'+esc(p.name+" "+(p.surname||""))+'</b><div class="muted">En ligne / Aktif</div></div>'+
-      '<button onclick="sendInvite(\''+id+'\',\''+esc((p.name+" "+(p.surname||"")).replace(/'/g,""))+'\')">Envoyer une demande<br>İstek Gönder</button></div>').join("")
+      '<div class="player"><div class="avatar">'+esc(((p.name||"?")[0]+((p.surname||"")[0]||"")).toUpperCase())+'</div><div><b>'+flag(p.origin)+esc(p.name+" "+(p.surname||""))+'</b><div class="muted">'+flag(p.origin)+originLabel(p.origin)+(p.origin?' • ':'')+'En ligne / Aktif</div></div>'+
+      '<button onclick="sendInvite(\''+id+'\',\''+esc((p.name+" "+(p.surname||"")).replace(/'/g,""))+'\',\''+(p.origin||"")+'\')">Envoyer une demande<br>İstek Gönder</button></div>').join("")
       :'<p class="muted">Aucun autre joueur actif. La deuxième personne apparaîtra ici quand elle entrera dans le même jeu.<br>Başka aktif oyuncu yok. İkinci kişi aynı oyuna girince burada görünür.</p>');
     renderLeaders(players);
     renderInvites();
@@ -372,7 +485,7 @@ function renderInvites(){
   const incoming=Object.entries(invitesCache).find(([id,v])=>v&&v.to===me&&v.status==="pending"&&v.mode===mode&&(nowTs-(v.createdAt||0)<90000));
   if(incoming){
     const[id,v]=incoming;
-    html+='<div class="banner"><b>'+esc(v.fromName)+'</b><div class="muted">t\'invite à jouer / seni oyuna davet ediyor</div>'+
+    html+='<div class="banner"><b>'+flag(v.fromOrigin)+esc(v.fromName)+'</b><div class="muted">t\'invite à jouer / seni oyuna davet ediyor</div>'+
     '<div class="row" style="margin-top:10px"><button onclick="acceptInvite(\''+id+'\')">Accepter / Kabul Et</button>'+
     '<button class="btn2" onclick="rejectInvite(\''+id+'\')">Refuser / Reddet</button></div></div>';
   }
@@ -388,18 +501,18 @@ function renderInvites(){
   $("inviteBox").innerHTML=html;
 }
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function makeQids(cat){return shuffle(DATA[cat].map((_,i)=>i)).slice(0,10);}
-function seededQids(mid,cat){const rnd=seeded(hashCode(mid+"-qids-"+cat));const a=DATA[cat].map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,10);}
-async function sendInvite(toId,toName){
+function makeQids(cat){if(isStoryMode(mode)){const n=STORIES[cat].length/10;const start=Math.floor(Math.random()*n)*10;return Array.from({length:10},(_,i)=>start+i);}return shuffle(DATA[cat].map((_,i)=>i)).slice(0,10);}
+function seededQids(mid,cat,modeArg){const rnd=seeded(hashCode(mid+"-qids-"+cat));if(isStoryMode(modeArg)){const n=STORIES[cat].length/10;const start=Math.floor(rnd()*n)*10;return Array.from({length:10},(_,i)=>start+i);}const a=DATA[cat].map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,10);}
+async function sendInvite(toId,toName,toOrigin){
   if(sentInvite||match)return;
   const inc=Object.entries(invitesCache).find(([id,v])=>v&&v.from===toId&&v.to===me&&v.status==="pending"&&v.mode===mode);
   if(inc){acceptInvite(inc[0]);return;}
   const matchId="g"+Math.random().toString(36).slice(2,10),invId="i"+Math.random().toString(36).slice(2,10);
-  const qids=seededQids(matchId,category);
+  const qids=seededQids(matchId,category,mode);
   try{
-    await fb("games/"+matchId,"PUT",{mode:mode,category:category,host:me,guest:toId,hostName:fullName(),guestName:toName,questionIds:qids,round:0,status:"waiting",createdAt:now()});
-    await fb("invites/"+invId,"PUT",{from:me,to:toId,fromName:fullName(),mode:mode,matchId:matchId,status:"pending",createdAt:now()});
-    sentInvite={id:invId,matchId:matchId,toId:toId,toName:toName};curStatus="invited";renderInvites();
+    await fb("games/"+matchId,"PUT",{mode:mode,category:category,host:me,guest:toId,hostName:fullName(),guestName:toName,hostOrigin:myOrigin,guestOrigin:toOrigin||"",questionIds:qids,round:0,status:"waiting",createdAt:now()});
+    await fb("invites/"+invId,"PUT",{from:me,to:toId,fromName:fullName(),fromOrigin:myOrigin,mode:mode,matchId:matchId,status:"pending",createdAt:now()});
+    sentInvite={id:invId,matchId:matchId,toId:toId,toName:toName,toOrigin:toOrigin||""};curStatus="invited";renderInvites();
   }catch(e){noteFail(e&&e.message);}
 }
 async function cancelInvite(){
@@ -423,9 +536,9 @@ async function hostEnter(s){
 }
 function newMatchBase(type,g,isHost){
   return{type:type,id:g?g.id||sentInvite&&sentInvite.matchId:"bot",mode:g?g.mode:mode,category:g?g.category:category,
-  qids:g?(Array.isArray(g.questionIds)&&g.questionIds.length===10?g.questionIds.slice():seededQids(g.id||(sentInvite&&sentInvite.matchId)||"",g.category||category)):makeQids(category),round:g?(g.round||0):0,roundStartedAt:g?(g.roundStartedAt||now()):now(),
-  oppId:g?(isHost?g.guest:g.host):"bot-parle",oppName:g?(isHost?g.guestName:g.hostName):"Parle",isHost:!!isHost,
-  scores:[0,0],roundResults:{},myChoice:null,oppChoice:null,revealed:false,readyMe:false,readyOpp:false,scored:{},advancing:false,pollCount:0,opts:[],correct:0};
+  qids:g?(Array.isArray(g.questionIds)&&g.questionIds.length===10?g.questionIds.slice():seededQids(g.id||(sentInvite&&sentInvite.matchId)||"",g.category||category,g.mode||mode)):makeQids(category),round:g?(g.round||0):0,roundStartedAt:g?(g.roundStartedAt||now()):now(),
+  oppId:g?(isHost?g.guest:g.host):"bot-parle",oppName:g?(isHost?g.guestName:g.hostName):"Parle",oppOrigin:g?(isHost?g.guestOrigin:g.hostOrigin)||"":"",isHost:!!isHost,
+  scores:[0,0],roundResults:{},myChoice:null,oppChoice:null,myText:null,oppText:null,targetWord:"",blankSentence:"",letters:[],built:[],revealed:false,readyMe:false,readyOpp:false,scored:{},advancing:false,pollCount:0,opts:[],correct:0};
 }
 function startBot(){
   clearInterval(lobbyPoll);curStatus="match";match=newMatchBase("bot",null,false);match.id="bot"+Date.now();
@@ -443,16 +556,17 @@ function hashCode(s){let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))
 function seeded(seed){let x=seed||1;return()=>{x=(x*1103515245+12345)%2147483648;return x/2147483648;};}
 function optionsFor(qid){
   const rnd=seeded(hashCode(match.id+"-"+match.round+"-"+qid));
-  const others=DATA[match.category].map((_,i)=>i).filter(i=>i!==qid);
+  const ds=isStoryMode(match.mode)?STORIES[match.category]:DATA[match.category];const others=ds.map((_,i)=>i).filter(i=>i!==qid);
   for(let i=others.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[others[i],others[j]]=[others[j],others[i]];}
   const opts=[qid].concat(others.slice(0,3));
   for(let i=opts.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}
   return{opts:opts,correct:opts.indexOf(qid)};
 }
-function curItem(){return DATA[match.category][match.qids[match.round]];}
+function curItem(){return itemAt(match.qids[match.round]);}
 function startRound(){
-  match.myChoice=null;match.oppChoice=null;match.revealed=false;match.readyMe=false;match.readyOpp=false;match.advancing=false;
+  match.myChoice=null;match.oppChoice=null;match.myText=null;match.oppText=null;match.built=[];match.revealed=false;match.readyMe=false;match.readyOpp=false;match.advancing=false;
   const qid=match.qids[match.round],o=optionsFor(qid);match.opts=o.opts;match.correct=o.correct;
+  if(match.mode==="cumle")setupCumle();
   show("scrGame");renderQuestion();
   clearInterval(timerInt);timerInt=setInterval(tick,200);tick();
   if(match.type==="bot"){
@@ -462,24 +576,109 @@ function startRound(){
       const acc=difficulty==="kolay"?.45:difficulty==="orta"?.7:.9;
       if(Math.random()<acc)match.oppChoice=match.correct;
       else{const wrong=[0,1,2,3].filter(i=>i!==match.correct);match.oppChoice=wrong[Math.floor(Math.random()*3)];}
+      if(match.mode==="cumle")match.oppText=match.oppChoice===match.correct?match.targetWord:targetFor(promptText(itemAt(match.opts[match.oppChoice]))).word;
       $("gameStatus").textContent="Parle a répondu / Parle cevap verdi";
       checkReveal(false);
     },delay);
   }
 }
+function targetFor(text){
+  const re=/[A-Za-zÀ-ÖØ-öø-ÿĞğİıŞş]+/g;let m,best=null;
+  while((m=re.exec(text))!==null){const after=text[m.index+m[0].length];if(after==="'"||after==="’")continue;if(!best||m[0].length>=best.word.length)best={word:m[0],index:m.index};}
+  if(!best)return{word:text,blank:"______"};
+  return{word:best.word,blank:text.slice(0,best.index)+"______"+text.slice(best.index+best.word.length)};
+}
+function setupCumle(){
+  const t=targetFor(promptText(curItem()));match.targetWord=t.word;match.blankSentence=t.blank;match.built=[];
+  const rnd=seeded(hashCode(match.id+"-letters-"+match.round+"-"+match.qids[match.round]));
+  const arr=t.word.split("").map(ch=>({ch:ch,used:false}));
+  for(let i=arr.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}
+  if(arr.length>1&&arr.map(x=>x.ch).join("").toLowerCase()===t.word.toLowerCase())arr.push(arr.shift());
+  match.letters=arr;
+}
+function renderCumle(){
+  $("playArea").className="cumleWrap";
+  const answered=match.myChoice!==null||match.revealed;
+  const slots=match.targetWord.split("").map((_,i)=>{
+    const ch=match.built[i]!==undefined?match.letters[match.built[i]].ch:"";
+    let cls="slot"+(ch?" filled":"");
+    if(match.revealed&&ch)cls+=match.myChoice===match.correct?" good":" bad";
+    return '<div class="'+cls+'">'+esc(ch)+'</div>';
+  }).join("");
+  const tiles=match.letters.map((l,i)=>'<button class="letterTile" '+(l.used||answered?"disabled":"")+' onclick="tapLetter('+i+')">'+esc(l.ch)+'</button>').join("");
+  $("playArea").innerHTML='<div class="muted center">Touche les lettres dans l\'ordre / Harflere sırayla dokun</div>'+
+    '<div class="slots">'+slots+'</div><div class="letters">'+tiles+'</div>'+
+    '<div class="cumleBtns"><button class="btn2" '+(answered||!match.built.length?"disabled":"")+' onclick="deleteLetter()">⌫ Effacer / Sil</button>'+
+    '<button class="btn2" '+(answered||!match.built.length?"disabled":"")+' onclick="clearLetters()">↺ Recommencer / Baştan</button>'+
+    '<button class="checkBtn" '+(answered||match.built.length!==match.targetWord.length?"disabled":"")+' onclick="submitWord()">Valider / Kontrol et</button></div>';
+}
+function tapLetter(i){
+  if(!match||match.mode!=="cumle"||match.revealed||match.myChoice!==null)return;
+  if(match.letters[i].used||match.built.length>=match.targetWord.length)return;
+  match.letters[i].used=true;match.built.push(i);renderCumle();
+}
+function deleteLetter(){
+  if(!match||match.myChoice!==null||match.revealed||!match.built.length)return;
+  const i=match.built.pop();match.letters[i].used=false;renderCumle();
+}
+function clearLetters(){
+  if(!match||match.myChoice!==null||match.revealed)return;
+  match.built.forEach(i=>match.letters[i].used=false);match.built=[];renderCumle();
+}
+async function submitWord(){
+  if(!match||match.mode!=="cumle"||match.revealed||match.myChoice!==null)return;
+  if(match.built.length!==match.targetWord.length)return;
+  const word=match.built.map(i=>match.letters[i].ch).join("");
+  const ok=word.toLowerCase()===match.targetWord.toLowerCase();
+  await choose(ok?match.correct:(match.correct+1)%4,word);
+}
 function renderQuestion(){
   const it=curItem();
-  $("scoreMe").textContent=fullName()+" : "+match.scores[0];
-  $("scoreOpp").textContent=match.oppName+" : "+match.scores[1];
+  $("scoreMe").textContent=flag(myOrigin)+fullName()+" : "+match.scores[0];
+  $("scoreOpp").textContent=flag(match.oppOrigin)+match.oppName+" : "+match.scores[1];
   $("roundInfo").textContent="Question / Soru "+(match.round+1)+" / 10 • Code/Kod: "+String(match.id).slice(-4);
-  $("qWord").textContent=it[0];
-  $("qPron").textContent="Prononciation / Okunuş: "+it[2];
-  $("gameStatus").textContent=match.mode==="dart"?"Tire sur la bonne réponse / Doğru cevaba at":"Choisis la bonne carte / Doğru kartı seç";
-  const labels=match.opts.map(i=>DATA[match.category][i][1]);
+  $("qWord").className="word"+(isStoryMode(match.mode)?" story":"");
+  if(match.mode==="cumle"){
+    $("qAsk").textContent="Complète la phrase / Cümleyi tamamla";
+    $("qWord").textContent=match.blankSentence;
+    $("qPron").textContent="Sens / Anlamı: "+answerText(it);
+    $("speakBtn").classList.add("hidden");
+    $("gameStatus").textContent="Trouve le mot manquant / Eksik kelimeyi bul";
+  }else if(isStoryMode(match.mode)){
+    $("qAsk").textContent=match.mode==="hikayeFr"?"Lis l'histoire et traduis en turc / Hikayeyi oku, Türkçeye çevir":"Lis en turc et traduis en français / Türkçe oku, Fransızcaya çevir";
+    $("qWord").textContent=promptText(it);
+    $("qPron").textContent=pronFor();
+    $("speakBtn").classList.add("hidden");
+    $("gameStatus").textContent=match.mode==="hikayeFr"?"Traduis en turc / Türkçeye çevir":"Traduis en français / Fransızcaya çevir";
+  }else if(match.mode==="dinle"){
+    $("qAsk").textContent="Écoute et trouve / Dinle ve bul";
+    $("qWord").textContent="🔊 ?";
+    $("qPron").textContent="Touche le bouton pour écouter / Dinlemek için düğmeye bas";
+    $("speakBtn").classList.add("hidden");
+    $("gameStatus").textContent="Écoute et choisis / Dinle ve seç";
+  }else{
+    $("qAsk").textContent="Que veut dire ceci ? / Bu ne demek?";
+    $("qWord").textContent=promptText(it);
+    $("qPron").textContent="Prononciation / Okunuş: "+pronFor();
+    $("speakBtn").classList.remove("hidden");
+    $("gameStatus").textContent=match.mode==="dart"?"Tire sur la bonne réponse / Doğru cevaba at":match.mode==="resim"?"Trouve la bonne image / Doğru resmi bul":"Choisis la bonne carte / Doğru kartı seç";
+  }
+  const labels=match.opts.map(i=>answerText(itemAt(i)));
   if(match.mode==="dart"){
     $("playArea").className="boardWrap";
     const nums=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5].map((n,i)=>{const a=(-90+i*18)*Math.PI/180;return '<span class="num" style="left:'+(50+45.5*Math.cos(a))+'%;top:'+(50+45.5*Math.sin(a))+'%">'+n+'</span>';}).join("");
     $("playArea").innerHTML='<div class="board" id="board"><div class="wires"></div><div class="ring ringOuter"></div><div class="ring ringInner"></div><div class="bull"></div>'+nums+labels.map((t,i)=>'<button class="target t'+i+'" onclick="choose('+i+')"><span class="letter">'+'ABCD'[i]+'</span><span>'+esc(t)+'</span></button>').join("")+'</div>';
+  }else if(match.mode==="resim"){
+    $("playArea").className="cards";
+    $("playArea").innerHTML=match.opts.map((oi,i)=>'<button class="picard" onclick="choose('+i+')"><span class="letter">'+'ABCD'[i]+'</span><span class="pic">'+EMOJI[match.category][oi]+'</span></button>').join("");
+  }else if(isStoryMode(match.mode)){
+    $("playArea").className="cards storyCards";
+    $("playArea").innerHTML=labels.map((t,i)=>'<button class="acard" onclick="choose('+i+')"><span class="letter">'+'ABCD'[i]+'</span>'+esc(t)+'</button>').join("");
+  }else if(match.mode==="cumle"){
+    renderCumle();
+  }else if(match.mode==="dinle"){
+    $("playArea").className="listenWrap";
+    $("playArea").innerHTML='<button class="listenBtn" id="listenBtn" onclick="speakWord()">🔊 Écouter / Dinle</button><div class="cards">'+labels.map((t,i)=>'<button class="acard" onclick="choose('+i+')"><span class="letter">'+'ABCD'[i]+'</span>'+esc(t)+'</button>').join("")+'</div>';
   }else{
     $("playArea").className="cards";
     $("playArea").innerHTML=labels.map((t,i)=>'<button class="acard" onclick="choose('+i+')"><span class="letter">'+'ABCD'[i]+'</span>'+esc(t)+'</button>').join("");
@@ -488,18 +687,47 @@ function renderQuestion(){
 function speakWord(){
   try{const u=new SpeechSynthesisUtterance(curItem()[0]);u.lang="fr-FR";speechSynthesis.speak(u);}catch(e){}
 }
-async function choose(i){
+let storyCat=1,storyIdx=0;
+function openStory(){storyCat=1;storyIdx=0;renderStory();show("scrStory");}
+function pickStory(i){storyIdx=i;renderStory();}
+function renderStory(){
+  document.querySelectorAll("#storyCatChips .chip").forEach(b=>b.classList.toggle("sel",+b.dataset.scat===storyCat));
+  const titles=STORY_TITLES[storyCat];
+  $("storyPick0").textContent="1. "+titles[0][0]+" / "+titles[0][1];
+  $("storyPick1").textContent="2. "+titles[1][0]+" / "+titles[1][1];
+  $("storyPick0").classList.toggle("sel",storyIdx===0);
+  $("storyPick1").classList.toggle("sel",storyIdx===1);
+  $("storyTitle").textContent=titles[storyIdx][0]+" / "+titles[storyIdx][1];
+  const items=STORIES[storyCat].slice(storyIdx*10,storyIdx*10+10);
+  $("storyList").innerHTML=items.map((it,i)=>'<div class="storyPair"><span class="storyNum">'+(i+1)+'</span><div class="storyFr">🇫🇷 '+esc(it[0])+'</div><div class="storyTr">🇹🇷 '+esc(it[1])+'</div></div>').join("");
+}
+document.querySelectorAll("#storyCatChips .chip").forEach(b=>b.onclick=()=>{storyCat=+b.dataset.scat;storyIdx=0;renderStory();});
+function speakSentence(i){
+  try{const it=STORIES[storyCat][storyIdx*10+i];
+    const u=new SpeechSynthesisUtterance(it[0]);u.lang="fr-FR";speechSynthesis.speak(u);
+    const v=new SpeechSynthesisUtterance(it[1]);v.lang="tr-TR";speechSynthesis.speak(v);
+  }catch(e){}
+}
+function speakStoryAll(){
+  try{STORIES[storyCat].slice(storyIdx*10,storyIdx*10+10).forEach(it=>{
+    const u=new SpeechSynthesisUtterance(it[0]);u.lang="fr-FR";speechSynthesis.speak(u);
+    const v=new SpeechSynthesisUtterance(it[1]);v.lang="tr-TR";speechSynthesis.speak(v);
+  });}catch(e){}
+}
+function stopStory(){try{speechSynthesis.cancel();}catch(e){}}
+async function choose(i,text){
   if(!match||match.revealed||match.myChoice!==null)return;
-  if(now()-match.roundStartedAt>20000)return;
-  match.myChoice=i;paintChoices();
+  if(now()-match.roundStartedAt>roundLimitMs())return;
+  match.myChoice=i;match.myText=text||null;paintChoices();
   $("gameStatus").textContent=match.oppChoice===null?"En attente de l'adversaire / Rakip bekleniyor":"";
   if(match.type==="online"){
-    try{await fb("games/"+match.id+"/answers/"+me,"PUT",{round:match.round,choice:i,at:now()});}catch(e){noteFail(e&&e.message);}
+    try{await fb("games/"+match.id+"/answers/"+me,"PUT",{round:match.round,choice:i,text:match.myText,at:now()});}catch(e){noteFail(e&&e.message);}
   }
   checkReveal(false);
 }
 function paintChoices(){
-  const els=document.querySelectorAll(match.mode==="dart"?".target":".acard");
+  if(match.mode==="cumle"){renderCumle();return;}
+  const els=document.querySelectorAll(match.mode==="dart"?".target":match.mode==="resim"?".picard":".acard");
   els.forEach((el,i)=>{
     el.classList.toggle("sel",i===match.myChoice&&!match.revealed);
     if(match.revealed){
@@ -531,41 +759,46 @@ function paintClassesOnly(){
 }
 function tick(){
   if(!match)return;
-  const left=20-(now()-match.roundStartedAt)/1000;
+  const left=roundLimitMs()/1000-(now()-match.roundStartedAt)/1000;
   $("timer").textContent=Math.max(0,Math.ceil(left));$("timer").classList.toggle("danger",left<=5&&left>0);
-  if(left<=0)checkReveal(true);
+  if(left<=0){
+    if(match.mode==="cumle"&&match.myChoice===null&&match.built.length===match.targetWord.length)submitWord();
+    checkReveal(true);
+  }
 }
 function recomputeScores(){
   let a=0,b=0;
   Object.values(match.roundResults||{}).forEach(r=>{if(r.me===r.correct)a+=10;if(r.opp===r.correct)b+=10;});
   match.scores=[a,b];
-  $("scoreMe").textContent=fullName()+" : "+a;
-  $("scoreOpp").textContent=match.oppName+" : "+b;
+  $("scoreMe").textContent=flag(myOrigin)+fullName()+" : "+a;
+  $("scoreOpp").textContent=flag(match.oppOrigin)+match.oppName+" : "+b;
 }
 function updateInfoChoices(){
-  $("infoChoices").innerHTML="<b>"+esc(fullName())+":</b> "+esc(choiceText(match.myChoice))+"<br><b>"+esc(match.oppName)+":</b> "+esc(choiceText(match.oppChoice));
+  $("infoChoices").innerHTML="<b>"+flag(myOrigin)+esc(fullName())+":</b> "+esc(choiceText(match.myChoice,match.myText))+"<br><b>"+flag(match.oppOrigin)+esc(match.oppName)+":</b> "+esc(choiceText(match.oppChoice,match.oppText));
   $("infoScore").textContent=match.scores[0]+" — "+match.scores[1];
 }
 function checkReveal(force){
   if(!match||match.revealed)return;
-  const timedOut=now()-match.roundStartedAt>=20000;
+  const timedOut=now()-match.roundStartedAt>=roundLimitMs();
   if(!((match.myChoice!==null&&match.oppChoice!==null)||force&&timedOut))return;
+  if(match.mode==="cumle"&&match.myChoice===null&&match.built.length)match.myText=match.built.map(i=>match.letters[i].ch).join("");
   match.revealed=true;
   match.roundResults[match.round]={me:match.myChoice,opp:match.oppChoice,correct:match.correct};
   recomputeScores();
-  $("scoreMe").textContent=fullName()+" : "+match.scores[0];
-  $("scoreOpp").textContent=match.oppName+" : "+match.scores[1];
-  $("gameStatus").textContent="Réponse / Cevap: "+curItem()[1];
+  $("scoreMe").textContent=flag(myOrigin)+fullName()+" : "+match.scores[0];
+  $("scoreOpp").textContent=flag(match.oppOrigin)+match.oppName+" : "+match.scores[1];
+  $("gameStatus").textContent="Réponse / Cevap: "+(match.mode==="cumle"?match.targetWord:answerText(curItem()));
   paintChoices();
   setTimeout(showInfo,1000);
 }
-function choiceText(c){return c===null?"—":DATA[match.category][match.opts[c]][1];}
+function choiceText(c,text){if(match.mode==="cumle")return text||(c===null?"—":c===match.correct?match.targetWord:"—");return c===null?"—":answerText(itemAt(match.opts[c]));}
 function showInfo(){
   if(!match)return;
   const it=curItem();
-  $("infoFr").textContent=it[0];
-  $("infoPron").textContent="Prononciation / Okunuş: "+it[2];
-  $("infoTr").textContent=it[1];
+  $("infoFr").className="infoWord"+(isStoryMode(match.mode)?" story":"");
+  $("infoFr").textContent=promptText(it);
+  $("infoPron").textContent=isStoryMode(match.mode)?pronFor():"Prononciation / Okunuş: "+pronFor();
+  $("infoTr").textContent=answerText(it);
   updateInfoChoices();
   $("readyBtn").disabled=false;$("forceBtn").classList.add("hidden");$("infoErr").textContent="";
   show("scrInfo");paintReady();
@@ -574,8 +807,8 @@ function showInfo(){
   }
 }
 function paintReady(){
-  $("readyMe").textContent=(match.readyMe?"✅ ":"⏳ ")+fullName()+(match.readyMe?" — Prêt / Hazır":" — En train de lire / Okuyor");
-  $("readyOpp").textContent=(match.readyOpp?"✅ ":"⏳ ")+match.oppName+(match.readyOpp?" — Prêt / Hazır":" — En train de lire / Okuyor");
+  $("readyMe").textContent=(match.readyMe?"✅ ":"⏳ ")+flag(myOrigin)+fullName()+(match.readyMe?" — Prêt / Hazır":" — En train de lire / Okuyor");
+  $("readyOpp").textContent=(match.readyOpp?"✅ ":"⏳ ")+flag(match.oppOrigin)+match.oppName+(match.readyOpp?" — Prêt / Hazır":" — En train de lire / Okuyor");
 }
 async function readyClick(){
   if(!match||match.readyMe)return;
@@ -608,7 +841,7 @@ async function pollMatch(){
   if(!match||match.type!=="online"||match.pollBusy)return;
   match.pollBusy=true;
   try{
-    if(match.myChoice!==null&&match.pollCount%3===0)await fb("games/"+match.id+"/answers/"+me,"PUT",{round:match.round,choice:match.myChoice,at:now()});
+    if(match.myChoice!==null&&match.pollCount%3===0)await fb("games/"+match.id+"/answers/"+me,"PUT",{round:match.round,choice:match.myChoice,text:match.myText,at:now()});
     if(match.readyMe&&match.pollCount%3===0&&$("scrInfo").classList.contains("on"))await fb("games/"+match.id+"/ready/"+me,"PUT",match.round);
     const g=await fb("games/"+match.id);if(!g)return;
     if(g.leftBy&&g.leftBy!==me){opponentLeft();return;}
@@ -621,7 +854,7 @@ async function pollMatch(){
     if(qChanged&&match.myChoice===null&&!match.revealed&&$("scrGame").classList.contains("on")){startRound();return;}
     const oa=g.answers&&g.answers[match.oppId];
     if(oa&&oa.round===match.round&&match.oppChoice===null){
-      match.oppChoice=oa.choice;
+      match.oppChoice=oa.choice;match.oppText=oa.text||null;
       if(match.revealed){
         if(match.roundResults[match.round])match.roundResults[match.round].opp=oa.choice;
         recomputeScores();paintChoices();
@@ -664,7 +897,7 @@ function showResult(){
   clearInterval(matchPoll);clearInterval(timerInt);
   const a=match.scores[0],b=match.scores[1];
   $("resultText").textContent=a>b?"🏆 Tu as gagné ! / Kazandın!":a<b?"🏆 "+match.oppName+" a gagné / kazandı":"🤝 Égalité / Berabere";
-  $("resultScore").textContent=fullName()+" "+a+" — "+b+" "+match.oppName;
+  $("resultScore").textContent=flag(myOrigin)+fullName()+" "+a+" — "+b+" "+flag(match.oppOrigin)+match.oppName;
   if(match.type==="online"&&match.isHost)fb("games/"+match.id,"PATCH",{status:"finished"}).catch(()=>{});
   if(!match.recorded){match.recorded=true;recordStats(a,b);}
   match=null;curStatus="lobby";show("scrResult");
@@ -685,7 +918,7 @@ async function backMode(){
 window.addEventListener("pagehide",()=>{
   try{fetch(DB+"/players/"+me+".json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:"offline",lastSeen:0}),keepalive:true});}catch(e){}
 });
-if(myName&&mySurname)$("hello").textContent="Bonjour / Merhaba, "+fullName();
+if(myName&&mySurname)$("hello").textContent="Bonjour / Merhaba, "+flag(myOrigin)+fullName();
 </script>
 </body>
 </html>
