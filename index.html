@@ -202,7 +202,14 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 .storyFr{font-size:20px;font-weight:900;line-height:1.4}
 .storyTr{font-size:18px;font-weight:750;line-height:1.4;color:#fde68a;margin-top:7px}
 .storyBtns{display:flex;gap:8px;margin-top:12px}
-.storyBtns button{flex:1;padding:11px 6px;font-size:14px}
+.storyBtns button{flex:1;padding:12px 4px;font-size:14px;border-radius:14px}
+.storyBtns button:nth-child(1){background:linear-gradient(135deg,#2563eb,#1e3a8a)}
+.storyBtns button:nth-child(2){background:linear-gradient(135deg,#dc2626,#7f1d1d)}
+.storyBtns button:nth-child(3){background:linear-gradient(135deg,#f59e0b,#b45309);color:#431407}
+.storyAudioBtns{display:flex;gap:8px}
+.storyAudioBtns button{flex:1;padding:14px 6px;font-size:15px}
+.storyAudioBtns .allBtn{background:linear-gradient(135deg,#22c55e,#15803d);color:#052e16}
+.storyAudioBtns .stopBtn{background:linear-gradient(135deg,#475569,#1e293b)}
 .aboutCard{background:linear-gradient(160deg,#ffffff14,#ffffff08);border:1px solid #ffffff2e;border-radius:20px;padding:18px 16px;text-align:left}
 .aboutCard h2{margin:0 0 10px;font-size:20px;text-align:center}
 .aboutCard p{margin:0 0 12px;line-height:1.55;font-size:15px;opacity:.95}
@@ -215,7 +222,17 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 .shareQuote{font-style:italic;line-height:1.5;margin:14px 2px 6px;font-size:16px}
 .shareInvite{line-height:1.5;margin:6px 2px 14px;font-size:15px;opacity:.96}
 .shareBtn{background:linear-gradient(135deg,#ffd84d,#f59e0b);color:#431407;font-size:18px;box-shadow:0 10px 22px #0007}
+.enterBtn{background:linear-gradient(135deg,#4ade80,#16a34a);color:#052e16;font-size:20px;font-weight:900;padding:18px 16px;box-shadow:0 12px 26px #16a34a66}
+#scrMode .modeBtn.bonusBtn{background:linear-gradient(135deg,#22c55e,#15803d 55%,#14532d);border:3px solid #ffd84d;box-shadow:0 14px 30px #22c55e55}
+.bonusBar{background:linear-gradient(135deg,#14532d,#166534);border:2px solid #4ade80;border-radius:16px;padding:10px 8px;text-align:center;font-weight:900;font-size:16px;line-height:1.45}
 .shareHint{font-size:13px;opacity:.9;line-height:1.45;margin:10px 2px 0}
+.followCard{text-align:center;border:2px solid #f2b705;background:linear-gradient(160deg,#3b1030,#1d1030 60%,#14213d)}
+.followLock{font-size:44px;line-height:1;margin:4px 0 8px}
+.followSteps{text-align:left;line-height:1.65;font-weight:700;background:#ffffff10;border:1px solid #ffffff22;border-radius:16px;padding:12px 14px;margin:14px 0}
+.followBtn{display:block;text-decoration:none;text-align:center;border-radius:16px;padding:18px 16px;font-size:19px;font-weight:950;color:#fff;background:linear-gradient(135deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf 85%,#4f5bd5);box-shadow:0 12px 28px #d6297666}
+.followBtn:active{transform:scale(.98)}
+#followDoneBtn{margin-top:12px}
+#followDoneBtn:disabled{opacity:.45;filter:grayscale(.6)}
 </style>
 </head>
 <body>
@@ -224,7 +241,20 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 <section id="scrName" class="screen on">
   <h1>Parle Türkçe</h1>
   <p class="sub">Joue en français et en turc / Fransızca ve Türkçe oyna</p>
-  <div class="card">
+  <div class="card followCard" id="followCard">
+    <div class="followLock">🔒</div>
+    <h2>Suis-nous d'abord / Önce Takip Et</h2>
+    <p class="muted">🇫🇷 Pour jouer, suis d'abord <b>@parle.turkce</b> sur Instagram.<br>🇹🇷 Oynamak için önce Instagram'da <b>@parle.turkce</b> hesabını takip et.</p>
+    <div class="followSteps">
+      1️⃣ Touche le bouton Instagram / Instagram düğmesine bas<br>
+      2️⃣ Suis le compte / Hesabı takip et<br>
+      3️⃣ Reviens ici et entre dans le jeu / Buraya dön, oyuna gir 🎮
+    </div>
+    <a class="followBtn" href="https://www.instagram.com/parle.turkce" target="_blank" rel="noopener" onclick="markFollowOpened()">📸 Suivre @parle.turkce<br>@parle.turkce'yi Takip Et</a>
+    <button class="enterBtn" id="followDoneBtn" onclick="confirmFollow()" disabled>✅ J'ai suivi, entrer / Takip Ettim, Oyuna Gir</button>
+    <p id="followErr" class="muted center">Le bouton vert s'ouvre après le passage sur Instagram. / Yeşil düğme, Instagram'a gittikten sonra açılır.</p>
+  </div>
+  <div class="card hidden" id="nameCard">
     <label>Prénom / İsim</label>
     <input id="inpName" autocomplete="given-name" placeholder="Prénom / İsim">
     <label>Nom / Soy isim</label>
@@ -235,10 +265,10 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
       <button class="chip originBtn" data-origin="fr">🇫🇷 Français<br>Fransız</button>
     </div>
     <div style="height:16px"></div>
-    <button onclick="saveName()">Continuer / Devam et</button>
+    <button class="enterBtn" onclick="saveName()">🎮 Entrer dans le jeu / Oyuna Gir</button>
     <p id="nameErr" class="muted center"></p>
   </div>
-  <div class="aboutCard">
+  <div class="aboutCard hidden" id="aboutCard">
     <h2>ℹ️ À propos / Hakkımızda</h2>
     <p>🇫🇷 <b>Parle Türkçe</b> rapproche les francophones et les turcophones autour d'un jeu simple et joyeux. Notre objectif : apprendre les mots du quotidien en jouant, écouter la prononciation, découvrir l'autre culture et créer de vrais échanges entre les deux langues. Notre vision : faire de chaque partie un petit pont entre la France et la Turquie, où l'on apprend sans peur de se tromper et où chaque mot rapproche les personnes.</p>
     <p>🇹🇷 <b>Parle Türkçe</b>, Fransızca ve Türkçe konuşanları basit ve eğlenceli bir oyunda buluşturur. Amacımız: günlük kelimeleri oynayarak öğretmek, telaffuzu duyurmak, diğer kültürü tanıtmak ve iki dil arasında gerçek bir bağ kurmak. Vizyonumuz: her oyunu Fransa ile Türkiye arasında küçük bir köprü yapmak; hata yapmaktan korkmadan öğrenilen, her kelimenin insanları birbirine yaklaştırdığı bir alan oluşturmak.</p>
@@ -260,14 +290,16 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <small>Écoute le français et trouve la bonne image / Fransızcayı dinle, doğru resmi bul</small></button>
   <button class="modeBtn" onclick="enterMode('resim')">🖼️ Parle Image / Parle Yazıdan Resim Bul
     <small>Lis et trouve la bonne image / Yazıyı oku, doğru resmi bul</small></button>
+  <button class="modeBtn bonusBtn" onclick="enterMode('bonus')">⭐ Bonus Voyage / Bonus Yolculuk
+    <small>Cœurs, XP et série, exercices mélangés / Can, XP ve seri, karışık sorular</small></button>
   <button class="modeBtn" onclick="openStory()">📖 Parle Histoire / Parle Hikaye Alanı
     <small>Lis en français et en turc ensemble / Fransızca ve Türkçesi birlikte oku</small></button>
 </section>
 
 <section id="scrStory" class="screen">
   <div class="row">
-    <button class="btn2 leave" onclick="show('scrMode')">← Retour / Geri</button>
-    <span class="pill">v29</span>
+    <button class="btn2 leave" onclick="stopStory();show('scrMode')">← Retour / Geri</button>
+    <span class="pill">v34</span>
   </div>
   <h1 style="font-size:31px">📖 Histoire / Hikaye</h1>
   <p class="sub">Le français et le turc ensemble, phrase par phrase<br>Fransızca ve Türkçesi birlikte, cümle cümle</p>
@@ -281,6 +313,10 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <button class="chip" id="storyPick1" onclick="pickStory(1)"></button>
   </div>
   <h2 id="storyTitle" class="center" style="font-size:23px;margin:4px 0"></h2>
+  <div class="storyAudioBtns">
+    <button class="allBtn" onclick="speakStoryAll()">🔊 Tout écouter / Hepsini Dinle</button>
+    <button class="stopBtn" onclick="stopStory()">⏹ Arrêter / Durdur</button>
+  </div>
   <div class="storyList" id="storyList"></div>
 </section>
 
@@ -290,7 +326,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <span id="conn" class="pill" style="cursor:pointer" onclick="enterMode(mode)">…</span>
   </div>
   <div id="connErr" class="muted center"></div>
-  <div class="muted center">v29</div>
+  <div class="muted center">v34</div>
   <h1 id="lobbyTitle" style="font-size:27px;margin:2px 0"></h1>
   <div class="card">
     <h2>Catégorie / Kategori</h2>
@@ -329,6 +365,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <button class="leave" onclick="leaveMatch()">✕</button>
   </div>
   <div class="muted center" id="roundInfo"></div>
+  <div class="bonusBar hidden" id="bonusBar"></div>
   <div class="qstrip">
     <div class="ask" id="qAsk">Que veut dire ceci ? / Bu ne demek?</div>
     <div class="word" id="qWord"></div>
@@ -372,6 +409,9 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <div class="shareScore" id="shareScore"></div>
     <p class="shareQuote" id="shareQuote"></p>
     <p class="shareInvite" id="shareInvite"></p>
+    <p class="shareHint" id="shareLink" style="font-weight:800;opacity:1"></p>
+    <button class="enterBtn" onclick="show('scrMode')">🎮 Entrer dans le jeu / Oyuna Gir</button>
+    <div style="height:10px"></div>
     <button class="shareBtn" id="shareBtn" onclick="shareResult()">📣 Partager / Paylaş</button>
     <p class="shareHint">En touchant Partager, l'image de ton score se prépare toute seule et les applications de partage s'ouvrent : Instagram, WhatsApp… / Paylaşa basınca skor resmin kendiliğinden hazırlanır, Instagram, WhatsApp gibi paylaşım alanları açılır 📲</p>
     <p class="shareHint" id="shareMsg"></p>
@@ -450,7 +490,42 @@ function setConn(ok,err){
   const ce=$("connErr");
   if(ce)ce.textContent=ok?"":("Erreur / Hata: "+(err||"")+" — touche le texte rouge pour réessayer / tekrar denemek için kırmızı yazıya bas");
 }
+let followOpenedAt=0;
+function hasFollowed(){return localStorage.getItem("pt_followed")==="1";}
+function paintFollowGate(){
+  const ok=hasFollowed();
+  $("followCard").classList.toggle("hidden",ok);
+  $("nameCard").classList.toggle("hidden",!ok);
+  $("aboutCard").classList.toggle("hidden",!ok);
+}
+function enableFollowDone(){
+  if(!followOpenedAt)return;
+  $("followDoneBtn").disabled=false;
+  $("followErr").textContent="✅ Tu peux entrer. / Artık oyuna girebilirsin.";
+}
+function markFollowOpened(){
+  followOpenedAt=Date.now();
+  $("followErr").textContent="📸 Suis le compte, puis reviens ici. / Hesabı takip et, sonra buraya dön.";
+  setTimeout(enableFollowDone,5000);
+}
+document.addEventListener("visibilitychange",()=>{
+  if(followOpenedAt&&!document.hidden&&Date.now()-followOpenedAt>1500)enableFollowDone();
+});
+function confirmFollow(){
+  if($("followDoneBtn").disabled)return;
+  localStorage.setItem("pt_followed","1");
+  paintFollowGate();
+  try{window.scrollTo(0,0);}catch(e){}
+}
+function requireFollow(){
+  if(hasFollowed())return true;
+  show("scrName");paintFollowGate();
+  $("followErr").textContent="🔒 Suis d'abord @parle.turkce. / Önce @parle.turkce hesabını takip et.";
+  return false;
+}
+paintFollowGate();
 function saveName(){
+  if(!requireFollow())return;
   myName=$("inpName").value.trim();mySurname=$("inpSurname").value.trim();
   if(!myName||!mySurname){$("nameErr").textContent="Écris ton prénom et ton nom. / İsim ve soy ismin ikisini de yaz.";return;}
   if(!myOrigin){$("nameErr").textContent="Choisis : turc ou français ? / Seç: Türk müsün Fransız mısın?";return;}
@@ -464,8 +539,9 @@ function paintChips(){
   document.querySelectorAll("#catChips .chip").forEach(b=>b.classList.toggle("sel",+b.dataset.cat===category));
   document.querySelectorAll("#diffChips .chip").forEach(b=>b.classList.toggle("sel",b.dataset.diff===difficulty));
 }
-const MODE_TITLES={dart:"🎯 Parle Dart",kelime:"🔎 Parle Chasse aux Mots / Parle Kelime Avı",cumle:"✏️ Parle Complète / Parle Cümleyi Tamamla",dinle:"🔊 Parle Écoute / Parle Dinle ve Bul",dinresim:"🔊🖼️ Parle Écoute Image / Parle Dinle ve Resim Bul",resim:"🖼️ Parle Image / Parle Yazıdan Resim Bul",hikayeFr:"📖 Parle Histoire / Parle Hikaye Çevir",hikayeTr:"📚 Parle Histoire / Parle Hikaye Çevir"};
+const MODE_TITLES={dart:"🎯 Parle Dart",kelime:"🔎 Parle Chasse aux Mots / Parle Kelime Avı",cumle:"✏️ Parle Complète / Parle Cümleyi Tamamla",dinle:"🔊 Parle Écoute / Parle Dinle ve Bul",dinresim:"🔊🖼️ Parle Écoute Image / Parle Dinle ve Resim Bul",resim:"🖼️ Parle Image / Parle Yazıdan Resim Bul",bonus:"⭐ Bonus Voyage / Bonus Yolculuk",hikayeFr:"📖 Parle Histoire / Parle Hikaye Çevir",hikayeTr:"📚 Parle Histoire / Parle Hikaye Çevir"};
 async function enterMode(m){
+  if(!requireFollow())return;
   mode=m;sentInvite=null;match=null;curStatus="lobby";paintChips();
   $("lobbyTitle").textContent=MODE_TITLES[m]||m;
   $("inviteBox").innerHTML="";show("scrLobby");
@@ -570,7 +646,7 @@ function newMatchBase(type,g,isHost){
   return{type:type,id:g?g.id||sentInvite&&sentInvite.matchId:"bot",mode:g?g.mode:mode,category:g?g.category:category,
   qids:g?(Array.isArray(g.questionIds)&&g.questionIds.length===10?g.questionIds.slice():seededQids(g.id||(sentInvite&&sentInvite.matchId)||"",g.category||category,g.mode||mode)):makeQids(category),round:g?(g.round||0):0,roundStartedAt:g?(g.roundStartedAt||now()):now(),
   oppId:g?(isHost?g.guest:g.host):"bot-parle",oppName:g?(isHost?g.guestName:g.hostName):"Parle",oppOrigin:g?(isHost?g.guestOrigin:g.hostOrigin)||"":"",isHost:!!isHost,
-  scores:[0,0],roundResults:{},myChoice:null,oppChoice:null,myText:null,oppText:null,targetWord:"",blankSentence:"",letters:[],built:[],revealed:false,readyMe:false,readyOpp:false,scored:{},advancing:false,pollCount:0,opts:[],correct:0};
+  scores:[0,0],hearts:5,xp:0,streak:0,bestStreak:0,dayStreak:+(localStorage.getItem("pt_day_streak")||0),bonusScored:{},roundResults:{},myChoice:null,oppChoice:null,myText:null,oppText:null,targetWord:"",blankSentence:"",letters:[],built:[],revealed:false,readyMe:false,readyOpp:false,scored:{},advancing:false,pollCount:0,opts:[],correct:0};
 }
 function startBot(){
   clearInterval(lobbyPoll);curStatus="match";match=newMatchBase("bot",null,false);match.id="bot"+Date.now();
@@ -664,13 +740,21 @@ async function submitWord(){
   const ok=word.toLowerCase()===match.targetWord.toLowerCase();
   await choose(ok?match.correct:(match.correct+1)%4,word);
 }
+function qType(){return match&&match.mode==="bonus"?["kelime","dinle","resim","dinresim"][match.round%4]:match?match.mode:"";}
+function paintBonus(){
+  const bar=$("bonusBar");if(!bar||!match)return;
+  if(match.mode!=="bonus"){bar.classList.add("hidden");return;}
+  bar.classList.remove("hidden");
+  const hearts="❤️".repeat(match.hearts)+"🖤".repeat(5-match.hearts);
+  bar.textContent=hearts+"  ⭐ "+match.xp+" XP  🔥 Série/Seri: "+match.streak+"  📅 "+match.dayStreak+" jour/gün  •  "+(match.round+1)+"/10";
+}
 function renderQuestion(){
-  const it=curItem();
+  const it=curItem(),qt=qType();paintBonus();
   $("scoreMe").textContent=flag(myOrigin)+fullName()+" : "+match.scores[0];
   $("scoreOpp").textContent=flag(match.oppOrigin)+match.oppName+" : "+match.scores[1];
   $("roundInfo").textContent="Question / Soru "+(match.round+1)+" / 10 • Code/Kod: "+String(match.id).slice(-4);
   $("qWord").className="word"+(isStoryMode(match.mode)?" story":"");
-  if(match.mode==="cumle"){
+  if(qt==="cumle"){
     $("qAsk").textContent="Complète la phrase / Cümleyi tamamla";
     $("qWord").textContent=match.blankSentence;
     $("qPron").textContent="Sens / Anlamı: "+answerText(it);
@@ -682,36 +766,36 @@ function renderQuestion(){
     $("qPron").textContent=pronFor();
     $("speakBtn").classList.add("hidden");
     $("gameStatus").textContent=match.mode==="hikayeFr"?"Traduis en turc / Türkçeye çevir":"Traduis en français / Fransızcaya çevir";
-  }else if(match.mode==="dinle"||match.mode==="dinresim"){
+  }else if(qt==="dinle"||qt==="dinresim"){
     $("qAsk").textContent="Écoute et trouve / Dinle ve bul";
     $("qWord").textContent="🔊 ?";
     $("qPron").textContent="Touche le bouton pour écouter / Dinlemek için düğmeye bas";
     $("speakBtn").classList.add("hidden");
-    $("gameStatus").textContent=match.mode==="dinresim"?"Écoute et trouve la bonne image / Dinle ve doğru resmi bul":"Écoute et choisis / Dinle ve seç";
+     $("gameStatus").textContent=qt==="dinresim"?"Écoute et trouve la bonne image / Dinle ve doğru resmi bul":"Écoute et choisis / Dinle ve seç";
   }else{
     $("qAsk").textContent="Que veut dire ceci ? / Bu ne demek?";
     $("qWord").textContent=promptText(it);
     $("qPron").textContent="Prononciation / Okunuş: "+pronFor();
     $("speakBtn").classList.remove("hidden");
-    $("gameStatus").textContent=match.mode==="dart"?"Tire sur la bonne réponse / Doğru cevaba at":match.mode==="resim"?"Trouve la bonne image / Doğru resmi bul":"Choisis la bonne carte / Doğru kartı seç";
+     $("gameStatus").textContent=qt==="dart"?"Tire sur la bonne réponse / Doğru cevaba at":qt==="resim"?"Trouve la bonne image / Doğru resmi bul":"Choisis la bonne carte / Doğru kartı seç";
   }
   const labels=match.opts.map(i=>answerText(itemAt(i)));
-  if(match.mode==="dart"){
+  if(qt==="dart"){
     $("playArea").className="boardWrap";
     const nums=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5].map((n,i)=>{const a=(-90+i*18)*Math.PI/180;return '<span class="num" style="left:'+(50+45.5*Math.cos(a))+'%;top:'+(50+45.5*Math.sin(a))+'%">'+n+'</span>';}).join("");
     $("playArea").innerHTML='<div class="board" id="board"><div class="wires"></div><div class="ring ringOuter"></div><div class="ring ringInner"></div><div class="bull"></div>'+nums+labels.map((t,i)=>'<button class="target t'+i+'" onclick="choose('+i+')"><span class="letter">'+'ABCD'[i]+'</span><span>'+esc(t)+'</span></button>').join("")+'</div>';
-  }else if(match.mode==="dinresim"){
+  }else if(qt==="dinresim"){
     $("playArea").className="listenWrap";
     $("playArea").innerHTML='<button class="listenBtn" id="listenBtn" onclick="speakWord()">🔊 Écouter / Dinle</button><div class="cards">'+match.opts.map((oi,i)=>'<button class="picard" onclick="choose('+i+')"><span class="letter">'+'ABCD'[i]+'</span><span class="pic">'+EMOJI[match.category][oi]+'</span></button>').join("")+'</div>';
-  }else if(match.mode==="resim"){
+  }else if(qt==="resim"){
     $("playArea").className="cards";
     $("playArea").innerHTML=match.opts.map((oi,i)=>'<button class="picard" onclick="choose('+i+')"><span class="letter">'+'ABCD'[i]+'</span><span class="pic">'+EMOJI[match.category][oi]+'</span></button>').join("");
   }else if(isStoryMode(match.mode)){
     $("playArea").className="cards storyCards";
     $("playArea").innerHTML=labels.map((t,i)=>'<button class="acard" onclick="choose('+i+')"><span class="letter">'+'ABCD'[i]+'</span>'+esc(t)+'</button>').join("");
-  }else if(match.mode==="cumle"){
+  }else if(qt==="cumle"){
     renderCumle();
-  }else if(match.mode==="dinle"){
+  }else if(qt==="dinle"){
     $("playArea").className="listenWrap";
     $("playArea").innerHTML='<button class="listenBtn" id="listenBtn" onclick="speakWord()">🔊 Écouter / Dinle</button><div class="cards">'+labels.map((t,i)=>'<button class="acard" onclick="choose('+i+')"><span class="letter">'+'ABCD'[i]+'</span>'+esc(t)+'</button>').join("")+'</div>';
   }else{
@@ -723,9 +807,10 @@ function speakWord(){
   try{const u=new SpeechSynthesisUtterance(curItem()[0]);u.lang="fr-FR";speechSynthesis.speak(u);}catch(e){}
 }
 let storyCat=1,storyIdx=0;
-function openStory(){storyCat=1;storyIdx=0;renderStory();show("scrStory");}
+function openStory(){if(!requireFollow())return;storyCat=1;storyIdx=0;renderStory();show("scrStory");}
 function pickStory(i){storyIdx=i;renderStory();}
 function renderStory(){
+  stopStory();
   document.querySelectorAll("#storyCatChips .chip").forEach(b=>b.classList.toggle("sel",+b.dataset.scat===storyCat));
   const titles=STORY_TITLES[storyCat];
   $("storyPick0").textContent="1. "+titles[0][0]+" / "+titles[0][1];
@@ -734,20 +819,38 @@ function renderStory(){
   $("storyPick1").classList.toggle("sel",storyIdx===1);
   $("storyTitle").textContent=titles[storyIdx][0]+" / "+titles[storyIdx][1];
   const items=STORIES[storyCat].slice(storyIdx*10,storyIdx*10+10);
-  $("storyList").innerHTML=items.map((it,i)=>'<div class="storyPair"><span class="storyNum">'+(i+1)+'</span><div class="storyFr">🇫🇷 '+esc(it[0])+'</div><div class="storyTr">🇹🇷 '+esc(it[1])+'</div></div>').join("");
+  $("storyList").innerHTML=items.map((it,i)=>'<div class="storyPair"><span class="storyNum">'+(i+1)+'</span><div class="storyFr">🇫🇷 '+esc(it[0])+'</div><div class="storyTr">🇹🇷 '+esc(it[1])+'</div><div class="storyBtns"><button onclick="speakSentenceFr('+i+')">🔊 🇫🇷 Écouter / Dinle</button><button onclick="speakSentenceTr('+i+')">🔊 🇹🇷 Écouter / Dinle</button><button onclick="speakSentence('+i+')">🔊 🇫🇷🇹🇷 Les deux / İkisi</button></div></div>').join("");
 }
 document.querySelectorAll("#storyCatChips .chip").forEach(b=>b.onclick=()=>{storyCat=+b.dataset.scat;storyIdx=0;renderStory();});
+function storyUtterance(text,lang){
+  const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=0.92;return u;
+}
+function speakSentenceFr(i){
+  try{const it=STORIES[storyCat][storyIdx*10+i];
+    speechSynthesis.cancel();
+    speechSynthesis.speak(storyUtterance(it[0],"fr-FR"));
+  }catch(e){}
+}
+function speakSentenceTr(i){
+  try{const it=STORIES[storyCat][storyIdx*10+i];
+    speechSynthesis.cancel();
+    speechSynthesis.speak(storyUtterance(it[1],"tr-TR"));
+  }catch(e){}
+}
 function speakSentence(i){
   try{const it=STORIES[storyCat][storyIdx*10+i];
-    const u=new SpeechSynthesisUtterance(it[0]);u.lang="fr-FR";speechSynthesis.speak(u);
-    const v=new SpeechSynthesisUtterance(it[1]);v.lang="tr-TR";speechSynthesis.speak(v);
+    speechSynthesis.cancel();
+    speechSynthesis.speak(storyUtterance(it[0],"fr-FR"));
+    speechSynthesis.speak(storyUtterance(it[1],"tr-TR"));
   }catch(e){}
 }
 function speakStoryAll(){
-  try{STORIES[storyCat].slice(storyIdx*10,storyIdx*10+10).forEach(it=>{
-    const u=new SpeechSynthesisUtterance(it[0]);u.lang="fr-FR";speechSynthesis.speak(u);
-    const v=new SpeechSynthesisUtterance(it[1]);v.lang="tr-TR";speechSynthesis.speak(v);
-  });}catch(e){}
+  try{speechSynthesis.cancel();
+    STORIES[storyCat].slice(storyIdx*10,storyIdx*10+10).forEach(it=>{
+      speechSynthesis.speak(storyUtterance(it[0],"fr-FR"));
+      speechSynthesis.speak(storyUtterance(it[1],"tr-TR"));
+    });
+  }catch(e){}
 }
 function stopStory(){try{speechSynthesis.cancel();}catch(e){}}
 async function choose(i,text){
@@ -762,7 +865,8 @@ async function choose(i,text){
 }
 function paintChoices(){
   if(match.mode==="cumle"){renderCumle();return;}
-  const els=document.querySelectorAll(match.mode==="dart"?".target":(match.mode==="resim"||match.mode==="dinresim")?".picard":".acard");
+  const qt=qType();
+  const els=document.querySelectorAll(qt==="dart"?".target":(qt==="resim"||qt==="dinresim")?".picard":".acard");
   els.forEach((el,i)=>{
     el.classList.toggle("sel",i===match.myChoice&&!match.revealed);
     if(match.revealed){
@@ -771,7 +875,7 @@ function paintChoices(){
       if(i===match.oppChoice)el.classList.add("opp");
     }
   });
-  if(match.mode==="dart"){
+  if(qt==="dart"){
     const board=$("board");if(!board)return;
     board.querySelectorAll(".pin").forEach(p=>p.remove());
     const pos=[[27,27],[73,27],[27,73],[73,73]];
@@ -810,7 +914,7 @@ function recomputeScores(){
 }
 function updateInfoChoices(){
   $("infoChoices").innerHTML="<b>"+flag(myOrigin)+esc(fullName())+":</b> "+esc(choiceText(match.myChoice,match.myText))+"<br><b>"+flag(match.oppOrigin)+esc(match.oppName)+":</b> "+esc(choiceText(match.oppChoice,match.oppText));
-  $("infoScore").textContent=match.scores[0]+" — "+match.scores[1];
+  $("infoScore").textContent=match.scores[0]+" — "+match.scores[1]+(match.mode==="bonus"?"  •  ⭐ "+match.xp+" XP  🔥 "+match.streak+"  "+"❤️".repeat(match.hearts):"");
 }
 function checkReveal(force){
   if(!match||match.revealed)return;
@@ -819,6 +923,16 @@ function checkReveal(force){
   if(match.mode==="cumle"&&match.myChoice===null&&match.built.length)match.myText=match.built.map(i=>match.letters[i].ch).join("");
   match.revealed=true;
   match.roundResults[match.round]={me:match.myChoice,opp:match.oppChoice,correct:match.correct};
+  if(match.mode==="bonus"&&!match.bonusScored[match.round]){
+    match.bonusScored[match.round]=true;
+    if(match.myChoice===match.correct){
+      match.streak++;match.bestStreak=Math.max(match.bestStreak,match.streak);
+      match.xp+=10+(match.streak%3===0?5:0);
+    }else{
+      match.hearts=Math.max(0,match.hearts-1);match.streak=0;
+    }
+    paintBonus();
+  }
   recomputeScores();
   $("scoreMe").textContent=flag(myOrigin)+fullName()+" : "+match.scores[0];
   $("scoreOpp").textContent=flag(match.oppOrigin)+match.oppName+" : "+match.scores[1];
@@ -970,10 +1084,12 @@ function buildShare(a,b){
   $("shareScore").style.whiteSpace="pre-line";
   $("shareQuote").innerHTML="“"+esc(q[0])+"”<br>“"+esc(q[1])+"”";
   $("shareInvite").textContent=invite;
+  $("shareLink").textContent="👇 "+gameLink().replace(/^https?:\/\//,"").replace(/\/$/,"");
   $("shareBtn").textContent=btn;lastShareBtn=btn;
-  lastShareData={a:a,b:b,modeTitle:modeTitle,q:q,titleFr:titleFr,titleTr:titleTr,name:fullName(),origin:myOrigin,oppName:match.oppName,oppOrigin:match.oppOrigin};
+  lastShareData={a:a,b:b,modeTitle:match.mode==="bonus"?modeTitle+" • ⭐ "+match.xp+" XP":modeTitle,q:q,titleFr:titleFr,titleTr:titleTr,name:fullName(),origin:myOrigin,oppName:match.oppName,oppOrigin:match.oppOrigin};
   $("shareMsg").textContent="";
-  lastShareText=[headline,scoreLine,"🎮 "+modeTitle+" • "+a+" points / puan","“"+q[0]+"”","“"+q[1]+"”","Viens jouer avec moi en français et en turc ! / Sen de gel, Fransızca-Türkçe kapışalım! 👇",gameLink(),"#ParleTurkce #Francais #Turc #Fransizca #Turkce"].join("\n");
+  const bonusLine=match.mode==="bonus"?"⭐ "+match.xp+" XP • 🔥 Série/Seri: "+match.bestStreak+" • 📅 "+match.dayStreak+" jour/gün • "+"❤️".repeat(match.hearts):null;
+  lastShareText=[headline,scoreLine,"🎮 "+modeTitle+" • "+a+" points / puan",bonusLine,"“"+q[0]+"”","“"+q[1]+"”","Viens jouer avec moi en français et en turc ! / Sen de gel, Fransızca-Türkçe kapışalım! 👇",gameLink(),"#ParleTurkce #Francais #Turc #Fransizca #Turkce"].filter(Boolean).join("\n");
 }
 function rrPath(x,cx,cy,w,h,r){
   x.beginPath();
@@ -1027,10 +1143,21 @@ async function makeShareImage(){
   fitFont(x,"“"+d.q[0]+"”","italic 700",44,900);x.fillText("“"+d.q[0]+"”",540,y);y+=62;
   fitFont(x,"“"+d.q[1]+"”","italic 700",44,900);x.fillText("“"+d.q[1]+"”",540,y);y+=96;
   x.fillStyle="#ffffff";
-  fitFont(x,"Viens jouer avec moi ! / Sen de gel, kapışalım!","900",48,920);
-  x.fillText("Viens jouer avec moi ! / Sen de gel, kapışalım!",540,y);y+=60;
-  x.font="700 38px Arial, sans-serif";x.fillStyle="#ffd84d";
-  x.fillText("#ParleTurkce",540,1272);
+  fitFont(x,"Viens jouer avec moi ! / Sen de gel, kapışalım! 👇","900",48,920);
+  x.fillText("Viens jouer avec moi ! / Sen de gel, kapışalım! 👇",540,y);y+=72;
+  let linkText=gameLink().replace(/^https?:\/\//,"").replace(/\/$/,"");
+  try{linkText=decodeURIComponent(linkText);}catch(e){}
+  x.fillStyle="#ffd84d";
+  fitFont(x,linkText,"900",42,920);
+  x.fillText(linkText,540,y);y+=44;
+  const bg=x.createLinearGradient(240,0,840,0);
+  bg.addColorStop(0,"#ffd84d");bg.addColorStop(1,"#f59e0b");
+  x.fillStyle=bg;rrPath(x,240,y,600,92,46);x.fill();
+  x.fillStyle="#431407";
+  fitFont(x,"🎮 ENTRER DANS LE JEU / OYUNA GİR","900",40,540);
+  x.fillText("🎮 ENTRER DANS LE JEU / OYUNA GİR",540,y+60);
+  x.font="700 34px Arial, sans-serif";x.fillStyle="#ffd84d";
+  x.fillText("#ParleTurkce",540,1296);
   const blob=await new Promise(res=>{try{cv.toBlob(res,"image/png");}catch(e){res(null);}});
   if(!blob)return null;
   try{return new File([blob],"parle-turkce-skor.png",{type:"image/png"});}catch(e){return blob;}
@@ -1063,11 +1190,24 @@ async function shareResult(){
     btn.disabled=false;btn.textContent=lastShareBtn||"📣 Partager / Paylaş";
   }
 }
+function completeDayStreak(){
+  const fmt=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+  const today=new Date(),yest=new Date(Date.now()-86400000);
+  const last=localStorage.getItem("pt_bonus_last")||"";
+  let streak=+(localStorage.getItem("pt_day_streak")||0);
+  if(last!==fmt(today)){
+    streak=last===fmt(yest)?streak+1:1;
+    localStorage.setItem("pt_bonus_last",fmt(today));
+    localStorage.setItem("pt_day_streak",String(streak));
+  }
+  if(match)match.dayStreak=Math.max(streak,1);
+}
 function showResult(){
   clearInterval(matchPoll);clearInterval(timerInt);
   const a=match.scores[0],b=match.scores[1];
   $("resultText").textContent=a>b?"🏆 Tu as gagné ! / Kazandın!":a<b?"🏆 "+match.oppName+" a gagné / kazandı":"🤝 Égalité / Berabere";
-  $("resultScore").textContent=flag(myOrigin)+fullName()+" "+a+" — "+b+" "+flag(match.oppOrigin)+match.oppName;
+  $("resultScore").textContent=flag(myOrigin)+fullName()+" "+a+" — "+b+" "+flag(match.oppOrigin)+match.oppName+(match.mode==="bonus"?"  •  ⭐ "+match.xp+" XP":"");
+  if(match.mode==="bonus")completeDayStreak();
   buildShare(a,b);
   if(match.type==="online"&&match.isHost)fb("games/"+match.id,"PATCH",{status:"finished"}).catch(()=>{});
   if(!match.recorded){match.recorded=true;recordStats(a,b);}
