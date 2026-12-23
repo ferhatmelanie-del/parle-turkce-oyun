@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Parle Türkçe</title>
+<title>Parle Türkçe · Ses 3 · Fransız Kafe</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#fff;background:
@@ -11,7 +11,7 @@ radial-gradient(circle at 15% 0%,#3157a855 0,transparent 34%),
 radial-gradient(circle at 90% 12%,#c6282840 0,transparent 30%),
 radial-gradient(circle at 50% 110%,#f2b70533 0,transparent 38%),
 linear-gradient(160deg,#0b1224,#14213d 55%,#1b1030);min-height:100dvh}
-.wrap{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:16px 14px calc(18px + env(safe-area-inset-bottom))}
+.wrap{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:16px 14px calc(96px + env(safe-area-inset-bottom))}
 .screen{display:none;flex-direction:column;gap:14px;flex:1}
 .screen.on{display:flex;animation:fadeUp .35s ease}
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -50,6 +50,7 @@ h2{font-size:19px;margin:2px 0 12px}
 @keyframes pulse{from{transform:scale(1)}to{transform:scale(1.07)}}
 .qstrip{background:linear-gradient(180deg,#fff,#eef3ff);color:#14213d;border-radius:20px;padding:12px 14px;text-align:center;position:relative;box-shadow:0 14px 30px #0007;border-top:7px solid #2f6fed}
 .qstrip::before{content:"🇫🇷";position:absolute;left:12px;top:50%;transform:translateY(-50%);font-size:22px}
+.qstrip[data-lang="tr"]::before{content:"🇹🇷"}
 .qstrip .ask{font-size:13px;font-weight:850;opacity:.68;text-transform:uppercase;letter-spacing:.6px}
 .qstrip .word{font-size:clamp(21px,6.4vw,30px);font-weight:950;line-height:1.16;margin:3px 38px}
 .qstrip .pron{font-size:13px;opacity:.72;font-weight:650}
@@ -218,7 +219,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 .shareCard{background:linear-gradient(150deg,#1d4ed8,#7c3aed 55%,#dc2626);border:2px solid #ffd84d;border-radius:24px;padding:20px 16px;text-align:center;box-shadow:0 16px 34px #0009}
 .shareBrand{font-weight:900;letter-spacing:1px;font-size:15px;text-transform:uppercase;opacity:.95}
 .shareTitle{font-size:25px;font-weight:900;line-height:1.25;margin-top:10px}
-.shareScore{font-size:21px;font-weight:800;margin-top:10px;background:#00000038;border-radius:14px;padding:10px 8px;line-height:1.4}
+.shareScore{font-size:21px;font-weight:800;margin-top:10px;background:#00000038;border-radius:14px;padding:10px 8px;line-height:1.4;white-space:pre-line}
 .shareQuote{font-style:italic;line-height:1.5;margin:14px 2px 6px;font-size:16px}
 .shareInvite{line-height:1.5;margin:6px 2px 14px;font-size:15px;opacity:.96}
 .shareBtn{background:linear-gradient(135deg,#ffd84d,#f59e0b);color:#431407;font-size:18px;box-shadow:0 10px 22px #0007}
@@ -233,6 +234,16 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 .followBtn:active{transform:scale(.98)}
 #followDoneBtn{margin-top:12px}
 #followDoneBtn:disabled{opacity:.45;filter:grayscale(.6)}
+.avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.photoPick{display:flex;align-items:center;gap:14px;margin:14px 0;text-align:left}
+#photoPreview{width:78px;height:78px;flex:0 0 78px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;background:#0d1526;border:3px solid #ffd84d;overflow:hidden}
+#photoPreview img{width:100%;height:100%;object-fit:cover;display:block}
+.photoBtn{display:inline-block;background:linear-gradient(135deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf);color:#fff;font-weight:900;border-radius:14px;padding:13px 16px;cursor:pointer}
+#sharePhotoWrap{margin:14px auto 4px;text-align:center}
+#sharePhoto{width:132px;height:132px;object-fit:cover;border-radius:50%;border:5px solid #ffd84d;box-shadow:0 12px 28px #0009;background:#0d1526}
+.igLine{font-weight:900;font-size:17px;margin-top:7px;color:#ffe9a8}
+#soundBtn{position:fixed;right:14px;bottom:14px;z-index:999;width:58px;height:58px;border-radius:50%;font-size:26px;padding:0;background:linear-gradient(135deg,#f59e0b,#ec4899);box-shadow:0 10px 26px #0008}
+#soundBtn:active{transform:scale(.94)}
 </style>
 </head>
 <body>
@@ -255,10 +266,21 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <p id="followErr" class="muted center">Le bouton vert s'ouvre après le passage sur Instagram. / Yeşil düğme, Instagram'a gittikten sonra açılır.</p>
   </div>
   <div class="card hidden" id="nameCard">
-    <label>Prénom / İsim</label>
-    <input id="inpName" autocomplete="given-name" placeholder="Prénom / İsim">
-    <label>Nom / Soy isim</label>
-    <input id="inpSurname" autocomplete="family-name" placeholder="Nom / Soy isim">
+    <label for="inpName">Prénom / İsim</label>
+    <input id="inpName" autocomplete="given-name" maxlength="30" placeholder="Prénom / İsim" onkeydown="if(event.key==='Enter')saveName()">
+    <label for="inpSurname">Nom / Soy isim</label>
+    <input id="inpSurname" autocomplete="family-name" maxlength="30" placeholder="Nom / Soy isim" onkeydown="if(event.key==='Enter')saveName()">
+    <label for="inpIg">Instagram (optionnel / isteğe bağlı)</label>
+    <input id="inpIg" autocomplete="username" maxlength="31" placeholder="@kullaniciadi" onkeydown="if(event.key==='Enter')saveName()">
+    <div class="photoPick">
+      <div id="photoPreview">📸</div>
+      <div>
+        <label class="photoBtn" for="inpPhoto">📸 Choisir ma photo / Fotomu seç</label>
+        <input id="inpPhoto" type="file" accept="image/*" hidden>
+        <button type="button" class="btn2 hidden" id="removePhotoBtn" onclick="removePhoto()" style="width:auto;padding:9px 13px;font-size:13px;margin-top:9px">Retirer la photo / Fotoyu kaldır</button>
+        <div class="muted" style="font-size:13px;margin-top:7px">Ta photo est visible par les joueurs : carte de félicitations, classement et salon. / Fotonu oyuncular görür: tebrik kartı, skor listesi ve lobide görünür.</div>
+      </div>
+    </div>
     <label>Tu es turc ou français ? / Türk müsün Fransız mısın?</label>
     <div class="chips" id="originChips">
       <button class="chip originBtn" data-origin="tr">🇹🇷 Turc<br>Türk</button>
@@ -285,9 +307,9 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
   <button class="modeBtn" onclick="enterMode('cumle')">✏️ Parle Complète / Parle Cümleyi Tamamla
     <small>Trouve le mot manquant avec les lettres / Eksik kelimeyi harflerle bul</small></button>
   <button class="modeBtn" onclick="enterMode('dinle')">🔊 Parle Écoute / Parle Dinle ve Bul
-    <small>Écoute le français et choisis le sens / Fransızcayı dinle, anlamını seç</small></button>
+    <small>Écoute et choisis le sens / Dinle, anlamını seç</small></button>
   <button class="modeBtn" onclick="enterMode('dinresim')">🔊🖼️ Parle Écoute Image / Parle Dinle ve Resim Bul
-    <small>Écoute le français et trouve la bonne image / Fransızcayı dinle, doğru resmi bul</small></button>
+    <small>Écoute et trouve la bonne image / Dinle, doğru resmi bul</small></button>
   <button class="modeBtn" onclick="enterMode('resim')">🖼️ Parle Image / Parle Yazıdan Resim Bul
     <small>Lis et trouve la bonne image / Yazıyı oku, doğru resmi bul</small></button>
   <button class="modeBtn bonusBtn" onclick="enterMode('bonus')">⭐ Bonus Voyage / Bonus Yolculuk
@@ -299,7 +321,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 <section id="scrStory" class="screen">
   <div class="row">
     <button class="btn2 leave" onclick="stopStory();show('scrMode')">← Retour / Geri</button>
-    <span class="pill">v34</span>
+    <span class="pill">v38 · Ses 3 · Fransız Kafe</span>
   </div>
   <h1 style="font-size:31px">📖 Histoire / Hikaye</h1>
   <p class="sub">Le français et le turc ensemble, phrase par phrase<br>Fransızca ve Türkçesi birlikte, cümle cümle</p>
@@ -326,7 +348,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <span id="conn" class="pill" style="cursor:pointer" onclick="enterMode(mode)">…</span>
   </div>
   <div id="connErr" class="muted center"></div>
-  <div class="muted center">v34</div>
+  <div class="muted center">v38 · Ses 3 · Fransız Kafe</div>
   <h1 id="lobbyTitle" style="font-size:27px;margin:2px 0"></h1>
   <div class="card">
     <h2>Catégorie / Kategori</h2>
@@ -366,11 +388,11 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
   </div>
   <div class="muted center" id="roundInfo"></div>
   <div class="bonusBar hidden" id="bonusBar"></div>
-  <div class="qstrip">
+  <div class="qstrip" id="qStrip" data-lang="fr">
     <div class="ask" id="qAsk">Que veut dire ceci ? / Bu ne demek?</div>
     <div class="word" id="qWord"></div>
     <div class="pron" id="qPron"></div>
-    <button class="speak" id="speakBtn" onclick="speakWord()">🔊</button>
+    <button class="speak" id="speakBtn" onclick="speakWord()" aria-label="Écouter / Dinle" title="Écouter / Dinle">🔊</button>
   </div>
   <div id="playArea"></div>
   <div class="status" id="gameStatus"></div>
@@ -383,6 +405,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <div class="center muted" id="infoPron"></div>
     <div class="center" style="font-size:24px;margin:8px">⬇</div>
     <div class="infoMean" id="infoTr"></div>
+    <button class="btn2" id="infoSpeakBtn" onclick="speakWord()" style="margin-top:12px">🔊 Écouter / Dinle</button>
     <hr style="border-color:#2c3d63;margin:18px 0">
     <div id="infoChoices" class="muted"></div>
     <div class="center big" id="infoScore" style="margin-top:12px"></div>
@@ -406,11 +429,12 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
   <div class="shareCard" id="shareCard">
     <div class="shareBrand">🇫🇷 Parle Türkçe 🇹🇷</div>
     <div class="shareTitle" id="shareTitle"></div>
+    <div id="sharePhotoWrap" class="hidden"><img id="sharePhoto" alt=""><div id="shareIg" class="igLine"></div></div>
     <div class="shareScore" id="shareScore"></div>
     <p class="shareQuote" id="shareQuote"></p>
     <p class="shareInvite" id="shareInvite"></p>
     <p class="shareHint" id="shareLink" style="font-weight:800;opacity:1"></p>
-    <button class="enterBtn" onclick="show('scrMode')">🎮 Entrer dans le jeu / Oyuna Gir</button>
+    <button class="enterBtn" onclick="backMode()">🎮 Entrer dans le jeu / Oyuna Gir</button>
     <div style="height:10px"></div>
     <button class="shareBtn" id="shareBtn" onclick="shareResult()">📣 Partager / Paylaş</button>
     <p class="shareHint">En touchant Partager, l'image de ton score se prépare toute seule et les applications de partage s'ouvrent : Instagram, WhatsApp… / Paylaşa basınca skor resmin kendiliğinden hazırlanır, Instagram, WhatsApp gibi paylaşım alanları açılır 📲</p>
@@ -421,6 +445,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 </section>
 
 </div>
+<button id="soundBtn" onclick="toggleSound()" aria-label="Musique / Müzik" title="Musique / Müzik">🎵</button>
 <script>
 const DB="https://parle-turkce-oyun-ecee5-default-rtdb.europe-west1.firebasedatabase.app";
 const DATA={
@@ -448,11 +473,19 @@ const $=id=>document.getElementById(id);
 let me=localStorage.getItem("pt_id");
 if(!me){me="p"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);localStorage.setItem("pt_id",me);}
 let myName=localStorage.getItem("pt_name")||"",mySurname=localStorage.getItem("pt_surname")||"",myOrigin=localStorage.getItem("pt_origin")||"";
+let myIg=localStorage.getItem("pt_ig")||"",myPhoto=localStorage.getItem("pt_photo")||"";
 let mode="dart",category=2,difficulty="orta",connected=false,curStatus="idle";
 let heartbeat=null,lobbyPoll=null,matchPoll=null,timerInt=null,sentInvite=null,match=null,invitesCache={};
-$("inpName").value=myName;$("inpSurname").value=mySurname;
+$("inpName").value=myName;$("inpSurname").value=mySurname;$("inpIg").value=myIg?("@"+myIg):"";
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function cleanIg(v){return String(v||"").trim().replace(/^@/,"").replace(/[^A-Za-z0-9._]/g,"").slice(0,30);}
+function validPhoto(p){return typeof p==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(p)&&p.length<120000;}
+function avatarHtml(photo,fallback){return validPhoto(photo)?'<img src="'+photo+'" alt="">':fallback;}
+function paintPhotoPreview(){const el=$("photoPreview");if(el)el.innerHTML=validPhoto(myPhoto)?'<img src="'+myPhoto+'" alt="">':"📸";const rb=$("removePhotoBtn");if(rb)rb.classList.toggle("hidden",!validPhoto(myPhoto));}
+function removePhoto(){myPhoto="";try{localStorage.removeItem("pt_photo");}catch(e){}paintPhotoPreview();sfx("delete");}
+document.addEventListener("DOMContentLoaded",paintPhotoPreview);
 function fullName(){return (myName+" "+mySurname).trim();}
+function jsArg(v){return "'"+encodeURIComponent(String(v||"")).replace(/'/g,"%27")+"'";}
 function isFr(){return myOrigin==="fr";}
 function flag(o){return o==="fr"?"🇫🇷 ":o==="tr"?"🇹🇷 ":"";}
 function originLabel(o){return o==="fr"?"Français / Fransız":o==="tr"?"Turc / Türk":"";}
@@ -464,7 +497,7 @@ function pronFor(){if(match&&isStoryMode(match.mode)){const qid=match.qids[match
 function speakLang(){if(match&&match.mode==="hikayeFr")return "fr-FR";if(match&&match.mode==="hikayeTr")return "tr-TR";return isFr()?"tr-TR":"fr-FR";}
 function roundLimitMs(){return match&&isStoryMode(match.mode)?30000:20000;}
 function paintOrigin(){document.querySelectorAll("#originChips .chip").forEach(b=>b.classList.toggle("sel",b.dataset.origin===myOrigin));}
-document.querySelectorAll("#originChips .chip").forEach(b=>b.onclick=()=>{myOrigin=b.dataset.origin;paintOrigin();$("nameErr").textContent="";});
+document.querySelectorAll("#originChips .chip").forEach(b=>b.onclick=()=>{sfx("tap");myOrigin=b.dataset.origin;paintOrigin();$("nameErr").textContent="";});
 paintOrigin();
 let serverOffset=0;
 function now(){return Date.now()+serverOffset;}
@@ -514,7 +547,7 @@ document.addEventListener("visibilitychange",()=>{
 function confirmFollow(){
   if($("followDoneBtn").disabled)return;
   localStorage.setItem("pt_followed","1");
-  paintFollowGate();
+  paintFollowGate();sfx("welcome");
   try{window.scrollTo(0,0);}catch(e){}
 }
 function requireFollow(){
@@ -524,17 +557,198 @@ function requireFollow(){
   return false;
 }
 paintFollowGate();
+
+/* ===== Musique et sons / Müzik ve sesler v38 ===== */
+let AC=null,musicGain=null,sfxGain=null,musicTimer=null,musicStep=0,nextNoteTime=0;
+let baseMusicGain=0.5,listenMute=false,speechMute=false,speechMuteTimer=null,speechMuteToken=0;
+let soundOn=localStorage.getItem("pt_sound")!=="0",lastTickSec=-1,lastInviteSoundId="";
+const mf=m=>440*Math.pow(2,(m-69)/12);
+function paintSoundBtn(){const b=$("soundBtn");if(b)b.textContent=soundOn?"🎵":"🔇";}
+function isListenQuestion(){try{return !!match&&(qType()==="dinle"||qType()==="dinresim");}catch(e){return false;}}
+function setGameGains(muted){
+  if(!AC||!musicGain||!sfxGain)return;
+  const t=AC.currentTime;
+  try{[[musicGain,muted?0:baseMusicGain],[sfxGain,muted?0:0.9]].forEach(pair=>{
+    const g=pair[0];g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(pair[1],t+0.04);
+  });}catch(e){}
+}
+function silenceGameAudio(){stopMusic();setGameGains(true);}
+function restoreGameAudio(){if(!soundOn||listenMute||speechMute)return;setGameGains(false);if(AC)startMusic();}
+function endSpeechMute(token){
+  if(token&&token!==speechMuteToken)return;
+  speechMute=false;clearTimeout(speechMuteTimer);speechMuteTimer=null;restoreGameAudio();
+}
+function clearListenMute(){if(!listenMute)return;listenMute=false;restoreGameAudio();}
+function updateListenMute(){
+  if(isListenQuestion()){
+    listenMute=true;speechMute=false;speechMuteToken++;clearTimeout(speechMuteTimer);speechMuteTimer=null;
+    silenceGameAudio();return true;
+  }
+  if(listenMute){listenMute=false;restoreGameAudio();}
+  return false;
+}
+function ensureAudio(){
+  if(!soundOn)return false;
+  try{
+    if(!AC){
+      AC=new (window.AudioContext||window.webkitAudioContext)();
+      musicGain=AC.createGain();musicGain.gain.value=0.46;
+      sfxGain=AC.createGain();sfxGain.gain.value=0.9;baseMusicGain=musicGain.gain.value;if(listenMute||speechMute){musicGain.gain.value=0;sfxGain.gain.value=0;}
+      const comp=AC.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=4;comp.connect(AC.destination);
+      musicGain.connect(comp);sfxGain.connect(comp);
+      const verb=AC.createConvolver();const vlen=Math.floor(AC.sampleRate*1.8);const vbuf=AC.createBuffer(2,vlen,AC.sampleRate);
+      for(let ch=0;ch<2;ch++){const d=vbuf.getChannelData(ch);for(let i=0;i<vlen;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/vlen,2.6);}
+      verb.buffer=vbuf;verb.connect(comp);
+      const wetM=AC.createGain();wetM.gain.value=0.28;musicGain.connect(wetM);wetM.connect(verb);
+      const wetS=AC.createGain();wetS.gain.value=0.14;sfxGain.connect(wetS);wetS.connect(verb);
+    }
+    if(AC.state==="suspended")AC.resume();
+    if(!listenMute)startMusic();
+    return true;
+  }catch(e){return false;}
+}
+function tone(midi,at,dur,type,vol,dest,slideTo){
+  if(!AC)return;
+  const o=AC.createOscillator(),g=AC.createGain();
+  o.type=type||"triangle";o.frequency.setValueAtTime(mf(midi),at);
+  if(slideTo)o.frequency.exponentialRampToValueAtTime(mf(slideTo),at+dur);
+  g.gain.setValueAtTime(0.0001,at);
+  g.gain.exponentialRampToValueAtTime(vol,at+0.015);
+  g.gain.exponentialRampToValueAtTime(0.0001,at+dur);
+  o.connect(g);g.connect(dest||sfxGain);o.start(at);o.stop(at+dur+0.05);
+}
+function noiseSfx(at,dur,vol,freq,type,sweepTo){
+  if(!AC)return;
+  const len=Math.max(1,Math.floor(AC.sampleRate*dur));
+  const buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);
+  for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+  const src=AC.createBufferSource();src.buffer=buf;
+  const f=AC.createBiquadFilter();f.type=type||"bandpass";f.frequency.setValueAtTime(freq,at);
+  if(sweepTo)f.frequency.exponentialRampToValueAtTime(sweepTo,at+dur);
+  const g=AC.createGain();g.gain.setValueAtTime(0.0001,at);
+  g.gain.exponentialRampToValueAtTime(vol,at+dur*0.35);
+  g.gain.exponentialRampToValueAtTime(0.0001,at+dur);
+  src.connect(f);f.connect(g);g.connect(sfxGain);src.start(at);src.stop(at+dur+0.05);
+}
+const MELODY=[74,0,71,74,79,0,74,0, 76,0,72,76,79,0,76,0, 74,0,71,74,78,0,74,0, 71,0,74,79,0,0,0,0,
+              74,0,71,74,79,0,81,79, 76,0,72,76,81,0,79,76, 74,0,78,81,86,0,81,78, 79,0,74,71,74,0,0,0];
+const ROOTS=[43,48,50,43,43,48,50,43],THIRDS=[4,4,4,4,4,4,4,4];
+function scheduleStep(step,at){
+  const bar=Math.floor(step/8)%8,pos=step%8,root=ROOTS[bar];
+  if(pos===0)tone(root-12,at,0.55,"sine",0.20,musicGain);
+  if(pos===2||pos===4){tone(root+12,at,0.30,"triangle",0.055,musicGain);
+    tone(root+12+THIRDS[bar],at,0.30,"triangle",0.048,musicGain);
+    tone(root+19,at,0.30,"triangle",0.040,musicGain);
+    noiseSfx(at,0.06,0.016,5000,"highpass");}
+  if(pos===6)tone(root-5,at,0.40,"sine",0.11,musicGain);
+  const m=MELODY[step%64];
+  if(m){tone(m,at,0.42,"sawtooth",0.042,musicGain);tone(m+12,at,0.34,"sine",0.030,musicGain);}
+}
+function startMusic(){
+  if(!AC||musicTimer||!soundOn||listenMute)return;
+  musicStep=0;nextNoteTime=AC.currentTime+0.08;
+  const stepDur=60/116/2;
+  musicTimer=setInterval(()=>{
+    if(!AC||!soundOn||listenMute)return;
+    while(nextNoteTime<AC.currentTime+0.28){
+      scheduleStep(musicStep,nextNoteTime);
+      musicStep=(musicStep+1)%64;nextNoteTime+=stepDur;
+    }
+  },90);
+}
+function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}}
+function duckMusic(sec){
+  if(updateListenMute())return 0;
+  const token=++speechMuteToken;
+  speechMute=true;clearTimeout(speechMuteTimer);setGameGains(true);
+  speechMuteTimer=setTimeout(()=>endSpeechMute(token),Math.max(sec||1,0.7)*1000);
+  return token;
+}
+function toggleSound(){
+  soundOn=!soundOn;
+  localStorage.setItem("pt_sound",soundOn?"1":"0");
+  paintSoundBtn();
+  if(soundOn){ensureAudio();if(!listenMute&&!speechMute){setGameGains(false);sfx("welcome");}}
+  else{speechMute=false;speechMuteToken++;clearTimeout(speechMuteTimer);speechMuteTimer=null;stopMusic();setGameGains(true);}
+}
+function sfx(name,opt){
+  if(listenMute||speechMute)return;
+  if(!soundOn||!ensureAudio())return;
+  const t=AC.currentTime+0.01;
+  const pat=(notes,type,vol)=>notes.forEach(n=>tone(n[0],t+n[1],n[2]||0.22,type||"triangle",vol||0.20,sfxGain));
+  switch(name){
+    case "tap":pat([[79,0,0.12]],"sine",0.13);break;
+    case "letter":pat([[72+Math.min(opt||1,12),0,0.12]],"sine",0.22);break;
+    case "delete":pat([[67,0,0.10],[62,0.07,0.13]]);break;
+    case "wrong":pat([[64,0,0.20],[59,0.17,0.32]],"sine",0.12);break;
+    case "correct":pat([[76,0],[79,0.10],[83,0.20],[88,0.32,0.52]],"sine",0.17);break;
+    case "coin":pat([[91,0,0.12],[96,0.09,0.28]],"sine",0.13);break;
+    case "heart":pat([[64,0,0.16],[59,0.13,0.24]],"triangle",0.16);break;
+    case "info":pat([[79,0,0.16],[84,0.10,0.24]],"sine",0.14);break;
+    case "ready":pat([[76,0],[81,0.09,0.26]],"sine",0.18);break;
+    case "readyOpp":pat([[81,0,0.16]],"sine",0.14);break;
+    case "opp":pat([[69,0,0.10],[74,0.08,0.14]],"sine",0.14);break;
+    case "invite":pat([[84,0,0.18],[79,0.17,0.18],[84,0.34,0.30]],"sine",0.20);break;
+    case "inviteSent":pat([[72,0],[79,0.10,0.26]]);break;
+    case "accept":pat([[72,0],[76,0.09],[79,0.18],[84,0.27,0.36]]);break;
+    case "mode":pat([[67,0],[72,0.08],[76,0.16,0.28]]);break;
+    case "welcome":pat([[72,0],[76,0.12],[79,0.24],[83,0.36,0.55]],"sine",0.17);break;
+    case "start":pat([[60,0],[67,0.09],[72,0.18,0.32]]);break;
+    case "page":noiseSfx(t,0.28,0.10,900,"bandpass",2400);break;
+    case "next":noiseSfx(t,0.24,0.08,700,"bandpass",2600);pat([[72,0.10,0.18]],"sine",0.10);break;
+    case "dart":noiseSfx(t,0.20,0.08,1600,"bandpass",500);tone(55,t+0.16,0.18,"sine",0.24,sfxGain,40);break;
+    case "tick":pat([[88,0,0.06]],"square",0.07);break;
+    case "timeout":pat([[69,0,0.30],[64,0.26,0.42]],"sine",0.16);break;
+    case "win":pat([[72,0,0.24],[76,0.20,0.24],[79,0.40,0.24],[83,0.60,0.40],[88,0.85,0.80]],"sine",0.20);break;
+    case "lose":pat([[67,0,0.26],[64,0.23,0.26],[60,0.46,0.50]],"triangle",0.16);break;
+    case "draw":pat([[72,0,0.22],[72,0.22,0.34]],"sine",0.16);break;
+    case "share":pat([[84,0],[88,0.09],[91,0.18,0.34]],"sine",0.18);break;
+  }
+}
+document.addEventListener("pointerdown",e=>{
+  const t=e.target;
+  if(t&&t.closest&&t.closest("#listenBtn,#speakBtn,#infoSpeakBtn")){
+    if(isListenQuestion())updateListenMute();
+    else{const token=++speechMuteToken;speechMute=true;clearTimeout(speechMuteTimer);setGameGains(true);speechMuteTimer=setTimeout(()=>endSpeechMute(token),1500);}
+    return;
+  }
+  if(soundOn&&!listenMute)ensureAudio();
+},true);
+document.addEventListener("keydown",e=>{
+  const t=e.target;
+  if(t&&(t.id==="listenBtn"||t.id==="speakBtn"||t.id==="infoSpeakBtn")){if(isListenQuestion())updateListenMute();return;}
+  if(soundOn&&!listenMute)ensureAudio();
+},true);
+paintSoundBtn();
+$("inpPhoto").addEventListener("change",e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const url=URL.createObjectURL(f),img=new Image();
+  img.onload=()=>{
+    try{
+      const side=Math.min(img.width,img.height),cv=document.createElement("canvas");
+      cv.width=192;cv.height=192;
+      cv.getContext("2d").drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,192,192);
+      myPhoto=cv.toDataURL("image/jpeg",0.72);
+      try{localStorage.setItem("pt_photo",myPhoto);}catch(err){}
+      paintPhotoPreview();sfx("coin");
+    }catch(err){}
+    URL.revokeObjectURL(url);
+  };
+  img.onerror=()=>{URL.revokeObjectURL(url);$("nameErr").textContent="Photo impossible à lire, essaie une autre image. / Foto okunamadı, başka bir resim dene.";};
+  img.src=url;
+});
+paintPhotoPreview();
 function saveName(){
   if(!requireFollow())return;
   myName=$("inpName").value.trim();mySurname=$("inpSurname").value.trim();
-  if(!myName||!mySurname){$("nameErr").textContent="Écris ton prénom et ton nom. / İsim ve soy ismin ikisini de yaz.";return;}
-  if(!myOrigin){$("nameErr").textContent="Choisis : turc ou français ? / Seç: Türk müsün Fransız mısın?";return;}
-  localStorage.setItem("pt_name",myName);localStorage.setItem("pt_surname",mySurname);localStorage.setItem("pt_origin",myOrigin);
+  if(!myName||!mySurname){sfx("wrong");$("nameErr").textContent="Écris ton prénom et ton nom. / İsim ve soy ismin ikisini de yaz.";return;}
+  if(!myOrigin){sfx("wrong");$("nameErr").textContent="Choisis : turc ou français ? / Seç: Türk müsün Fransız mısın?";return;}
+  myIg=cleanIg($("inpIg").value);localStorage.setItem("pt_name",myName);localStorage.setItem("pt_surname",mySurname);localStorage.setItem("pt_origin",myOrigin);localStorage.setItem("pt_ig",myIg);
   $("hello").textContent="Bonjour / Merhaba, "+flag(myOrigin)+fullName();
-  show("scrMode");
+  sfx("welcome");show("scrMode");
 }
-document.querySelectorAll("#catChips .chip").forEach(b=>b.onclick=()=>{category=+b.dataset.cat;paintChips();});
-document.querySelectorAll("#diffChips .chip").forEach(b=>b.onclick=()=>{difficulty=b.dataset.diff;paintChips();});
+document.querySelectorAll("#catChips .chip").forEach(b=>b.onclick=()=>{sfx("tap");category=+b.dataset.cat;paintChips();});
+document.querySelectorAll("#diffChips .chip").forEach(b=>b.onclick=()=>{sfx("tap");difficulty=b.dataset.diff;paintChips();});
 function paintChips(){
   document.querySelectorAll("#catChips .chip").forEach(b=>b.classList.toggle("sel",+b.dataset.cat===category));
   document.querySelectorAll("#diffChips .chip").forEach(b=>b.classList.toggle("sel",b.dataset.diff===difficulty));
@@ -542,11 +756,12 @@ function paintChips(){
 const MODE_TITLES={dart:"🎯 Parle Dart",kelime:"🔎 Parle Chasse aux Mots / Parle Kelime Avı",cumle:"✏️ Parle Complète / Parle Cümleyi Tamamla",dinle:"🔊 Parle Écoute / Parle Dinle ve Bul",dinresim:"🔊🖼️ Parle Écoute Image / Parle Dinle ve Resim Bul",resim:"🖼️ Parle Image / Parle Yazıdan Resim Bul",bonus:"⭐ Bonus Voyage / Bonus Yolculuk",hikayeFr:"📖 Parle Histoire / Parle Hikaye Çevir",hikayeTr:"📚 Parle Histoire / Parle Hikaye Çevir"};
 async function enterMode(m){
   if(!requireFollow())return;
+  clearListenMute();sfx("mode");
   mode=m;sentInvite=null;match=null;curStatus="lobby";paintChips();
   $("lobbyTitle").textContent=MODE_TITLES[m]||m;
   $("inviteBox").innerHTML="";show("scrLobby");
   try{
-    await fb("players/"+me,"PATCH",{name:myName,surname:mySurname,origin:myOrigin,mode:mode,status:"lobby",category:category,lastSeen:now()});
+    await fb("players/"+me,"PATCH",{name:myName,surname:mySurname,origin:myOrigin,ig:myIg,photo:validPhoto(myPhoto)?myPhoto:"",mode:mode,status:"lobby",category:category,lastSeen:now()});
     const back=await fb("players/"+me);
     if(!back||back.name!==myName)throw new Error("write check");
     setConn(true);
@@ -557,11 +772,11 @@ async function enterMode(m){
 }
 function renderLeaders(players){
   const rows=Object.entries(players||{}).filter(([id,p])=>p&&p.stats&&(p.stats.games||0)>0)
-    .map(([id,p])=>({name:((p.name||"")+" "+(p.surname||"")).trim()||"?",origin:p.origin||"",wins:p.stats.wins||0,points:p.stats.points||0,games:p.stats.games||0}))
+    .map(([id,p])=>({name:((p.name||"")+" "+(p.surname||"")).trim()||"?",origin:p.origin||"",ig:p.ig||"",photo:p.photo||"",wins:p.stats.wins||0,points:p.stats.points||0,games:p.stats.games||0}))
     .sort((x,y)=>y.wins-x.wins||y.points-x.points).slice(0,10);
   const medals=["🥇","🥈","🥉"];
   $("leaderList").innerHTML=rows.length?rows.map((r,i)=>
-    '<div class="player"><div class="avatar">'+(medals[i]||(i+1))+'</div><div><b>'+flag(r.origin)+esc(r.name)+'</b>'+
+    '<div class="player"><div class="avatar">'+avatarHtml(r.photo,medals[i]||(i+1))+'</div><div><b>'+flag(r.origin)+esc(r.name)+'</b>'+(r.ig?'<div class="muted">📸 @'+esc(r.ig)+'</div>':"")+
     '<div class="muted">'+r.wins+' victoire / galibiyet • '+r.points+' points / puan • '+r.games+' partie / maç</div></div></div>').join("")
     :'<p class="muted">Pas encore de résultat. / Henüz sonuç yok. İlk maçı bitiren listeye girer.</p>';
 }
@@ -577,10 +792,10 @@ async function pollLobby(){
     const nowTs=now();
     const act=Object.entries(players).filter(([id,p])=>id!==me&&p&&p.mode===mode&&p.status==="lobby"&&(nowTs-(p.lastSeen||0)<90000));
     $("conn").textContent="🟢 Connecté / Bağlı • "+(act.length+1)+" actif / aktif";
-    const selfRow='<div class="player"><div class="avatar">'+esc(((myName||"?")[0]+((mySurname||"")[0]||"")).toUpperCase())+'</div><div><b>'+flag(myOrigin)+esc(fullName())+'</b><div class="muted">'+flag(myOrigin)+originLabel(myOrigin)+' • Toi / Sen • En ligne / Aktif</div></div></div>';
+    const selfRow='<div class="player"><div class="avatar">'+avatarHtml(myPhoto,esc(((myName||"?")[0]+((mySurname||"")[0]||"")).toUpperCase()))+'</div><div><b>'+flag(myOrigin)+esc(fullName())+'</b><div class="muted">'+flag(myOrigin)+originLabel(myOrigin)+' • Toi / Sen • En ligne / Aktif</div></div></div>';
     $("activeList").innerHTML=selfRow+(act.length?act.map(([id,p])=>
-      '<div class="player"><div class="avatar">'+esc(((p.name||"?")[0]+((p.surname||"")[0]||"")).toUpperCase())+'</div><div><b>'+flag(p.origin)+esc(p.name+" "+(p.surname||""))+'</b><div class="muted">'+flag(p.origin)+originLabel(p.origin)+(p.origin?' • ':'')+'En ligne / Aktif</div></div>'+
-      '<button onclick="sendInvite(\''+id+'\',\''+esc((p.name+" "+(p.surname||"")).replace(/'/g,""))+'\',\''+(p.origin||"")+'\')">Envoyer une demande<br>İstek Gönder</button></div>').join("")
+      '<div class="player"><div class="avatar">'+avatarHtml(p.photo,esc(((p.name||"?")[0]+((p.surname||"")[0]||"")).toUpperCase()))+'</div><div><b>'+flag(p.origin)+esc(p.name+" "+(p.surname||""))+'</b><div class="muted">'+flag(p.origin)+originLabel(p.origin)+(p.origin?' • ':'')+'En ligne / Aktif</div></div>'+
+      '<button onclick="sendInvite(decodeURIComponent('+jsArg(id)+'),decodeURIComponent('+jsArg(p.name+" "+(p.surname||""))+'),decodeURIComponent('+jsArg(p.origin||"")+'))">Envoyer une demande<br>İstek Gönder</button></div>').join("")
       :'<p class="muted">Aucun autre joueur actif. La deuxième personne apparaîtra ici quand elle entrera dans le même jeu.<br>Başka aktif oyuncu yok. İkinci kişi aynı oyuna girince burada görünür.</p>');
     renderLeaders(players);
     renderInvites();
@@ -593,9 +808,10 @@ function renderInvites(){
   const incoming=Object.entries(invitesCache).find(([id,v])=>v&&v.to===me&&v.status==="pending"&&v.mode===mode&&(nowTs-(v.createdAt||0)<90000));
   if(incoming){
     const[id,v]=incoming;
+    if(lastInviteSoundId!==id){lastInviteSoundId=id;sfx("invite");}
     html+='<div class="banner"><b>'+flag(v.fromOrigin)+esc(v.fromName)+'</b><div class="muted">t\'invite à jouer / seni oyuna davet ediyor</div>'+
-    '<div class="row" style="margin-top:10px"><button onclick="acceptInvite(\''+id+'\')">Accepter / Kabul Et</button>'+
-    '<button class="btn2" onclick="rejectInvite(\''+id+'\')">Refuser / Reddet</button></div></div>';
+    '<div class="row" style="margin-top:10px"><button onclick="acceptInvite(decodeURIComponent('+jsArg(id)+'))">Accepter / Kabul Et</button>'+
+    '<button class="btn2" onclick="rejectInvite(decodeURIComponent('+jsArg(id)+'))">Refuser / Reddet</button></div></div>';
   }
   if(sentInvite){
     const v=invitesCache[sentInvite.id];
@@ -620,19 +836,20 @@ async function sendInvite(toId,toName,toOrigin){
   try{
     await fb("games/"+matchId,"PUT",{mode:mode,category:category,host:me,guest:toId,hostName:fullName(),guestName:toName,hostOrigin:myOrigin,guestOrigin:toOrigin||"",questionIds:qids,round:0,status:"waiting",createdAt:now()});
     await fb("invites/"+invId,"PUT",{from:me,to:toId,fromName:fullName(),fromOrigin:myOrigin,mode:mode,matchId:matchId,status:"pending",createdAt:now()});
-    sentInvite={id:invId,matchId:matchId,toId:toId,toName:toName,toOrigin:toOrigin||""};curStatus="invited";renderInvites();
+    sentInvite={id:invId,matchId:matchId,toId:toId,toName:toName,toOrigin:toOrigin||""};curStatus="invited";sfx("inviteSent");renderInvites();
   }catch(e){noteFail(e&&e.message);}
 }
 async function cancelInvite(){
-  if(!sentInvite)return;const s=sentInvite;sentInvite=null;curStatus="lobby";
+  if(!sentInvite)return;sfx("delete");const s=sentInvite;sentInvite=null;curStatus="lobby";
   try{await fb("invites/"+s.id,"PATCH",{status:"cancelled"});}catch(e){}
   renderInvites();
 }
-async function rejectInvite(id){try{await fb("invites/"+id,"PATCH",{status:"rejected"});}catch(e){}pollLobby();}
+async function rejectInvite(id){sfx("delete");try{await fb("invites/"+id,"PATCH",{status:"rejected"});}catch(e){}pollLobby();}
 async function acceptInvite(id){
   const v=invitesCache[id];if(!v||match)return;
   try{
-    if(sentInvite&&sentInvite.toId===v.from){const s=sentInvite;sentInvite=null;try{await fb("invites/"+s.id,"PATCH",{status:"cancelled"});}catch(e){}}
+    if(sentInvite){const s=sentInvite;sentInvite=null;try{await fb("invites/"+s.id,"PATCH",{status:"cancelled"});}catch(e){}}
+    sfx("accept");
     await fb("invites/"+id,"PATCH",{status:"accepted"});
     await fb("games/"+v.matchId,"PATCH",{status:"playing",roundStartedAt:now()+1500});
     const g=await fb("games/"+v.matchId);g.id=v.matchId;
@@ -672,6 +889,7 @@ function optionsFor(qid){
 }
 function curItem(){return itemAt(match.qids[match.round]);}
 function startRound(){
+  updateListenMute();lastTickSec=-1;sfx("next");
   match.myChoice=null;match.oppChoice=null;match.myText=null;match.oppText=null;match.built=[];match.revealed=false;match.readyMe=false;match.readyOpp=false;match.advancing=false;
   const qid=match.qids[match.round],o=optionsFor(qid);match.opts=o.opts;match.correct=o.correct;
   if(match.mode==="cumle")setupCumle();
@@ -685,7 +903,7 @@ function startRound(){
       if(Math.random()<acc)match.oppChoice=match.correct;
       else{const wrong=[0,1,2,3].filter(i=>i!==match.correct);match.oppChoice=wrong[Math.floor(Math.random()*3)];}
       if(match.mode==="cumle")match.oppText=match.oppChoice===match.correct?match.targetWord:targetFor(promptText(itemAt(match.opts[match.oppChoice]))).word;
-      $("gameStatus").textContent="Parle a répondu / Parle cevap verdi";
+      $("gameStatus").textContent="Parle a répondu / Parle cevap verdi";sfx("opp");
       checkReveal(false);
     },delay);
   }
@@ -723,15 +941,15 @@ function renderCumle(){
 function tapLetter(i){
   if(!match||match.mode!=="cumle"||match.revealed||match.myChoice!==null)return;
   if(match.letters[i].used||match.built.length>=match.targetWord.length)return;
-  match.letters[i].used=true;match.built.push(i);renderCumle();
+  match.letters[i].used=true;match.built.push(i);sfx("letter",match.built.length);renderCumle();
 }
 function deleteLetter(){
   if(!match||match.myChoice!==null||match.revealed||!match.built.length)return;
-  const i=match.built.pop();match.letters[i].used=false;renderCumle();
+  const i=match.built.pop();match.letters[i].used=false;sfx("delete");renderCumle();
 }
 function clearLetters(){
   if(!match||match.myChoice!==null||match.revealed)return;
-  match.built.forEach(i=>match.letters[i].used=false);match.built=[];renderCumle();
+  match.built.forEach(i=>match.letters[i].used=false);match.built=[];sfx("delete");renderCumle();
 }
 async function submitWord(){
   if(!match||match.mode!=="cumle"||match.revealed||match.myChoice!==null)return;
@@ -749,7 +967,7 @@ function paintBonus(){
   bar.textContent=hearts+"  ⭐ "+match.xp+" XP  🔥 Série/Seri: "+match.streak+"  📅 "+match.dayStreak+" jour/gün  •  "+(match.round+1)+"/10";
 }
 function renderQuestion(){
-  const it=curItem(),qt=qType();paintBonus();
+  updateListenMute();const it=curItem(),qt=qType();paintBonus();$("qStrip").dataset.lang=speakLang().slice(0,2);
   $("scoreMe").textContent=flag(myOrigin)+fullName()+" : "+match.scores[0];
   $("scoreOpp").textContent=flag(match.oppOrigin)+match.oppName+" : "+match.scores[1];
   $("roundInfo").textContent="Question / Soru "+(match.round+1)+" / 10 • Code/Kod: "+String(match.id).slice(-4);
@@ -804,11 +1022,17 @@ function renderQuestion(){
   }
 }
 function speakWord(){
-  try{const u=new SpeechSynthesisUtterance(curItem()[0]);u.lang="fr-FR";speechSynthesis.speak(u);}catch(e){}
+  try{
+    const text=promptText(curItem());
+    const token=updateListenMute()?0:duckMusic(Math.min(9,Math.max(1.8,text.length*0.085)));
+    const u=new SpeechSynthesisUtterance(text);u.lang=speakLang();
+    if(token){u.onend=()=>endSpeechMute(token);u.onerror=()=>endSpeechMute(token);}
+    speechSynthesis.speak(u);
+  }catch(e){}
 }
 let storyCat=1,storyIdx=0;
-function openStory(){if(!requireFollow())return;storyCat=1;storyIdx=0;renderStory();show("scrStory");}
-function pickStory(i){storyIdx=i;renderStory();}
+function openStory(){if(!requireFollow())return;sfx("page");storyCat=1;storyIdx=0;renderStory();show("scrStory");}
+function pickStory(i){sfx("page");storyIdx=i;renderStory();}
 function renderStory(){
   stopStory();
   document.querySelectorAll("#storyCatChips .chip").forEach(b=>b.classList.toggle("sel",+b.dataset.scat===storyCat));
@@ -821,42 +1045,48 @@ function renderStory(){
   const items=STORIES[storyCat].slice(storyIdx*10,storyIdx*10+10);
   $("storyList").innerHTML=items.map((it,i)=>'<div class="storyPair"><span class="storyNum">'+(i+1)+'</span><div class="storyFr">🇫🇷 '+esc(it[0])+'</div><div class="storyTr">🇹🇷 '+esc(it[1])+'</div><div class="storyBtns"><button onclick="speakSentenceFr('+i+')">🔊 🇫🇷 Écouter / Dinle</button><button onclick="speakSentenceTr('+i+')">🔊 🇹🇷 Écouter / Dinle</button><button onclick="speakSentence('+i+')">🔊 🇫🇷🇹🇷 Les deux / İkisi</button></div></div>').join("");
 }
-document.querySelectorAll("#storyCatChips .chip").forEach(b=>b.onclick=()=>{storyCat=+b.dataset.scat;storyIdx=0;renderStory();});
+document.querySelectorAll("#storyCatChips .chip").forEach(b=>b.onclick=()=>{sfx("page");storyCat=+b.dataset.scat;storyIdx=0;renderStory();});
 function storyUtterance(text,lang){
   const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=0.92;return u;
 }
 function speakSentenceFr(i){
   try{const it=STORIES[storyCat][storyIdx*10+i];
-    speechSynthesis.cancel();
-    speechSynthesis.speak(storyUtterance(it[0],"fr-FR"));
+    speechSynthesis.cancel();const token=duckMusic(12);
+    const u=storyUtterance(it[0],"fr-FR");u.onend=()=>endSpeechMute(token);u.onerror=()=>endSpeechMute(token);
+    speechSynthesis.speak(u);
   }catch(e){}
 }
 function speakSentenceTr(i){
   try{const it=STORIES[storyCat][storyIdx*10+i];
-    speechSynthesis.cancel();
-    speechSynthesis.speak(storyUtterance(it[1],"tr-TR"));
+    speechSynthesis.cancel();const token=duckMusic(12);
+    const u=storyUtterance(it[1],"tr-TR");u.onend=()=>endSpeechMute(token);u.onerror=()=>endSpeechMute(token);
+    speechSynthesis.speak(u);
   }catch(e){}
 }
 function speakSentence(i){
   try{const it=STORIES[storyCat][storyIdx*10+i];
-    speechSynthesis.cancel();
+    speechSynthesis.cancel();const token=duckMusic(20);
     speechSynthesis.speak(storyUtterance(it[0],"fr-FR"));
-    speechSynthesis.speak(storyUtterance(it[1],"tr-TR"));
+    const u2=storyUtterance(it[1],"tr-TR");u2.onend=()=>endSpeechMute(token);u2.onerror=()=>endSpeechMute(token);
+    speechSynthesis.speak(u2);
   }catch(e){}
 }
 function speakStoryAll(){
-  try{speechSynthesis.cancel();
-    STORIES[storyCat].slice(storyIdx*10,storyIdx*10+10).forEach(it=>{
+  try{speechSynthesis.cancel();const token=duckMusic(180);
+    const items=STORIES[storyCat].slice(storyIdx*10,storyIdx*10+10);
+    items.forEach((it,idx)=>{
       speechSynthesis.speak(storyUtterance(it[0],"fr-FR"));
-      speechSynthesis.speak(storyUtterance(it[1],"tr-TR"));
+      const u=storyUtterance(it[1],"tr-TR");
+      if(idx===items.length-1){u.onend=()=>endSpeechMute(token);u.onerror=()=>endSpeechMute(token);}
+      speechSynthesis.speak(u);
     });
   }catch(e){}
 }
-function stopStory(){try{speechSynthesis.cancel();}catch(e){}}
+function stopStory(){try{speechSynthesis.cancel();endSpeechMute();}catch(e){}}
 async function choose(i,text){
   if(!match||match.revealed||match.myChoice!==null)return;
   if(now()-match.roundStartedAt>roundLimitMs())return;
-  match.myChoice=i;match.myText=text||null;paintChoices();
+  match.myChoice=i;match.myText=text||null;sfx(qType()==="dart"?"dart":"tap");paintChoices();
   $("gameStatus").textContent=match.oppChoice===null?"En attente de l'adversaire / Rakip bekleniyor":"";
   if(match.type==="online"){
     try{await fb("games/"+match.id+"/answers/"+me,"PUT",{round:match.round,choice:i,text:match.myText,at:now()});}catch(e){noteFail(e&&e.message);}
@@ -900,6 +1130,7 @@ function tick(){
   if(!match)return;
   const left=roundLimitMs()/1000-(now()-match.roundStartedAt)/1000;
   $("timer").textContent=Math.max(0,Math.ceil(left));$("timer").classList.toggle("danger",left<=5&&left>0);
+  if(left<=5&&left>0&&!match.revealed){const sec=Math.ceil(left);if(sec!==lastTickSec){lastTickSec=sec;sfx("tick");}}
   if(left<=0){
     if(match.mode==="cumle"&&match.myChoice===null&&match.built.length===match.targetWord.length)submitWord();
     checkReveal(true);
@@ -922,14 +1153,17 @@ function checkReveal(force){
   if(!((match.myChoice!==null&&match.oppChoice!==null)||force&&timedOut))return;
   if(match.mode==="cumle"&&match.myChoice===null&&match.built.length)match.myText=match.built.map(i=>match.letters[i].ch).join("");
   match.revealed=true;
+  if(match.myChoice===null)sfx("timeout");else if(match.myChoice===match.correct)sfx("correct");else sfx("wrong");
   match.roundResults[match.round]={me:match.myChoice,opp:match.oppChoice,correct:match.correct};
   if(match.mode==="bonus"&&!match.bonusScored[match.round]){
     match.bonusScored[match.round]=true;
     if(match.myChoice===match.correct){
       match.streak++;match.bestStreak=Math.max(match.bestStreak,match.streak);
       match.xp+=10+(match.streak%3===0?5:0);
+      setTimeout(()=>sfx("coin"),220);
     }else{
       match.hearts=Math.max(0,match.hearts-1);match.streak=0;
+      setTimeout(()=>sfx("heart"),220);
     }
     paintBonus();
   }
@@ -950,9 +1184,9 @@ function showInfo(){
   $("infoTr").textContent=answerText(it);
   updateInfoChoices();
   $("readyBtn").disabled=false;$("forceBtn").classList.add("hidden");$("infoErr").textContent="";
-  show("scrInfo");paintReady();
+  show("scrInfo");paintReady();sfx("info");
   if(match.type==="bot"){
-    setTimeout(()=>{if(match&&match.type==="bot"){match.readyOpp=true;paintReady();checkBothReady();}},2500+Math.random()*3500);
+    setTimeout(()=>{if(match&&match.type==="bot"){match.readyOpp=true;paintReady();sfx("readyOpp");checkBothReady();}},2500+Math.random()*3500);
   }
 }
 function paintReady(){
@@ -961,7 +1195,7 @@ function paintReady(){
 }
 async function readyClick(){
   if(!match||match.readyMe)return;
-  match.readyMe=true;$("readyBtn").disabled=true;paintReady();
+  match.readyMe=true;$("readyBtn").disabled=true;paintReady();sfx("ready");
   setTimeout(()=>{if(match&&match.readyMe&&$("scrInfo").classList.contains("on"))$("forceBtn").classList.remove("hidden");},7000);
   if(match.type==="online"){
     try{await fb("games/"+match.id+"/ready/"+me,"PUT",match.round);}catch(e){noteFail(e&&e.message);}
@@ -975,7 +1209,7 @@ function checkBothReady(){
   else if(match.isHost)advanceOnline();
   else setTimeout(()=>{if(match&&match.readyMe&&match.readyOpp&&$("scrInfo").classList.contains("on"))advanceOnline();},1500);
 }
-function forceNext(){if(!match)return;if(match.round>=9)showResult();else advanceOnline();}
+function forceNext(){if(!match)return;if(match.round>=9)showResult();else if(match.type==="bot"){match.round++;match.roundStartedAt=now();startRound();}else advanceOnline();}
 async function advanceOnline(){
   if(match.advancing)return;match.advancing=true;
   try{
@@ -1009,29 +1243,29 @@ async function pollMatch(){
         recomputeScores();paintChoices();
         if($("scrInfo").classList.contains("on"))updateInfoChoices();
       }else{
-        $("gameStatus").textContent=match.oppName+" a répondu / cevap verdi";
+        $("gameStatus").textContent=match.oppName+" a répondu / cevap verdi";sfx("opp");
         checkReveal(false);
       }
     }
     if(g.ready&&g.ready[match.oppId]===match.round&&!match.readyOpp){
-      match.readyOpp=true;
+      match.readyOpp=true;sfx("readyOpp");
       if($("scrInfo").classList.contains("on"))paintReady();
       checkBothReady();
     }
     match.pollCount++;
     if(match.pollCount%10===0){
       const p=await fb("players/"+match.oppId);
-      if(!p||now()-(p.lastSeen||0)>30000)opponentLeft();
+      if(!p||now()-(p.lastSeen||0)>90000)opponentLeft();
     }
   }catch(e){noteFail(e&&e.message);}
   finally{if(match)match.pollBusy=false;}
 }
 function opponentLeft(){
-  clearInterval(matchPoll);clearInterval(timerInt);
+  if(!match)return;clearListenMute();clearInterval(matchPoll);clearInterval(timerInt);
   $("resultText").textContent="L'adversaire est parti / Rakip ayrıldı";
   $("resultScore").textContent=match?match.scores[0]+" — "+match.scores[1]:"";
   $("shareCard").classList.add("hidden");
-  match=null;curStatus="lobby";show("scrResult");
+  match=null;curStatus="result";show("scrResult");
 }
 async function recordStats(a,b){
   try{
@@ -1046,7 +1280,7 @@ async function recordStats(a,b){
 let lastShareText="",lastShareData=null,lastShareBtn="";
 function gameLink(){
   try{if(typeof location!=="undefined"&&/^https?:$/.test(location.protocol))return location.origin+location.pathname;}catch(e){}
-  return "https://ferhatmelanie-del.github.io/parle-t%C3%BCrkce-oyun/";
+  return "https://parleturkce.github.io/parle-turkce-oyun/";
 }
 function buildShare(a,b){
   const modeTitle=MODE_TITLES[match.mode]||"Parle Türkçe";
@@ -1056,7 +1290,7 @@ function buildShare(a,b){
     ["Une langue de plus, un monde de plus.","Bir dil daha, bir dünya daha."],
     ["Le courage de parler est déjà une victoire.","Konuşmaya cesaret etmek zaten bir zaferdir."]
   ];
-  const q=quotes[(a*3+b)%quotes.length];
+  const q=quotes[Math.floor((a+b)/10)%quotes.length];
   const scoreLine=flag(myOrigin)+fullName()+" "+a+" — "+b+" "+(flag(match.oppOrigin)||"🤖 ")+match.oppName;
   let headline,title,invite,btn,titleFr,titleTr;
   if(a>b){
@@ -1080,16 +1314,21 @@ function buildShare(a,b){
   }
   $("shareCard").classList.remove("hidden");
   $("shareTitle").innerHTML=title;
+  const hasPhoto=validPhoto(myPhoto);
+  $("sharePhotoWrap").classList.toggle("hidden",!hasPhoto&&!myIg);
+  $("sharePhoto").style.display=hasPhoto?"inline-block":"none";
+  if(hasPhoto)$("sharePhoto").src=myPhoto;
+  $("shareIg").textContent=myIg?("📸 @"+myIg):"";
   $("shareScore").textContent=scoreLine+"\n🎮 "+modeTitle;
   $("shareScore").style.whiteSpace="pre-line";
   $("shareQuote").innerHTML="“"+esc(q[0])+"”<br>“"+esc(q[1])+"”";
   $("shareInvite").textContent=invite;
   $("shareLink").textContent="👇 "+gameLink().replace(/^https?:\/\//,"").replace(/\/$/,"");
   $("shareBtn").textContent=btn;lastShareBtn=btn;
-  lastShareData={a:a,b:b,modeTitle:match.mode==="bonus"?modeTitle+" • ⭐ "+match.xp+" XP":modeTitle,q:q,titleFr:titleFr,titleTr:titleTr,name:fullName(),origin:myOrigin,oppName:match.oppName,oppOrigin:match.oppOrigin};
+  lastShareData={a:a,b:b,modeTitle:match.mode==="bonus"?modeTitle+" • ⭐ "+match.xp+" XP":modeTitle,q:q,titleFr:titleFr,titleTr:titleTr,name:fullName(),origin:myOrigin,ig:myIg,photo:validPhoto(myPhoto)?myPhoto:"",oppName:match.oppName,oppOrigin:match.oppOrigin};
   $("shareMsg").textContent="";
   const bonusLine=match.mode==="bonus"?"⭐ "+match.xp+" XP • 🔥 Série/Seri: "+match.bestStreak+" • 📅 "+match.dayStreak+" jour/gün • "+"❤️".repeat(match.hearts):null;
-  lastShareText=[headline,scoreLine,"🎮 "+modeTitle+" • "+a+" points / puan",bonusLine,"“"+q[0]+"”","“"+q[1]+"”","Viens jouer avec moi en français et en turc ! / Sen de gel, Fransızca-Türkçe kapışalım! 👇",gameLink(),"#ParleTurkce #Francais #Turc #Fransizca #Turkce"].filter(Boolean).join("\n");
+  lastShareText=[headline,myIg?("📸 @"+myIg):null,scoreLine,"🎮 "+modeTitle+" • "+a+" points / puan",bonusLine,"“"+q[0]+"”","“"+q[1]+"”","Viens jouer avec moi en français et en turc ! / Sen de gel, Fransızca-Türkçe kapışalım! 👇",gameLink(),"#ParleTurkce #Francais #Turc #Fransizca #Turkce"].filter(Boolean).join("\n");
 }
 function rrPath(x,cx,cy,w,h,r){
   x.beginPath();
@@ -1126,30 +1365,41 @@ async function makeShareImage(){
   x.textAlign="center";x.fillStyle="#ffffff";
   x.font="900 56px Arial, sans-serif";
   x.fillText("🇫🇷 PARLE TÜRKÇE 🇹🇷",540,150);
-  let y=275;
-  fitFont(x,d.titleFr,"900",74,920);x.fillText(d.titleFr,540,y);y+=82;
-  fitFont(x,d.titleTr,"900",66,920);x.fillStyle="#ffd84d";x.fillText(d.titleTr,540,y);y+=118;
+  let photoImg=null;
+  if(d.photo){photoImg=await new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src=d.photo;});}
+  let y=photoImg?232:275;
+  fitFont(x,d.titleFr,"900",photoImg?66:74,920);x.fillText(d.titleFr,540,y);y+=photoImg?72:82;
+  fitFont(x,d.titleTr,"900",photoImg?58:66,920);x.fillStyle="#ffd84d";x.fillText(d.titleTr,540,y);y+=photoImg?34:118;
+  if(photoImg){
+    const cy=y+104,r=104;
+    x.save();x.beginPath();x.arc(540,cy,r,0,7);x.clip();
+    x.drawImage(photoImg,540-r,cy-r,r*2,r*2);x.restore();
+    x.strokeStyle="#ffd84d";x.lineWidth=9;x.beginPath();x.arc(540,cy,r,0,7);x.stroke();
+    y=cy+r+58;
+  }
   x.fillStyle="#ffffff";
-  fitFont(x,flag(d.origin)+d.name,"900",86,920);
-  x.fillText(flag(d.origin)+d.name,540,y);y+=150;
-  x.font="900 170px Arial, sans-serif";
-  x.fillText(d.a+" — "+d.b,540,y);y+=78;
+  fitFont(x,flag(d.origin)+d.name,"900",photoImg?72:86,920);
+  x.fillText(flag(d.origin)+d.name,540,y);y+=photoImg?52:(d.ig?70:150);
+  if(d.ig){x.fillStyle="#ffe9a8";fitFont(x,"📸 @"+d.ig,"900",44,920);x.fillText("📸 @"+d.ig,540,y);y+=photoImg?104:95;x.fillStyle="#ffffff";}
+  else if(photoImg)y+=52;
+  x.font="900 "+(photoImg?150:170)+"px Arial, sans-serif";
+  x.fillText(d.a+" — "+d.b,540,y);y+=photoImg?66:78;
   x.font="700 50px Arial, sans-serif";
   const opp="Adversaire / Rakip : "+(flag(d.oppOrigin)||"🤖 ")+d.oppName;
-  fitFont(x,opp,"700",50,920);x.fillText(opp,540,y);y+=92;
+  fitFont(x,opp,"700",50,920);x.fillText(opp,540,y);y+=photoImg?64:92;
   fitFont(x,"🎮 "+d.modeTitle,"800",48,920);
-  x.fillText("🎮 "+d.modeTitle,540,y);y+=86;
+  x.fillText("🎮 "+d.modeTitle,540,y);y+=photoImg?58:86;
   x.fillStyle="#ffe9a8";
-  fitFont(x,"“"+d.q[0]+"”","italic 700",44,900);x.fillText("“"+d.q[0]+"”",540,y);y+=62;
-  fitFont(x,"“"+d.q[1]+"”","italic 700",44,900);x.fillText("“"+d.q[1]+"”",540,y);y+=96;
+  fitFont(x,"“"+d.q[0]+"”","italic 700",44,900);x.fillText("“"+d.q[0]+"”",540,y);y+=photoImg?52:62;
+  fitFont(x,"“"+d.q[1]+"”","italic 700",44,900);x.fillText("“"+d.q[1]+"”",540,y);y+=photoImg?64:96;
   x.fillStyle="#ffffff";
   fitFont(x,"Viens jouer avec moi ! / Sen de gel, kapışalım! 👇","900",48,920);
-  x.fillText("Viens jouer avec moi ! / Sen de gel, kapışalım! 👇",540,y);y+=72;
+  x.fillText("Viens jouer avec moi ! / Sen de gel, kapışalım! 👇",540,y);y+=photoImg?56:72;
   let linkText=gameLink().replace(/^https?:\/\//,"").replace(/\/$/,"");
   try{linkText=decodeURIComponent(linkText);}catch(e){}
   x.fillStyle="#ffd84d";
   fitFont(x,linkText,"900",42,920);
-  x.fillText(linkText,540,y);y+=44;
+  x.fillText(linkText,540,y);y+=photoImg?34:44;
   const bg=x.createLinearGradient(240,0,840,0);
   bg.addColorStop(0,"#ffd84d");bg.addColorStop(1,"#f59e0b");
   x.fillStyle=bg;rrPath(x,240,y,600,92,46);x.fill();
@@ -1164,6 +1414,7 @@ async function makeShareImage(){
 }
 async function shareResult(){
   if(!lastShareText)return;
+  sfx("share");
   const btn=$("shareBtn");
   btn.disabled=true;btn.textContent="⏳ Préparation / Hazırlanıyor…";
   try{
@@ -1203,17 +1454,19 @@ function completeDayStreak(){
   if(match)match.dayStreak=Math.max(streak,1);
 }
 function showResult(){
-  clearInterval(matchPoll);clearInterval(timerInt);
+  if(!match)return;clearListenMute();clearInterval(matchPoll);clearInterval(timerInt);
   const a=match.scores[0],b=match.scores[1];
   $("resultText").textContent=a>b?"🏆 Tu as gagné ! / Kazandın!":a<b?"🏆 "+match.oppName+" a gagné / kazandı":"🤝 Égalité / Berabere";
+  sfx(a>b?"win":a<b?"lose":"draw");
   $("resultScore").textContent=flag(myOrigin)+fullName()+" "+a+" — "+b+" "+flag(match.oppOrigin)+match.oppName+(match.mode==="bonus"?"  •  ⭐ "+match.xp+" XP":"");
   if(match.mode==="bonus")completeDayStreak();
   buildShare(a,b);
   if(match.type==="online"&&match.isHost)fb("games/"+match.id,"PATCH",{status:"finished"}).catch(()=>{});
   if(!match.recorded){match.recorded=true;recordStats(a,b);}
-  match=null;curStatus="lobby";show("scrResult");
+  match=null;curStatus="result";show("scrResult");
 }
 async function leaveMatch(){
+  clearListenMute();
   if(match&&match.type==="online"){
     try{await fb("games/"+match.id,"PATCH",{leftBy:me,status:"left"});}catch(e){}
   }
@@ -1221,8 +1474,9 @@ async function leaveMatch(){
 }
 function backLobby(){enterMode(mode);}
 async function backMode(){
-  clearInterval(lobbyPoll);clearInterval(matchPoll);clearInterval(timerInt);clearInterval(heartbeat);
-  curStatus="idle";match=null;sentInvite=null;
+  clearListenMute();clearInterval(lobbyPoll);clearInterval(matchPoll);clearInterval(timerInt);clearInterval(heartbeat);
+  curStatus="idle";match=null;
+  if(sentInvite){const s=sentInvite;sentInvite=null;try{await fb("invites/"+s.id,"PATCH",{status:"cancelled"});}catch(e){}}
   try{await fb("players/"+me,"PATCH",{status:"idle",lastSeen:0});}catch(e){}
   show("scrMode");
 }
