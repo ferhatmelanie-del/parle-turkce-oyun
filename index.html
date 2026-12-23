@@ -278,9 +278,12 @@ let heartbeat=null,lobbyPoll=null,matchPoll=null,timerInt=null,sentInvite=null,m
 $("inpName").value=myName;$("inpSurname").value=mySurname;
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function fullName(){return (myName+" "+mySurname).trim();}
+let serverOffset=0;
+function now(){return Date.now()+serverOffset;}
 function show(id){document.querySelectorAll(".screen").forEach(e=>e.classList.remove("on"));$(id).classList.add("on");}
 async function fb(path,method,body){
   const r=await fetch(DB+"/"+path+".json",{method:method||"GET",headers:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)});
+  const dh=r.headers.get("date");if(dh){const st=Date.parse(dh);if(!isNaN(st))serverOffset=st-Date.now();}
   const txt=await r.text();
   if(!r.ok)throw new Error("HTTP "+r.status+" "+txt.slice(0,90));
   return txt?JSON.parse(txt):null;
@@ -310,13 +313,13 @@ async function enterMode(m){
   $("lobbyTitle").textContent=m==="dart"?"🎯 Parle Dart":"🔎 Parle Chasse aux Mots / Parle Kelime Avı";
   $("inviteBox").innerHTML="";show("scrLobby");
   try{
-    await fb("players/"+me,"PUT",{name:myName,surname:mySurname,mode:mode,status:"lobby",category:category,lastSeen:Date.now()});
+    await fb("players/"+me,"PUT",{name:myName,surname:mySurname,mode:mode,status:"lobby",category:category,lastSeen:now()});
     const back=await fb("players/"+me);
     if(!back||back.name!==myName)throw new Error("write check");
     setConn(true);
   }catch(e){setConn(false,e&&e.message);$("activeList").innerHTML='<p class="muted">Connexion impossible / Bağlantı kurulamadı.<br>Tu peux jouer avec Parle. / Parle ile oynayabilirsin.</p>';}
   clearInterval(heartbeat);
-  heartbeat=setInterval(async()=>{try{await fb("players/"+me,"PATCH",{lastSeen:Date.now(),status:curStatus,mode:mode});if(!connected)setConn(true);}catch(e){setConn(false,e&&e.message);}},5000);
+  heartbeat=setInterval(async()=>{try{await fb("players/"+me,"PATCH",{lastSeen:now(),status:curStatus,mode:mode});if(!connected)setConn(true);}catch(e){setConn(false,e&&e.message);}},5000);
   clearInterval(lobbyPoll);pollLobby();lobbyPoll=setInterval(pollLobby,2000);
 }
 async function pollLobby(){
@@ -324,7 +327,7 @@ async function pollLobby(){
   try{
     const players=await fb("players")||{};
     invitesCache=await fb("invites")||{};
-    const now=Date.now();
+    const now=now();
     const act=Object.entries(players).filter(([id,p])=>id!==me&&p&&p.mode===mode&&p.status==="lobby"&&(now-(p.lastSeen||0)<15000));
     $("conn").textContent="🟢 Connecté / Bağlı • "+(act.length+1)+" actif / aktif";
     const selfRow='<div class="player"><div class="avatar">'+esc(((myName||"?")[0]+((mySurname||"")[0]||"")).toUpperCase())+'</div><div><b>'+esc(fullName())+'</b><div class="muted">Toi / Sen • En ligne / Aktif</div></div></div>';
@@ -336,7 +339,7 @@ async function pollLobby(){
   }catch(e){setConn(false,e&&e.message);}
 }
 function renderInvites(){
-  const now=Date.now();let html="";
+  const now=now();let html="";
   const incoming=Object.entries(invitesCache).find(([id,v])=>v&&v.to===me&&v.status==="pending"&&v.mode===mode&&(now-(v.createdAt||0)<90000));
   if(incoming){
     const[id,v]=incoming;
@@ -362,8 +365,8 @@ async function sendInvite(toId,toName){
   const matchId="g"+Math.random().toString(36).slice(2,10),invId="i"+Math.random().toString(36).slice(2,10);
   const qids=makeQids(category);
   try{
-    await fb("games/"+matchId,"PUT",{mode:mode,category:category,host:me,guest:toId,hostName:fullName(),guestName:toName,questionIds:qids,round:0,status:"waiting",createdAt:Date.now()});
-    await fb("invites/"+invId,"PUT",{from:me,to:toId,fromName:fullName(),mode:mode,matchId:matchId,status:"pending",createdAt:Date.now()});
+    await fb("games/"+matchId,"PUT",{mode:mode,category:category,host:me,guest:toId,hostName:fullName(),guestName:toName,questionIds:qids,round:0,status:"waiting",createdAt:now()});
+    await fb("invites/"+invId,"PUT",{from:me,to:toId,fromName:fullName(),mode:mode,matchId:matchId,status:"pending",createdAt:now()});
     sentInvite={id:invId,matchId:matchId,toId:toId,toName:toName};curStatus="invited";renderInvites();
   }catch(e){setConn(false,e&&e.message);}
 }
@@ -377,7 +380,7 @@ async function acceptInvite(id){
   const v=invitesCache[id];if(!v)return;
   try{
     await fb("invites/"+id,"PATCH",{status:"accepted"});
-    await fb("games/"+v.matchId,"PATCH",{status:"playing",roundStartedAt:Date.now()+1500});
+    await fb("games/"+v.matchId,"PATCH",{status:"playing",roundStartedAt:now()+1500});
     const g=await fb("games/"+v.matchId);g.id=v.matchId;
     enterOnline(g,false);
   }catch(e){setConn(false,e&&e.message);}
@@ -387,9 +390,9 @@ async function hostEnter(s){
 }
 function newMatchBase(type,g,isHost){
   return{type:type,id:g?g.id||sentInvite&&sentInvite.matchId:"bot",mode:g?g.mode:mode,category:g?g.category:category,
-  qids:g?g.questionIds:makeQids(category),round:g?(g.round||0):0,roundStartedAt:g?(g.roundStartedAt||Date.now()):Date.now(),
+  qids:g?g.questionIds:makeQids(category),round:g?(g.round||0):0,roundStartedAt:g?(g.roundStartedAt||now()):now(),
   oppId:g?(isHost?g.guest:g.host):"bot-parle",oppName:g?(isHost?g.guestName:g.hostName):"Parle",isHost:!!isHost,
-  scores:[0,0],myChoice:null,oppChoice:null,revealed:false,readyMe:false,readyOpp:false,scored:{},advancing:false,pollCount:0,opts:[],correct:0};
+  scores:[0,0],roundResults:{},myChoice:null,oppChoice:null,revealed:false,readyMe:false,readyOpp:false,scored:{},advancing:false,pollCount:0,opts:[],correct:0};
 }
 function startBot(){
   clearInterval(lobbyPoll);curStatus="match";match=newMatchBase("bot",null,false);match.id="bot"+Date.now();
@@ -434,7 +437,7 @@ function renderQuestion(){
   const it=curItem();
   $("scoreMe").textContent=fullName()+" : "+match.scores[0];
   $("scoreOpp").textContent=match.oppName+" : "+match.scores[1];
-  $("roundInfo").textContent="Question / Soru "+(match.round+1)+" / 10";
+  $("roundInfo").textContent="Question / Soru "+(match.round+1)+" / 10 • Code/Kod: "+String(match.id).slice(-4);
   $("qWord").textContent=it[0];
   $("qPron").textContent="Prononciation / Okunuş: "+it[2];
   $("gameStatus").textContent=match.mode==="dart"?"Tire sur la bonne réponse / Doğru cevaba at":"Choisis la bonne carte / Doğru kartı seç";
@@ -453,11 +456,11 @@ function speakWord(){
 }
 async function choose(i){
   if(!match||match.revealed||match.myChoice!==null)return;
-  if(Date.now()-match.roundStartedAt>20000)return;
+  if(now()-match.roundStartedAt>20000)return;
   match.myChoice=i;paintChoices();
   $("gameStatus").textContent=match.oppChoice===null?"En attente de l'adversaire / Rakip bekleniyor":"";
   if(match.type==="online"){
-    try{await fb("games/"+match.id+"/answers/"+me,"PUT",{round:match.round,choice:i,at:Date.now()});}catch(e){setConn(false,e&&e.message);}
+    try{await fb("games/"+match.id+"/answers/"+me,"PUT",{round:match.round,choice:i,at:now()});}catch(e){setConn(false,e&&e.message);}
   }
   checkReveal(false);
 }
@@ -494,20 +497,27 @@ function paintClassesOnly(){
 }
 function tick(){
   if(!match)return;
-  const left=20-(Date.now()-match.roundStartedAt)/1000;
+  const left=20-(now()-match.roundStartedAt)/1000;
   $("timer").textContent=Math.max(0,Math.ceil(left));$("timer").classList.toggle("danger",left<=5&&left>0);
   if(left<=0)checkReveal(true);
 }
+function recomputeScores(){
+  let a=0,b=0;
+  Object.values(match.roundResults||{}).forEach(r=>{if(r.me===r.correct)a+=10;if(r.opp===r.correct)b+=10;});
+  match.scores=[a,b];
+  $("scoreMe").textContent=fullName()+" : "+a;
+  $("scoreOpp").textContent=match.oppName+" : "+b;
+}
+function updateInfoChoices(){
+  updateInfoChoices();
+}
 function checkReveal(force){
   if(!match||match.revealed)return;
-  const timedOut=Date.now()-match.roundStartedAt>=20000;
+  const timedOut=now()-match.roundStartedAt>=20000;
   if(!((match.myChoice!==null&&match.oppChoice!==null)||force&&timedOut))return;
   match.revealed=true;
-  if(!match.scored[match.round]){
-    match.scored[match.round]=true;
-    if(match.myChoice===match.correct)match.scores[0]+=10;
-    if(match.oppChoice===match.correct)match.scores[1]+=10;
-  }
+  match.roundResults[match.round]={me:match.myChoice,opp:match.oppChoice,correct:match.correct};
+  recomputeScores();
   $("scoreMe").textContent=fullName()+" : "+match.scores[0];
   $("scoreOpp").textContent=match.oppName+" : "+match.scores[1];
   $("gameStatus").textContent="Réponse / Cevap: "+curItem()[1];
@@ -521,8 +531,7 @@ function showInfo(){
   $("infoFr").textContent=it[0];
   $("infoPron").textContent="Prononciation / Okunuş: "+it[2];
   $("infoTr").textContent=it[1];
-  $("infoChoices").innerHTML="<b>"+esc(fullName())+":</b> "+esc(choiceText(match.myChoice))+"<br><b>"+esc(match.oppName)+":</b> "+esc(choiceText(match.oppChoice));
-  $("infoScore").textContent=match.scores[0]+" — "+match.scores[1];
+  updateInfoChoices();
   $("readyBtn").disabled=false;$("forceBtn").classList.add("hidden");$("infoErr").textContent="";
   show("scrInfo");paintReady();
   if(match.type==="bot"){
@@ -545,7 +554,7 @@ async function readyClick(){
 function checkBothReady(){
   if(!match||!match.readyMe||!match.readyOpp)return;
   if(match.round>=9){showResult();return;}
-  if(match.type==="bot"){match.round++;match.roundStartedAt=Date.now();startRound();}
+  if(match.type==="bot"){match.round++;match.roundStartedAt=now();startRound();}
   else if(match.isHost)advanceOnline();
   else setTimeout(()=>{if(match&&match.readyMe&&match.readyOpp&&$("scrInfo").classList.contains("on"))advanceOnline();},1500);
 }
@@ -554,26 +563,34 @@ async function advanceOnline(){
   if(match.advancing)return;match.advancing=true;
   try{
     const g=await fb("games/"+match.id);
-    if(g.round>match.round){match.round=g.round;match.roundStartedAt=g.roundStartedAt||Date.now();startRound();return;}
-    g.round=match.round+1;g.roundStartedAt=Date.now()+700;delete g.answers;delete g.ready;
+    if(g.round>match.round){match.round=g.round;match.roundStartedAt=g.roundStartedAt||now();startRound();return;}
+    g.round=match.round+1;g.roundStartedAt=now()+700;delete g.answers;delete g.ready;
     await fb("games/"+match.id,"PUT",g);
     match.round=g.round;match.roundStartedAt=g.roundStartedAt;startRound();
   }catch(e){match.advancing=false;setConn(false,e&&e.message);const ie=$("infoErr");if(ie)ie.textContent="Erreur / Hata: "+(e&&e.message);$("forceBtn").classList.remove("hidden");}
 }
 async function pollMatch(){
-  if(!match||match.type!=="online")return;
+  if(!match||match.type!=="online"||match.pollBusy)return;
+  match.pollBusy=true;
   try{
-    if(match.readyMe&&$("scrInfo").classList.contains("on"))await fb("games/"+match.id+"/ready/"+me,"PUT",match.round);
+    if(match.myChoice!==null&&match.pollCount%3===0)await fb("games/"+match.id+"/answers/"+me,"PUT",{round:match.round,choice:match.myChoice,at:now()});
+    if(match.readyMe&&match.pollCount%3===0&&$("scrInfo").classList.contains("on"))await fb("games/"+match.id+"/ready/"+me,"PUT",match.round);
     const g=await fb("games/"+match.id);if(!g)return;
     if(g.leftBy&&g.leftBy!==me){opponentLeft();return;}
     if(g.round>match.round){
-      match.round=g.round;match.roundStartedAt=g.roundStartedAt||Date.now();startRound();return;
+      match.round=g.round;match.roundStartedAt=g.roundStartedAt||now();startRound();return;
     }
     const oa=g.answers&&g.answers[match.oppId];
     if(oa&&oa.round===match.round&&match.oppChoice===null){
       match.oppChoice=oa.choice;
-      if(!match.revealed)$("gameStatus").textContent=match.oppName+" a répondu / cevap verdi";
-      checkReveal(false);
+      if(match.revealed){
+        if(match.roundResults[match.round])match.roundResults[match.round].opp=oa.choice;
+        recomputeScores();paintChoices();
+        if($("scrInfo").classList.contains("on"))updateInfoChoices();
+      }else{
+        $("gameStatus").textContent=match.oppName+" a répondu / cevap verdi";
+        checkReveal(false);
+      }
     }
     if(g.ready&&g.ready[match.oppId]===match.round&&!match.readyOpp){
       match.readyOpp=true;
@@ -583,9 +600,10 @@ async function pollMatch(){
     match.pollCount++;
     if(match.pollCount%10===0){
       const p=await fb("players/"+match.oppId);
-      if(!p||Date.now()-(p.lastSeen||0)>30000)opponentLeft();
+      if(!p||now()-(p.lastSeen||0)>30000)opponentLeft();
     }
   }catch(e){setConn(false,e&&e.message);}
+  if(match)match.pollBusy=false;
 }
 function opponentLeft(){
   clearInterval(matchPoll);clearInterval(timerInt);
