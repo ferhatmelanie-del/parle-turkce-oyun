@@ -281,11 +281,18 @@ function fullName(){return (myName+" "+mySurname).trim();}
 let serverOffset=0;
 function now(){return Date.now()+serverOffset;}
 function show(id){document.querySelectorAll(".screen").forEach(e=>e.classList.remove("on"));$(id).classList.add("on");}
+let connFails=0;
+function noteOk(){connFails=0;if(!connected)setConn(true);}
+function noteFail(err){connFails++;if(connFails>=3)setConn(false,err);}
 async function fb(path,method,body){
-  const r=await fetch(DB+"/"+path+".json",{method:method||"GET",headers:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)});
+  let r;
+  try{
+    r=await fetch(DB+"/"+path+".json",{method:method||"GET",headers:body===undefined?undefined:{"Content-Type":"application/json"},body:body===undefined?undefined:JSON.stringify(body)});
+  }catch(e){noteFail(e&&e.message);throw e;}
   const dh=r.headers.get("date");if(dh){const st=Date.parse(dh);if(!isNaN(st))serverOffset=st-Date.now();}
   const txt=await r.text();
-  if(!r.ok)throw new Error("HTTP "+r.status+" "+txt.slice(0,90));
+  if(!r.ok){noteFail("HTTP "+r.status);throw new Error("HTTP "+r.status+" "+txt.slice(0,90));}
+  noteOk();
   return txt?JSON.parse(txt):null;
 }
 function setConn(ok,err){
@@ -317,18 +324,21 @@ async function enterMode(m){
     const back=await fb("players/"+me);
     if(!back||back.name!==myName)throw new Error("write check");
     setConn(true);
-  }catch(e){setConn(false,e&&e.message);$("activeList").innerHTML='<p class="muted">Connexion impossible / Bağlantı kurulamadı.<br>Tu peux jouer avec Parle. / Parle ile oynayabilirsin.</p>';}
+  }catch(e){noteFail(e&&e.message);$("activeList").innerHTML='<p class="muted">Connexion impossible / Bağlantı kurulamadı.<br>Tu peux jouer avec Parle. / Parle ile oynayabilirsin.</p>';}
   clearInterval(heartbeat);
-  heartbeat=setInterval(async()=>{try{await fb("players/"+me,"PATCH",{lastSeen:now(),status:curStatus,mode:mode});if(!connected)setConn(true);}catch(e){setConn(false,e&&e.message);}},5000);
+  heartbeat=setInterval(async()=>{try{await fb("players/"+me,"PATCH",{name:myName,surname:mySurname,category:category,lastSeen:now(),status:curStatus,mode:mode});}catch(e){}},4000);
   clearInterval(lobbyPoll);pollLobby();lobbyPoll=setInterval(pollLobby,2000);
 }
+let lobbyBusy=false;
 async function pollLobby(){
-  if(!$("scrLobby").classList.contains("on")||!connected)return;
+  if(!$("scrLobby").classList.contains("on")||lobbyBusy)return;
+  lobbyBusy=true;
   try{
-    const players=await fb("players")||{};
-    invitesCache=await fb("invites")||{};
-    const now=now();
-    const act=Object.entries(players).filter(([id,p])=>id!==me&&p&&p.mode===mode&&p.status==="lobby"&&(now-(p.lastSeen||0)<15000));
+    const res=await Promise.all([fb("players"),fb("invites")]);
+    const players=res[0]||{};
+    invitesCache=res[1]||{};
+    const nowTs=now();
+    const act=Object.entries(players).filter(([id,p])=>id!==me&&p&&p.mode===mode&&p.status==="lobby"&&(nowTs-(p.lastSeen||0)<30000));
     $("conn").textContent="🟢 Connecté / Bağlı • "+(act.length+1)+" actif / aktif";
     const selfRow='<div class="player"><div class="avatar">'+esc(((myName||"?")[0]+((mySurname||"")[0]||"")).toUpperCase())+'</div><div><b>'+esc(fullName())+'</b><div class="muted">Toi / Sen • En ligne / Aktif</div></div></div>';
     $("activeList").innerHTML=selfRow+(act.length?act.map(([id,p])=>
@@ -336,11 +346,12 @@ async function pollLobby(){
       '<button onclick="sendInvite(\''+id+'\',\''+esc((p.name+" "+(p.surname||"")).replace(/'/g,""))+'\')">Envoyer une demande<br>İstek Gönder</button></div>').join("")
       :'<p class="muted">Aucun autre joueur actif. La deuxième personne apparaîtra ici quand elle entrera dans le même jeu.<br>Başka aktif oyuncu yok. İkinci kişi aynı oyuna girince burada görünür.</p>');
     renderInvites();
-  }catch(e){setConn(false,e&&e.message);}
+  }catch(e){}
+  lobbyBusy=false;
 }
 function renderInvites(){
-  const now=now();let html="";
-  const incoming=Object.entries(invitesCache).find(([id,v])=>v&&v.to===me&&v.status==="pending"&&v.mode===mode&&(now-(v.createdAt||0)<90000));
+  const nowTs=now();let html="";
+  const incoming=Object.entries(invitesCache).find(([id,v])=>v&&v.to===me&&v.status==="pending"&&v.mode===mode&&(nowTs-(v.createdAt||0)<90000));
   if(incoming){
     const[id,v]=incoming;
     html+='<div class="banner"><b>'+esc(v.fromName)+'</b><div class="muted">t\'invite à jouer / seni oyuna davet ediyor</div>'+
@@ -368,7 +379,7 @@ async function sendInvite(toId,toName){
     await fb("games/"+matchId,"PUT",{mode:mode,category:category,host:me,guest:toId,hostName:fullName(),guestName:toName,questionIds:qids,round:0,status:"waiting",createdAt:now()});
     await fb("invites/"+invId,"PUT",{from:me,to:toId,fromName:fullName(),mode:mode,matchId:matchId,status:"pending",createdAt:now()});
     sentInvite={id:invId,matchId:matchId,toId:toId,toName:toName};curStatus="invited";renderInvites();
-  }catch(e){setConn(false,e&&e.message);}
+  }catch(e){noteFail(e&&e.message);}
 }
 async function cancelInvite(){
   if(!sentInvite)return;const s=sentInvite;sentInvite=null;curStatus="lobby";
@@ -383,10 +394,10 @@ async function acceptInvite(id){
     await fb("games/"+v.matchId,"PATCH",{status:"playing",roundStartedAt:now()+1500});
     const g=await fb("games/"+v.matchId);g.id=v.matchId;
     enterOnline(g,false);
-  }catch(e){setConn(false,e&&e.message);}
+  }catch(e){noteFail(e&&e.message);}
 }
 async function hostEnter(s){
-  try{const g=await fb("games/"+s.matchId);enterOnline(g,true);}catch(e){setConn(false,e&&e.message);}
+  try{const g=await fb("games/"+s.matchId);enterOnline(g,true);}catch(e){noteFail(e&&e.message);}
 }
 function newMatchBase(type,g,isHost){
   return{type:type,id:g?g.id||sentInvite&&sentInvite.matchId:"bot",mode:g?g.mode:mode,category:g?g.category:category,
@@ -460,7 +471,7 @@ async function choose(i){
   match.myChoice=i;paintChoices();
   $("gameStatus").textContent=match.oppChoice===null?"En attente de l'adversaire / Rakip bekleniyor":"";
   if(match.type==="online"){
-    try{await fb("games/"+match.id+"/answers/"+me,"PUT",{round:match.round,choice:i,at:now()});}catch(e){setConn(false,e&&e.message);}
+    try{await fb("games/"+match.id+"/answers/"+me,"PUT",{round:match.round,choice:i,at:now()});}catch(e){noteFail(e&&e.message);}
   }
   checkReveal(false);
 }
@@ -547,7 +558,7 @@ async function readyClick(){
   match.readyMe=true;$("readyBtn").disabled=true;paintReady();
   setTimeout(()=>{if(match&&match.readyMe&&$("scrInfo").classList.contains("on"))$("forceBtn").classList.remove("hidden");},7000);
   if(match.type==="online"){
-    try{await fb("games/"+match.id+"/ready/"+me,"PUT",match.round);}catch(e){setConn(false,e&&e.message);}
+    try{await fb("games/"+match.id+"/ready/"+me,"PUT",match.round);}catch(e){noteFail(e&&e.message);}
   }
   checkBothReady();
 }
@@ -567,7 +578,7 @@ async function advanceOnline(){
     g.round=match.round+1;g.roundStartedAt=now()+700;delete g.answers;delete g.ready;
     await fb("games/"+match.id,"PUT",g);
     match.round=g.round;match.roundStartedAt=g.roundStartedAt;startRound();
-  }catch(e){match.advancing=false;setConn(false,e&&e.message);const ie=$("infoErr");if(ie)ie.textContent="Erreur / Hata: "+(e&&e.message);$("forceBtn").classList.remove("hidden");}
+  }catch(e){match.advancing=false;noteFail(e&&e.message);const ie=$("infoErr");if(ie)ie.textContent="Erreur / Hata: "+(e&&e.message);$("forceBtn").classList.remove("hidden");}
 }
 async function pollMatch(){
   if(!match||match.type!=="online"||match.pollBusy)return;
@@ -602,7 +613,7 @@ async function pollMatch(){
       const p=await fb("players/"+match.oppId);
       if(!p||now()-(p.lastSeen||0)>30000)opponentLeft();
     }
-  }catch(e){setConn(false,e&&e.message);}
+  }catch(e){noteFail(e&&e.message);}
   if(match)match.pollBusy=false;
 }
 function opponentLeft(){
