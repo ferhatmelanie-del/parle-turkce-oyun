@@ -93,6 +93,7 @@ border:10px solid #4a2f1b;box-shadow:0 20px 44px #000a,inset 0 0 0 5px #f2b70588
 #scrResult h1::before{content:"🏆";display:block;font-size:54px;margin-bottom:6px;animation:bounce 1s infinite alternate}
 @keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-8px)}}
 .hidden{display:none!important}
+.inviteBoxGlobal:empty{display:none}
 
 /* Canli oyun tasarimi */
 body{background:
@@ -300,6 +301,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 <section id="scrMode" class="screen">
   <h1>Parle Türkçe</h1>
   <p class="sub" id="hello"></p>
+  <div class="inviteBoxGlobal"></div>
   <button class="modeBtn" onclick="enterMode('dart')">🎯 Parle Dart
     <small>Lance une fléchette sur la bonne réponse / Doğru cevaba dart at</small></button>
   <button class="modeBtn" onclick="enterMode('kelime')">🔎 Parle Chasse aux Mots / Parle Kelime Avı
@@ -320,9 +322,10 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 
 <section id="scrStory" class="screen">
   <div class="row">
-    <button class="btn2 leave" onclick="stopStory();show('scrMode')">← Retour / Geri</button>
-    <span class="pill">v38 · Ses 3 · Fransız Kafe</span>
+    <button class="btn2 leave" onclick="backToMenu()">← Retour / Geri</button>
+    <span class="pill">v39 · Ses 3 · Fransız Kafe</span>
   </div>
+  <div class="inviteBoxGlobal"></div>
   <h1 style="font-size:31px">📖 Histoire / Hikaye</h1>
   <p class="sub">Le français et le turc ensemble, phrase par phrase<br>Fransızca ve Türkçesi birlikte, cümle cümle</p>
   <div class="chips" id="storyCatChips">
@@ -348,7 +351,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <span id="conn" class="pill" style="cursor:pointer" onclick="enterMode(mode)">…</span>
   </div>
   <div id="connErr" class="muted center"></div>
-  <div class="muted center">v38 · Ses 3 · Fransız Kafe</div>
+  <div class="muted center">v39 · Ses 3 · Fransız Kafe</div>
   <h1 id="lobbyTitle" style="font-size:27px;margin:2px 0"></h1>
   <div class="card">
     <h2>Catégorie / Kategori</h2>
@@ -361,6 +364,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
   <div id="inviteBox"></div>
   <div class="card">
     <h2>Joueurs actifs / Aktif oyuncular</h2>
+    <p class="muted" style="margin:-6px 0 8px">Tout le monde, dans tous les salons / Herkes, bütün salonlardan</p>
     <div id="activeList"><p class="muted">Chargement… / Yükleniyor…</p></div>
   </div>
   <div class="card">
@@ -422,6 +426,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 
 <section id="scrResult" class="screen">
   <h1>Résultat / Sonuç</h1>
+  <div class="inviteBoxGlobal"></div>
   <div class="card center">
     <div class="big" id="resultText"></div>
     <div class="big" id="resultScore" style="margin-top:14px"></div>
@@ -475,7 +480,7 @@ if(!me){me="p"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);lo
 let myName=localStorage.getItem("pt_name")||"",mySurname=localStorage.getItem("pt_surname")||"",myOrigin=localStorage.getItem("pt_origin")||"";
 let myIg=localStorage.getItem("pt_ig")||"",myPhoto=localStorage.getItem("pt_photo")||"";
 let mode="dart",category=2,difficulty="orta",connected=false,curStatus="idle";
-let heartbeat=null,lobbyPoll=null,matchPoll=null,timerInt=null,sentInvite=null,match=null,invitesCache={};
+let heartbeat=null,lobbyPoll=null,matchPoll=null,timerInt=null,invitePoll=null,sentInvite=null,match=null,invitesCache={};
 $("inpName").value=myName;$("inpSurname").value=mySurname;$("inpIg").value=myIg?("@"+myIg):"";
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function cleanIg(v){return String(v||"").trim().replace(/^@/,"").replace(/[^A-Za-z0-9._]/g,"").slice(0,30);}
@@ -558,7 +563,7 @@ function requireFollow(){
 }
 paintFollowGate();
 
-/* ===== Musique et sons / Müzik ve sesler v38 ===== */
+/* ===== Musique et sons / Müzik ve sesler v39 ===== */
 let AC=null,musicGain=null,sfxGain=null,musicTimer=null,musicStep=0,nextNoteTime=0;
 let baseMusicGain=0.5,listenMute=false,speechMute=false,speechMuteTimer=null,speechMuteToken=0;
 let soundOn=localStorage.getItem("pt_sound")!=="0",lastTickSec=-1,lastInviteSoundId="";
@@ -745,7 +750,7 @@ function saveName(){
   if(!myOrigin){sfx("wrong");$("nameErr").textContent="Choisis : turc ou français ? / Seç: Türk müsün Fransız mısın?";return;}
   myIg=cleanIg($("inpIg").value);localStorage.setItem("pt_name",myName);localStorage.setItem("pt_surname",mySurname);localStorage.setItem("pt_origin",myOrigin);localStorage.setItem("pt_ig",myIg);
   $("hello").textContent="Bonjour / Merhaba, "+flag(myOrigin)+fullName();
-  sfx("welcome");show("scrMode");
+  curStatus="menu";sfx("welcome");show("scrMode");startPresence();startInvitePoll();
 }
 document.querySelectorAll("#catChips .chip").forEach(b=>b.onclick=()=>{sfx("tap");category=+b.dataset.cat;paintChips();});
 document.querySelectorAll("#diffChips .chip").forEach(b=>b.onclick=()=>{sfx("tap");difficulty=b.dataset.diff;paintChips();});
@@ -754,6 +759,27 @@ function paintChips(){
   document.querySelectorAll("#diffChips .chip").forEach(b=>b.classList.toggle("sel",b.dataset.diff===difficulty));
 }
 const MODE_TITLES={dart:"🎯 Parle Dart",kelime:"🔎 Parle Chasse aux Mots / Parle Kelime Avı",cumle:"✏️ Parle Complète / Parle Cümleyi Tamamla",dinle:"🔊 Parle Écoute / Parle Dinle ve Bul",dinresim:"🔊🖼️ Parle Écoute Image / Parle Dinle ve Resim Bul",resim:"🖼️ Parle Image / Parle Yazıdan Resim Bul",bonus:"⭐ Bonus Voyage / Bonus Yolculuk",hikayeFr:"📖 Parle Histoire / Parle Hikaye Çevir",hikayeTr:"📚 Parle Histoire / Parle Hikaye Çevir"};
+function sendPresence(){if(!myName||curStatus==="idle")return Promise.resolve();return fb("players/"+me,"PATCH",{name:myName,surname:mySurname,origin:myOrigin,category:category,lastSeen:now(),status:curStatus,mode:mode}).catch(()=>{});}
+function startPresence(){clearInterval(heartbeat);sendPresence();heartbeat=setInterval(sendPresence,4000);}
+function catLabel(c){return c===1?"Mots courts / Temel kelimeler":c===3?"Phrases difficiles / Zor cümleler":"Phrases du quotidien / Günlük cümleler";}
+function playerPlace(p){
+  const t=MODE_TITLES[p.mode]||p.mode||"";
+  if(p.status==="lobby")return p.mode===mode?"✅ Même salon / Aynı salon • "+t:"📍 "+t;
+  if(p.status==="menu")return "🎮 Choisit un jeu / Oyun seçiyor";
+  if(p.status==="story")return "📖 Histoire / Hikaye alanında";
+  if(p.status==="result")return "🏆 Résultat / Sonuç ekranında";
+  if(p.status==="invited")return "⏳ En attente / Davet bekliyor • "+t;
+  if(p.status==="match")return "🎮 En partie / Maçta • "+t;
+  return "En ligne / Aktif";
+}
+function placeRank(p){
+  if(p.status==="lobby")return p.mode===mode?0:1;
+  if(p.status==="menu"||p.status==="story")return 2;
+  if(p.status==="result")return 3;
+  if(p.status==="invited")return 4;
+  return 5;
+}
+function clearInviteBoxes(){$("inviteBox").innerHTML="";document.querySelectorAll(".inviteBoxGlobal").forEach(el=>el.innerHTML="");}
 async function enterMode(m){
   if(!requireFollow())return;
   clearListenMute();sfx("mode");
@@ -766,8 +792,7 @@ async function enterMode(m){
     if(!back||back.name!==myName)throw new Error("write check");
     setConn(true);
   }catch(e){noteFail(e&&e.message);$("activeList").innerHTML='<p class="muted">Connexion impossible / Bağlantı kurulamadı.<br>Tu peux jouer avec Parle. / Parle ile oynayabilirsin.</p>';}
-  clearInterval(heartbeat);
-  heartbeat=setInterval(async()=>{try{await fb("players/"+me,"PATCH",{name:myName,surname:mySurname,origin:myOrigin,category:category,lastSeen:now(),status:curStatus,mode:mode});}catch(e){}},4000);
+  startPresence();startInvitePoll();
   clearInterval(lobbyPoll);pollLobby();lobbyPoll=setInterval(pollLobby,2000);
 }
 function renderLeaders(players){
@@ -780,7 +805,7 @@ function renderLeaders(players){
     '<div class="muted">'+r.wins+' victoire / galibiyet • '+r.points+' points / puan • '+r.games+' partie / maç</div></div></div>').join("")
     :'<p class="muted">Pas encore de résultat. / Henüz sonuç yok. İlk maçı bitiren listeye girer.</p>';
 }
-document.addEventListener("visibilitychange",()=>{if(!document.hidden&&mode&&myName)fb("players/"+me,"PATCH",{name:myName,surname:mySurname,origin:myOrigin,category:category,lastSeen:now(),status:curStatus,mode:mode}).catch(()=>{});});
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&myName&&curStatus!=="idle")sendPresence();});
 let lobbyBusy=false;
 async function pollLobby(){
   if(!$("scrLobby").classList.contains("on")||lobbyBusy)return;
@@ -790,13 +815,19 @@ async function pollLobby(){
     const players=res[0]||{};
     invitesCache=res[1]||{};
     const nowTs=now();
-    const act=Object.entries(players).filter(([id,p])=>id!==me&&p&&p.mode===mode&&p.status==="lobby"&&(nowTs-(p.lastSeen||0)<90000));
+    const act=Object.entries(players).filter(([id,p])=>id!==me&&p&&["lobby","menu","story","result","invited","match"].includes(p.status)&&(nowTs-(p.lastSeen||0)<90000))
+      .sort((a,b)=>placeRank(a[1])-placeRank(b[1])||String(a[1].name||"").localeCompare(String(b[1].name||"")));
     $("conn").textContent="🟢 Connecté / Bağlı • "+(act.length+1)+" actif / aktif";
-    const selfRow='<div class="player"><div class="avatar">'+avatarHtml(myPhoto,esc(((myName||"?")[0]+((mySurname||"")[0]||"")).toUpperCase()))+'</div><div><b>'+flag(myOrigin)+esc(fullName())+'</b><div class="muted">'+flag(myOrigin)+originLabel(myOrigin)+' • Toi / Sen • En ligne / Aktif</div></div></div>';
-    $("activeList").innerHTML=selfRow+(act.length?act.map(([id,p])=>
-      '<div class="player"><div class="avatar">'+avatarHtml(p.photo,esc(((p.name||"?")[0]+((p.surname||"")[0]||"")).toUpperCase()))+'</div><div><b>'+flag(p.origin)+esc(p.name+" "+(p.surname||""))+'</b><div class="muted">'+flag(p.origin)+originLabel(p.origin)+(p.origin?' • ':'')+'En ligne / Aktif</div></div>'+
-      '<button onclick="sendInvite(decodeURIComponent('+jsArg(id)+'),decodeURIComponent('+jsArg(p.name+" "+(p.surname||""))+'),decodeURIComponent('+jsArg(p.origin||"")+'))">Envoyer une demande<br>İstek Gönder</button></div>').join("")
-      :'<p class="muted">Aucun autre joueur actif. La deuxième personne apparaîtra ici quand elle entrera dans le même jeu.<br>Başka aktif oyuncu yok. İkinci kişi aynı oyuna girince burada görünür.</p>');
+    const selfRow='<div class="player"><div class="avatar">'+avatarHtml(myPhoto,esc(((myName||"?")[0]+((mySurname||"")[0]||"")).toUpperCase()))+'</div><div><b>'+flag(myOrigin)+esc(fullName())+'</b><div class="muted">'+flag(myOrigin)+originLabel(myOrigin)+' • Toi / Sen • '+esc(MODE_TITLES[mode]||mode)+'</div></div></div>';
+    $("activeList").innerHTML=selfRow+(act.length?act.map(([id,p])=>{
+      const inc=Object.entries(invitesCache).find(([iid,v])=>v&&v.from===id&&v.to===me&&v.status==="pending"&&(nowTs-(v.createdAt||0)<90000));
+      const canInvite=["lobby","menu","story","result"].includes(p.status);
+      const btn=inc?'<button onclick="acceptInvite(decodeURIComponent('+jsArg(inc[0])+'))">✅ Accepter<br>Kabul Et</button>'
+        :canInvite?'<button onclick="sendInvite(decodeURIComponent('+jsArg(id)+'),decodeURIComponent('+jsArg(p.name+" "+(p.surname||""))+'),decodeURIComponent('+jsArg(p.origin||"")+'))">'+(p.status==="lobby"&&p.mode===mode?'Envoyer une demande<br>İstek Gönder':'Inviter à ce jeu<br>Bu oyuna davet et')+'</button>'
+        :'<span class="pill">Occupé / Meşgul</span>';
+      return '<div class="player"><div class="avatar">'+avatarHtml(p.photo,esc(((p.name||"?")[0]+((p.surname||"")[0]||"")).toUpperCase()))+'</div><div><b>'+flag(p.origin)+esc(p.name+" "+(p.surname||""))+'</b><div class="muted">'+flag(p.origin)+originLabel(p.origin)+(p.origin?' • ':'')+esc(playerPlace(p))+'</div></div>'+btn+'</div>';
+    }).join("")
+      :'<p class="muted">Aucun autre joueur actif. Dès que la deuxième personne entre dans le jeu, elle apparaîtra ici, quel que soit son salon.<br>Başka aktif oyuncu yok. İkinci kişi oyuna girince hangi salonda olursa olsun burada görünür.</p>');
     renderLeaders(players);
     renderInvites();
   }catch(e){}
@@ -804,47 +835,57 @@ async function pollLobby(){
 }
 function renderInvites(){
   if(match)return;
-  const nowTs=now();let html="";
-  const incoming=Object.entries(invitesCache).find(([id,v])=>v&&v.to===me&&v.status==="pending"&&v.mode===mode&&(nowTs-(v.createdAt||0)<90000));
+  const nowTs=now();let incomingHtml="",sentHtml="";
+  const incoming=Object.entries(invitesCache).filter(([id,v])=>v&&v.to===me&&v.status==="pending"&&(nowTs-(v.createdAt||0)<90000))
+    .sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0))[0];
   if(incoming){
     const[id,v]=incoming;
     if(lastInviteSoundId!==id){lastInviteSoundId=id;sfx("invite");}
-    html+='<div class="banner"><b>'+flag(v.fromOrigin)+esc(v.fromName)+'</b><div class="muted">t\'invite à jouer / seni oyuna davet ediyor</div>'+
+    incomingHtml='<div class="banner"><b>'+flag(v.fromOrigin)+esc(v.fromName)+'</b><div class="muted">t\'invite à jouer / seni oyuna davet ediyor</div><div style="font-weight:900;margin-top:6px">'+esc(MODE_TITLES[v.mode]||v.mode||"")+(v.category?'<div class="muted">'+esc(catLabel(v.category))+'</div>':"")+'</div>'+
     '<div class="row" style="margin-top:10px"><button onclick="acceptInvite(decodeURIComponent('+jsArg(id)+'))">Accepter / Kabul Et</button>'+
     '<button class="btn2" onclick="rejectInvite(decodeURIComponent('+jsArg(id)+'))">Refuser / Reddet</button></div></div>';
   }
   if(sentInvite){
     const v=invitesCache[sentInvite.id];
-    if(v&&v.status==="accepted"){const s=sentInvite;sentInvite=null;hostEnter(s);return;}
-    if(v&&v.status==="rejected"){html+='<div class="banner">Demande refusée / İstek reddedildi.</div>';sentInvite=null;curStatus="lobby";}
+    if(v&&v.status==="accepted"){const s=sentInvite;sentInvite=null;clearInviteBoxes();hostEnter(s);return;}
+    if(v&&v.status==="rejected"){sentHtml='<div class="banner">Demande refusée / İstek reddedildi.</div>';sentInvite=null;curStatus="lobby";sendPresence();}
     else if(v&&v.status==="pending"){
-      html+='<div class="banner"><div class="muted">En attente de '+esc(sentInvite.toName)+' / '+esc(sentInvite.toName)+' bekleniyor…</div>'+
+      sentHtml='<div class="banner"><div class="muted">En attente de '+esc(sentInvite.toName)+' / '+esc(sentInvite.toName)+' bekleniyor…</div><div style="font-weight:900;margin-top:6px">'+esc(MODE_TITLES[mode]||mode)+'</div>'+
       '<button class="btn2" style="margin-top:10px" onclick="cancelInvite()">Annuler / Vazgeç</button></div>';
     }
   }
-  $("inviteBox").innerHTML=html;
+  $("inviteBox").innerHTML=incomingHtml+sentHtml;
+  document.querySelectorAll(".inviteBoxGlobal").forEach(el=>el.innerHTML=incomingHtml);
 }
+let inviteBusy=false;
+async function pollInvites(){
+  if(match||inviteBusy||$("scrLobby").classList.contains("on")||$("scrName").classList.contains("on"))return;
+  inviteBusy=true;
+  try{invitesCache=await fb("invites")||{};renderInvites();}catch(e){}
+  inviteBusy=false;
+}
+function startInvitePoll(){clearInterval(invitePoll);invitePoll=setInterval(pollInvites,2000);}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function makeQids(cat){if(isStoryMode(mode)){const n=STORIES[cat].length/10;const start=Math.floor(Math.random()*n)*10;return Array.from({length:10},(_,i)=>start+i);}return shuffle(DATA[cat].map((_,i)=>i)).slice(0,10);}
 function seededQids(mid,cat,modeArg){const rnd=seeded(hashCode(mid+"-qids-"+cat));if(isStoryMode(modeArg)){const n=STORIES[cat].length/10;const start=Math.floor(rnd()*n)*10;return Array.from({length:10},(_,i)=>start+i);}const a=DATA[cat].map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,10);}
 async function sendInvite(toId,toName,toOrigin){
   if(sentInvite||match)return;
-  const inc=Object.entries(invitesCache).find(([id,v])=>v&&v.from===toId&&v.to===me&&v.status==="pending"&&v.mode===mode);
+  const inc=Object.entries(invitesCache).find(([id,v])=>v&&v.from===toId&&v.to===me&&v.status==="pending"&&(now()-(v.createdAt||0)<90000));
   if(inc){acceptInvite(inc[0]);return;}
   const matchId="g"+Math.random().toString(36).slice(2,10),invId="i"+Math.random().toString(36).slice(2,10);
   const qids=seededQids(matchId,category,mode);
   try{
     await fb("games/"+matchId,"PUT",{mode:mode,category:category,host:me,guest:toId,hostName:fullName(),guestName:toName,hostOrigin:myOrigin,guestOrigin:toOrigin||"",questionIds:qids,round:0,status:"waiting",createdAt:now()});
-    await fb("invites/"+invId,"PUT",{from:me,to:toId,fromName:fullName(),fromOrigin:myOrigin,mode:mode,matchId:matchId,status:"pending",createdAt:now()});
-    sentInvite={id:invId,matchId:matchId,toId:toId,toName:toName,toOrigin:toOrigin||""};curStatus="invited";sfx("inviteSent");renderInvites();
+    await fb("invites/"+invId,"PUT",{from:me,to:toId,fromName:fullName(),fromOrigin:myOrigin,mode:mode,category:category,matchId:matchId,status:"pending",createdAt:now()});
+    sentInvite={id:invId,matchId:matchId,toId:toId,toName:toName,toOrigin:toOrigin||""};curStatus="invited";sendPresence();sfx("inviteSent");renderInvites();
   }catch(e){noteFail(e&&e.message);}
 }
 async function cancelInvite(){
-  if(!sentInvite)return;sfx("delete");const s=sentInvite;sentInvite=null;curStatus="lobby";
+  if(!sentInvite)return;sfx("delete");const s=sentInvite;sentInvite=null;curStatus="lobby";sendPresence();
   try{await fb("invites/"+s.id,"PATCH",{status:"cancelled"});}catch(e){}
   renderInvites();
 }
-async function rejectInvite(id){sfx("delete");try{await fb("invites/"+id,"PATCH",{status:"rejected"});}catch(e){}pollLobby();}
+async function rejectInvite(id){sfx("delete");try{await fb("invites/"+id,"PATCH",{status:"rejected"});}catch(e){}if(invitesCache[id])invitesCache[id].status="rejected";renderInvites();pollLobby();pollInvites();}
 async function acceptInvite(id){
   const v=invitesCache[id];if(!v||match)return;
   try{
@@ -866,12 +907,12 @@ function newMatchBase(type,g,isHost){
   scores:[0,0],hearts:5,xp:0,streak:0,bestStreak:0,dayStreak:+(localStorage.getItem("pt_day_streak")||0),bonusScored:{},roundResults:{},myChoice:null,oppChoice:null,myText:null,oppText:null,targetWord:"",blankSentence:"",letters:[],built:[],revealed:false,readyMe:false,readyOpp:false,scored:{},advancing:false,pollCount:0,opts:[],correct:0};
 }
 function startBot(){
-  clearInterval(lobbyPoll);curStatus="match";match=newMatchBase("bot",null,false);match.id="bot"+Date.now();
+  clearInterval(lobbyPoll);curStatus="match";sendPresence();match=newMatchBase("bot",null,false);match.id="bot"+Date.now();
   show("scrGame");startRound();
 }
 function enterOnline(g,isHost){
   if(match&&match.type==="online")return;
-  clearInterval(lobbyPoll);curStatus="match";
+  clearInterval(lobbyPoll);curStatus="match";mode=g.mode||mode;category=g.category||category;paintChips();clearInviteBoxes();sendPresence();
   if(!g.id)g.id=isHost&&sentInvite?sentInvite.matchId:(Object.values(invitesCache).find(v=>v&&v.to===me&&v.status==="accepted")||{}).matchId;
   match=newMatchBase("online",g,isHost);
   show("scrGame");startRound();
@@ -1031,7 +1072,8 @@ function speakWord(){
   }catch(e){}
 }
 let storyCat=1,storyIdx=0;
-function openStory(){if(!requireFollow())return;sfx("page");storyCat=1;storyIdx=0;renderStory();show("scrStory");}
+function openStory(){if(!requireFollow())return;sfx("page");storyCat=1;storyIdx=0;curStatus="story";renderStory();show("scrStory");startPresence();startInvitePoll();}
+function backToMenu(){stopStory();curStatus="menu";show("scrMode");sendPresence();}
 function pickStory(i){sfx("page");storyIdx=i;renderStory();}
 function renderStory(){
   stopStory();
@@ -1474,11 +1516,10 @@ async function leaveMatch(){
 }
 function backLobby(){enterMode(mode);}
 async function backMode(){
-  clearListenMute();clearInterval(lobbyPoll);clearInterval(matchPoll);clearInterval(timerInt);clearInterval(heartbeat);
-  curStatus="idle";match=null;
+  clearListenMute();clearInterval(lobbyPoll);clearInterval(matchPoll);clearInterval(timerInt);
+  curStatus="menu";match=null;
   if(sentInvite){const s=sentInvite;sentInvite=null;try{await fb("invites/"+s.id,"PATCH",{status:"cancelled"});}catch(e){}}
-  try{await fb("players/"+me,"PATCH",{status:"idle",lastSeen:0});}catch(e){}
-  show("scrMode");
+  show("scrMode");startPresence();startInvitePoll();
 }
 window.addEventListener("pagehide",()=>{
   try{fetch(DB+"/players/"+me+".json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:"offline",lastSeen:0}),keepalive:true});}catch(e){}
