@@ -6,6 +6,12 @@
 <title>Parle Türkçe · Ses 3 · Fransız Kafe</title>
 <meta name="description" content="Parle Türkçe: Fransızca ve Türkçe kelime oyunu. Dart, kelime avı, dinleme, resim bulma, öğrenme alanı ve 60 masal. / Jeu de mots français-turc : dart, chasse aux mots, écoute, images, apprentissage et 60 histoires.">
 <meta name="theme-color" content="#0b1224">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Parle Türkçe">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Parle Türkçe · Fransızca Türkçe Oyun">
 <meta property="og:description" content="Joue en français et en turc / Fransızca ve Türkçe oyna: dart, kelime avı, dinleme, resimler, öğrenme ve masallar.">
@@ -439,7 +445,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 <section id="scrMode" class="screen">
   <div class="row">
     <button class="btn2 leave" onclick="goStart()">← Retour / Geri</button>
-    <span class="pill">v60 · Ses 3 · Fransız Kafe</span>
+    <span class="pill">v61 · Ses 3 · Fransız Kafe</span>
   </div>
   <h1>Parle Türkçe</h1>
   <p class="sub" id="hello"></p>
@@ -469,7 +475,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 <section id="scrStory" class="screen">
   <div class="row">
     <button class="btn2 leave" onclick="backToMenu()">← Retour / Geri</button>
-    <span class="pill">v60 · Ses 3 · Fransız Kafe</span>
+    <span class="pill">v61 · Ses 3 · Fransız Kafe</span>
   </div>
   <div class="inviteBoxGlobal"></div>
   <h1 style="font-size:31px">📖 Histoire / Hikaye</h1>
@@ -497,7 +503,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 <section id="scrLearn" class="screen">
   <div class="row">
     <button class="btn2 leave" onclick="backToMenu()">← Retour / Geri</button>
-    <span class="pill">v60 · Ses 3 · Fransız Kafe</span>
+    <span class="pill">v61 · Ses 3 · Fransız Kafe</span>
   </div>
   <div class="inviteBoxGlobal"></div>
   <h1 style="font-size:31px">🎓 Apprendre / Öğren</h1>
@@ -526,7 +532,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <span id="conn" class="pill" style="cursor:pointer" onclick="enterMode(mode)">…</span>
   </div>
   <div id="connErr" class="muted center"></div>
-  <div class="muted center">v60 · Ses 3 · Fransız Kafe</div>
+  <div class="muted center">v61 · Ses 3 · Fransız Kafe</div>
   <h1 id="lobbyTitle" style="font-size:27px;margin:2px 0"></h1>
   <div class="card" id="catCard">
     <h2>Catégorie / Kategori</h2>
@@ -741,7 +747,7 @@ const STORIES={
 const STORY_TITLES={"1":[["Le petit chat","Küçük kedi"],["Ali va à l'école","Ali okula gidiyor"],["Milo le petit chien","Küçük köpek Milo"],["À la plage","Plajda"],["Elif et le chat","Elif ve kedi"],["Noah et le chien","Noah ve köpek"],["Zeynep et le lapin","Zeynep ve tavşan"],["Lucas et la tortue","Lucas ve kaplumbağa"],["Mia au marché","Mia pazarda"],["Deniz au marché","Deniz pazarda"],["Emma au marché","Emma pazarda"],["Kerem au marché","Kerem pazarda"],["Selin à l'école","Selin okulda"],["Hugo à l'école","Hugo okulda"],["Lina à l'école","Lina okulda"],["Yusuf à l'école","Yusuf okulda"],["Chloé et le printemps","Chloé ve ilkbahar"],["Mert et l'été","Mert ve yaz"],["Léa et l'automne","Léa ve sonbahar"],["Emre et l'hiver","Emre ve kış"]],"2":[["Au marché","Pazarda"],["Le train de Deniz","Deniz'in treni"],["Le vélo rouge","Kırmızı bisiklet"],["Une journée à Lyon","Lyon'da bir gün"],["Le parapluie bleu perdu","Kayıp mavi şemsiye"],["La casquette rouge perdue","Kayıp kırmızı şapka"],["Le carnet vert perdu","Kayıp yeşil defter"],["La montre dorée perdue","Kayıp altın saat"],["Camille à Istanbul","Camille İstanbul'da"],["Baran à Paris","Baran Paris'te"],["Jules à Izmir","Jules İzmir'de"],["Defne à Marseille","Defne Marsilya'da"],["La recette de Ece","Ece'nin tarifi"],["La recette de Théo","Théo'nun tarifi"],["La recette de Melis","Melis'in tarifi"],["La recette de Raphael","Raphael'in tarifi"],["Nina apprend le piano","Nina piyanoyu öğreniyor"],["Arda apprend la guitare","Arda gitarı öğreniyor"],["Zoé apprend la natation","Zoé yüzmeyi öğreniyor"],["Kaan apprend le dessin","Kaan resmi öğreniyor"]],"3":[["La lettre perdue","Kayıp mektup"],["Le voyage de Marie","Marie'nin yolculuğu"],["Le vieux chef de gare","Eski gar şefi"],["Le carnet de voyage","Seyahat defteri"],["Le retour au village","Köye dönüş"],["La rue de son enfance","Çocukluğunun sokağı"],["La maison près de la mer","Deniz kenarındaki ev"],["Le retour à la montagne","Dağa dönüş"],["Le maître du cuivre","Bakır ustası"],["La relieuse de livres","Kitap ciltçisi"],["Le tailleur de pierre","Taş ustası"],["La potière du port","Limanın çömlekçisi"],["Le train de nuit pour Istanbul","İstanbul'a gece treni"],["Le train de nuit pour le sud","Güneye gece treni"],["La voyageuse de minuit","Gece yarısı yolcusu"],["Les lumières du train","Trenin ışıkları"],["Marie apprend le turc","Marie Türkçe öğreniyor"],["Ömer apprend le français","Ömer Fransızca öğreniyor"],["Le carnet bleu de Julie","Julie'nin mavi defteri"],["Le petit pont de Serkan","Serkan'ın küçük köprüsü"]]};
 const LEARN_LETTERS=[["A","a","a"],["B","be","be"],["C","se","ce"],["D","de","de"],["E","ö","e"],["F","ef","fe"],["G","je","ge"],["H","aş","he"],["I","i","ı"],["J","ji","je"],["K","ka","ke"],["L","el","le"],["M","em","me"],["N","en","ne"],["O","o","o"],["P","pe","pe"],["Q","kü","kü"],["R","er","re"],["S","es","se"],["T","te","te"],["U","ü","u"],["V","ve","ve"],["W","dublö ve","dublü ve"],["X","iks","iks"],["Y","i grek","ye"],["Z","zed","ze"],["Ç","se sediy","çe"],["Ğ","yumuşak ge","yumuşak ge"],["İ","i","i"],["Ö","ö","ö"],["Ş","şe","şe"],["Ü","ü","ü"]];
 
-/* ===== Sayı kütüphanesi / Bibliothèque des nombres v60 =====
+/* ===== Sayı kütüphanesi / Bibliothèque des nombres v61 =====
    0-100 tek tek, sonra 200, 300 ... 1000. Kelimeler otomatik üretilir. */
 function frNumWord(n){
   const u=["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf"];
@@ -853,7 +859,7 @@ function setConn(ok,err){
   if(ce)ce.textContent=ok?"":("Erreur / Hata: "+(err||"")+" — touche le texte rouge pour réessayer / tekrar denemek için kırmızı yazıya bas");
 }
 
-/* ===== Musique et sons / Müzik ve sesler v60 ===== */
+/* ===== Musique et sons / Müzik ve sesler v61 ===== */
 let AC=null,musicGain=null,sfxGain=null,musicTimer=null,musicStep=0,nextNoteTime=0;
 let baseMusicGain=0.5,listenMute=false,speechMute=false,speechMuteTimer=null,speechMuteToken=0;
 let soundOn=localStorage.getItem("pt_sound")!=="0",lastTickSec=-1,lastInviteSoundId="";
@@ -1140,7 +1146,7 @@ async function chooseDifficulty(d){
   }
 }
 const MODE_TITLES={dart:"🎯 Parle Dart",kelime:"🔎 Parle Chasse aux Mots / Parle Kelime Avı",cumle:"✏️ Parle Complète / Parle Cümleyi Tamamla",dinle:"🔊 Parle Écoute / Parle Dinle ve Bul",dinresim:"🔊🖼️ Parle Écoute Image / Parle Dinle ve Resim Bul",resim:"🖼️ Parle Image / Parle Yazıdan Resim Bul",bonus:"⭐ Bonus Voyage / Bonus Yolculuk",yikim:"💥 Parle Destruction Coop / Parle Ortak Yıkım",hikayeFr:"📖 Parle Histoire / Parle Hikaye Çevir",hikayeTr:"📚 Parle Histoire / Parle Hikaye Çevir"};
-/* ===== Bildirimler / Notifications v60 ===== */
+/* ===== Bildirimler / Notifications v61 ===== */
 const NTFY_TOPIC="parle-giris-x7k9m2q8f4";
 const ADMIN_CODE="pt-admin-8k4m7x2q9f";
 let knownActivePlayers=null,lastPlayerWatchFetch=0,hiddenNewCount=0;
@@ -1218,7 +1224,7 @@ function alertNewPlayers(list){
     }catch(e){}
   }
 }
-/* ===== Oyuncu önerisi / Suggestion de joueur v60 =====
+/* ===== Oyuncu önerisi / Suggestion de joueur v61 =====
    İki aktif oyuncu varsa üstte küçük bildirim: bu kişiyle oynamak ister misin? */
 let suggestionTarget=null,suggestionTimer=null;
 function suggestCooldownMap(){try{return JSON.parse(localStorage.getItem("pt_suggest_map")||"{}")||{};}catch(e){return{};}}
@@ -1536,7 +1542,7 @@ async function pollInvites(){
 }
 function startInvitePoll(){clearInterval(invitePoll);pollInvites();invitePoll=setInterval(pollInvites,2000);}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-/* ===== Soru kütüphanesi / Bibliothèque de questions v60 =====
+/* ===== Soru kütüphanesi / Bibliothèque de questions v61 =====
    Her kategori bir kütüphane. Görülen soru, havuz bitmeden tekrar gelmez.
    Havuz bitince yeni tur başlar, son maçın soruları yine dışarıda kalır. */
 function libraryKey(cat,modeArg){return isStoryMode(modeArg)?"story"+cat:"cat"+cat;}
@@ -2105,7 +2111,7 @@ function coopStageSvg(stage){
     let wins="";for(let r=0;r<5;r++)for(let c=0;c<3;c++)wins+=win(116+c*38,66+r*38,26,26);
     return '<svg viewBox="0 0 320 300" aria-hidden="true"><rect x="92" y="34" width="136" height="248" rx="8" fill="#cbd5e1" stroke="#334155" stroke-width="7"/><rect x="82" y="22" width="156" height="24" rx="6" fill="#dc2626" stroke="#7f1d1d" stroke-width="5"/>'+wins+'<rect x="143" y="238" width="36" height="44" fill="#92400e" stroke="#451a03" stroke-width="5"/><path d="M52 284h216" stroke="#64748b" stroke-width="8" stroke-linecap="round"/></svg>';
   }
-  if(stage.key==="kale")return '<svg viewBox="0 0 320 300" aria-hidden="true"><rect x="42" y="84" width="58" height="188" fill="#cbd5e1" stroke="#475569" stroke-width="6"/><rect x="220" y="84" width="58" height="188" fill="#cbd5e1" stroke="#475569" stroke-width="6"/><polygon points="34,88 71,34 108,88" fill="#7c3aed" stroke="#4c1d95" stroke-width="6"/><polygon points="212,88 249,34 286,88" fill="#7c3aed" stroke="#4c1d95" stroke-width="6"/><rect x="92" y="140" width="136" height="132" fill="#e2e8f0" stroke="#475569" stroke-width="6"/><path d="M92 140v-22h24v22h24v-22h24v22h24v-22h24v22" fill="#cbd5e1" stroke="#475569" stroke-width="5"/>'+win(58,118,26,36)+win(236,118,26,36)+'<path d="M138 272v-58a22 22 0 0 1 44 0v60Z" fill="#92400e" stroke="#451a03" stroke-width="6"/><path d="M160 118V76" stroke="#334155" stroke-width="5"/><polygon points="164,76 204,88 164,102" fill="#dc2626"/></svg>';
+  if(stage.key==="kale")return '<svg viewBox="0 0 320 300" aria-hidden="true"><rect x="42" y="84" width="58" height="188" fill="#cbd5e1" stroke="#475569" stroke-width="6"/><rect x="220" y="84" width="58" height="188" fill="#cbd5e1" stroke="#475569" stroke-width="6"/><polygon points="34,88 71,34 108,88" fill="#7c3aed" stroke="#4c1d95" stroke-width="6"/><polygon points="212,88 249,34 286,88" fill="#7c3aed" stroke="#4c1d95" stroke-width="6"/><rect x="92" y="140" width="136" height="132" fill="#e2e8f0" stroke="#475569" stroke-width="6"/><path d="M92 140v-22h24v22h24v-22h24v22h24v-22h24v22" fill="#cbd5e1" stroke="#475569" stroke-width="5"/>'+win(58,118,26,36)+win(236,118,26,36)+'<path d="M138 272v-58a22 22 0 0 1 44 0v61Z" fill="#92400e" stroke="#451a03" stroke-width="6"/><path d="M160 118V76" stroke="#334155" stroke-width="5"/><polygon points="164,76 204,88 164,102" fill="#dc2626"/></svg>';
   if(stage.key==="kopru")return '<svg viewBox="0 0 320 300" aria-hidden="true"><circle cx="52" cy="52" r="24" fill="#facc15"/><rect x="18" y="142" width="284" height="24" rx="8" fill="#92400e" stroke="#451a03" stroke-width="6"/><path d="M38 166a58 58 0 0 1 116 0M166 166a58 58 0 0 1 116 0" fill="none" stroke="#b45309" stroke-width="16"/><rect x="148" y="164" width="24" height="92" fill="#78716c" stroke="#44403c" stroke-width="5"/><path d="M58 142v-42M262 142v-42" stroke="#334155" stroke-width="6"/><circle cx="58" cy="92" r="12" fill="#fef08a" stroke="#a16207" stroke-width="4"/><circle cx="262" cy="92" r="12" fill="#fef08a" stroke="#a16207" stroke-width="4"/><rect x="126" y="104" width="68" height="30" rx="10" fill="#dc2626"/><circle cx="142" cy="140" r="11" fill="#111827"/><circle cx="178" cy="140" r="11" fill="#111827"/><path d="M18 278q24-18 48 0t48 0 48 0 48 0 48 0 48 0" fill="none" stroke="#0284c7" stroke-width="10" stroke-linecap="round"/></svg>';
   if(stage.key==="agacev")return '<svg viewBox="0 0 320 300" aria-hidden="true"><path d="M146 292l10-118h16l10 118Z" fill="#92400e" stroke="#451a03" stroke-width="6"/><circle cx="96" cy="104" r="58" fill="#22c55e" stroke="#14532d" stroke-width="6"/><circle cx="224" cy="104" r="58" fill="#16a34a" stroke="#14532d" stroke-width="6"/><circle cx="160" cy="66" r="60" fill="#4ade80" stroke="#14532d" stroke-width="6"/><rect x="116" y="132" width="88" height="70" rx="7" fill="#fde68a" stroke="#92400e" stroke-width="6"/><polygon points="104,136 160,96 216,136" fill="#dc2626" stroke="#7f1d1d" stroke-width="6"/>'+win(132,148,24,26)+'<rect x="166" y="160" width="24" height="42" fill="#92400e"/><path d="M196 202l22 76M226 202l22 76M204 228h36M214 254h36" stroke="#b45309" stroke-width="7" stroke-linecap="round"/><circle cx="92" cy="88" r="10" fill="#ef4444"/><circle cx="226" cy="76" r="10" fill="#ef4444"/><circle cx="160" cy="42" r="10" fill="#f472b6"/></svg>';
   if(stage.key==="okul"){
@@ -3246,6 +3252,14 @@ window.addEventListener("pagehide",()=>{
   try{fetch(DB+"/players/"+me+".json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:"offline",lastSeen:0}),keepalive:true});}catch(e){}
 });
 if(myName&&mySurname)$("hello").textContent="Bonjour / Merhaba, "+flag(myOrigin)+fullName();
+</script>
+<script>
+/* APK / ana ekrana ekleme hazırlığı */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
 </script>
 </body>
 </html>
