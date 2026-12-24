@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Parle Türkçe · Ses 3 · Fransız Kafe</title>
+<meta name="description" content="Parle Türkçe: Fransızca ve Türkçe kelime oyunu. Dart, kelime avı, dinleme, resim bulma, öğrenme alanı ve 60 masal. / Jeu de mots français-turc : dart, chasse aux mots, écoute, images, apprentissage et 60 histoires.">
+<meta name="theme-color" content="#0b1224">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Parle Türkçe · Fransızca Türkçe Oyun">
+<meta property="og:description" content="Joue en français et en turc / Fransızca ve Türkçe oyna: dart, kelime avı, dinleme, resimler, öğrenme ve masallar.">
+<meta property="og:url" content="https://parleturkce.github.io/parle-turkce-oyun/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1224'/%3E%3Ccircle cx='50' cy='50' r='34' fill='white'/%3E%3Ccircle cx='50' cy='50' r='25' fill='%23e5484d'/%3E%3Ccircle cx='50' cy='50' r='16' fill='white'/%3E%3Ccircle cx='50' cy='50' r='8' fill='%23ffd84d'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#fff;background:
@@ -31,6 +39,11 @@ button:disabled{opacity:.55}
 #scrMode .modeBtn:first-of-type{background:linear-gradient(135deg,#e5484d,#8e1f2f 60%,#5c1220)}
 #scrMode .modeBtn:last-of-type{background:linear-gradient(135deg,#7c3aed,#312e81 65%,#172554)}
 .modeBtn::after{content:"›";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:42px;opacity:.85}
+#scrMode .modeBtn{display:flex;align-items:center;gap:16px}
+.modePic{flex:0 0 74px;width:74px;height:74px;border-radius:21px;background:linear-gradient(150deg,#1b3260,#0a1428);border:3px solid #ffffff66;box-shadow:0 10px 22px #0007,inset 0 1px 0 #ffffff55;display:grid;place-items:center;overflow:hidden}
+.modePic svg{width:66px;height:66px;display:block}
+.modeTxt{flex:1;min-width:0;padding-right:24px}
+@media(max-width:430px){#scrMode .modeBtn{gap:12px}.modePic{flex-basis:62px;width:62px;height:62px;border-radius:18px}.modePic svg{width:55px;height:55px}.modeTxt{padding-right:18px}}
 .row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{flex:1;min-width:100px;min-height:56px;background:linear-gradient(160deg,#2b3d63,#1a2947);padding:11px 7px;font-size:13px;line-height:1.35;box-shadow:none;border:2px solid transparent}
@@ -92,6 +105,10 @@ border:10px solid #4a2f1b;box-shadow:0 20px 44px #000a,inset 0 0 0 5px #f2b70588
 .notifyToast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:1300;width:min(430px,calc(100vw - 24px));background:linear-gradient(150deg,#4a3605,#241a05);border:2px solid #f2b705;border-radius:19px;padding:14px 46px 14px 16px;box-shadow:0 16px 38px #000a;animation:notifyIn .35s ease;cursor:pointer}
 .notifyToast b{font-size:17px}.notifyToast .muted{margin-top:3px}
 .notifyClose{position:absolute;right:8px;top:8px;width:34px;height:34px;padding:0;border-radius:50%;background:#ffffff22;box-shadow:none;font-size:17px}
+.suggestToast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:1250;width:min(430px,calc(100vw - 24px));background:linear-gradient(150deg,#123524,#0b2418);border:2px solid #22c55e;border-radius:19px;padding:13px 15px;box-shadow:0 16px 38px #000a;animation:notifyIn .35s ease}
+.suggestToast b{font-size:16px;line-height:1.35}.suggestToast .muted{margin-top:3px;font-size:13px}
+.suggestBtns{display:flex;gap:8px;margin-top:10px}.suggestBtns button{flex:1;padding:12px 6px;font-size:15px;border-radius:14px}
+.suggestPlay{background:linear-gradient(135deg,#22c55e,#15803d);color:#fff}
 @keyframes notifyIn{from{opacity:0;transform:translate(-50%,-16px)}to{opacity:1;transform:translate(-50%,0)}}
 #scrResult .card{padding:30px 18px;background:linear-gradient(160deg,#ffd84d26,#ffffff0d);border-color:#f2b70566}
 #scrResult h1::before{content:"🏆";display:block;font-size:54px;margin-bottom:6px;animation:bounce 1s infinite alternate}
@@ -216,6 +233,21 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 .storyAudioBtns button{flex:1;padding:14px 6px;font-size:15px}
 .storyAudioBtns .allBtn{background:linear-gradient(135deg,#22c55e,#15803d);color:#052e16}
 .storyAudioBtns .stopBtn{background:linear-gradient(135deg,#475569,#1e293b)}
+#scrMode .modeBtn:nth-of-type(8){background:linear-gradient(135deg,#fb923c,#ea580c 55%,#7c2d12);border:3px solid #ffffff44}
+.learnGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+#storySelect{flex:1;min-width:0;background:linear-gradient(160deg,#2b3d63,#1a2947);color:#fff;border:2px solid #ffffff33;border-radius:15px;padding:13px 10px;font-size:15px;font-weight:800}
+.storyNavBtn{flex:0 0 52px;padding:13px 0;font-size:18px}
+.learnCard{background:linear-gradient(160deg,#ffffff22,#ffffff0d);border:2px solid #ffffff33;border-radius:20px;padding:14px;text-align:center}
+.learnBig{font-size:46px;line-height:1.15;font-weight:950}
+.learnFr{font-size:19px;font-weight:900;margin-top:6px;line-height:1.3}
+.learnTr{font-size:17px;font-weight:800;color:#fde68a;margin-top:3px;line-height:1.3}
+.learnPron{font-size:13px;margin-top:5px}
+.learnBtns{display:flex;gap:7px;margin-top:11px}.learnBtns button{flex:1;padding:11px 4px;font-size:14px;border-radius:14px}
+.learnBtns button:nth-child(1){background:linear-gradient(135deg,#2563eb,#1e3a8a)}
+.learnBtns button:nth-child(2){background:linear-gradient(135deg,#dc2626,#7f1d1d)}
+.learnBtns button:nth-child(3){background:linear-gradient(135deg,#f59e0b,#b45309);color:#431407}
+.rematchBtn{background:linear-gradient(135deg,#4ade80,#15803d);color:#052e16;font-size:20px;font-weight:950;padding:19px 16px;box-shadow:0 12px 26px #16a34a66}
+.rematchBtn:disabled{opacity:.75;cursor:default}
 .aboutCard{background:linear-gradient(160deg,#ffffff14,#ffffff08);border:1px solid #ffffff2e;border-radius:20px;padding:18px 16px;text-align:left}
 .aboutCard h2{margin:0 0 10px;font-size:20px;text-align:center}
 .aboutCard p{margin:0 0 12px;line-height:1.55;font-size:15px;opacity:.95}
@@ -244,10 +276,13 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 .igLine{font-weight:900;font-size:17px;margin-top:7px;color:#ffe9a8}
 #soundBtn{position:fixed;right:14px;bottom:14px;z-index:999;width:58px;height:58px;border-radius:50%;font-size:26px;padding:0;background:linear-gradient(135deg,#f59e0b,#ec4899);box-shadow:0 10px 26px #0008}
 #soundBtn:active{transform:scale(.94)}
+#homeBtn{position:fixed;left:14px;bottom:14px;z-index:999;width:58px;height:58px;border-radius:50%;font-size:26px;padding:0;background:linear-gradient(135deg,#22c55e,#0ea5e9);box-shadow:0 10px 26px #0008}
+#homeBtn:active{transform:scale(.94)}
 </style>
 </head>
 <body>
 <div id="notifyBox" aria-live="polite"></div>
+<div id="suggestBox" aria-live="polite"></div>
 <div class="wrap">
 
 <section id="scrName" class="screen on">
@@ -287,44 +322,53 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 </section>
 
 <section id="scrMode" class="screen">
+  <div class="row">
+    <button class="btn2 leave" onclick="goStart()">← Retour / Geri</button>
+    <span class="pill">v49 · Ses 3 · Fransız Kafe</span>
+  </div>
   <h1>Parle Türkçe</h1>
   <p class="sub" id="hello"></p>
   <div class="inviteBoxGlobal"></div>
-  <button class="modeBtn" onclick="enterMode('dart')">🎯 Parle Dart
-    <small>Lance une fléchette sur la bonne réponse / Doğru cevaba dart at</small></button>
-  <button class="modeBtn" onclick="enterMode('kelime')">🔎 Parle Chasse aux Mots / Parle Kelime Avı
-    <small>Choisis la bonne carte / Doğru kelime kartını seç</small></button>
-  <button class="modeBtn" onclick="enterMode('cumle')">✏️ Parle Complète / Parle Cümleyi Tamamla
-    <small>Trouve le mot manquant avec les lettres / Eksik kelimeyi harflerle bul</small></button>
-  <button class="modeBtn" onclick="enterMode('dinle')">🔊 Parle Écoute / Parle Dinle ve Bul
-    <small>Écoute et choisis le sens / Dinle, anlamını seç</small></button>
-  <button class="modeBtn" onclick="enterMode('dinresim')">🔊🖼️ Parle Écoute Image / Parle Dinle ve Resim Bul
-    <small>Écoute et trouve la bonne image / Dinle, doğru resmi bul</small></button>
-  <button class="modeBtn" onclick="enterMode('resim')">🖼️ Parle Image / Parle Yazıdan Resim Bul
-    <small>Lis et trouve la bonne image / Yazıyı oku, doğru resmi bul</small></button>
-  <button class="modeBtn bonusBtn" onclick="enterMode('bonus')">⭐ Bonus Voyage / Bonus Yolculuk
-    <small>Cœurs, XP et série, exercices mélangés / Can, XP ve seri, karışık sorular</small></button>
-  <button class="modeBtn" onclick="openStory()">📖 Parle Histoire / Parle Hikaye Alanı
-    <small>Lis en français et en turc ensemble / Fransızca ve Türkçesi birlikte oku</small></button>
+  <button class="modeBtn" onclick="enterMode('dart')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="40" cy="52" r="31" fill="#fff"/><circle cx="40" cy="52" r="24" fill="#e5484d"/><circle cx="40" cy="52" r="17" fill="#fff"/><circle cx="40" cy="52" r="10" fill="#e5484d"/><circle cx="40" cy="52" r="4.5" fill="#ffd84d"/><path d="M82 14 L47 45" stroke="#ffd84d" stroke-width="5" stroke-linecap="round"/><path d="M82 14 L70 12 L76 24 Z" fill="#22d3ee"/><path d="M82 14 L84 26 L72 20 Z" fill="#f472b6"/></svg></span><span class="modeTxt">Parle Dart
+    <small>Lance une fléchette sur la bonne réponse / Doğru cevaba dart at</small></span></button>
+  <button class="modeBtn" onclick="enterMode('kelime')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><rect x="14" y="26" width="36" height="48" rx="7" fill="#fff" transform="rotate(-8 32 50)"/><path d="M22 42h20M22 52h20M22 62h13" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/><rect x="42" y="18" width="36" height="48" rx="7" fill="#ffd84d" transform="rotate(7 60 42)"/><path d="M51 34h18M51 44h18" stroke="#b45309" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="58" r="17" fill="#bae6fd" fill-opacity=".55" stroke="#fff" stroke-width="6"/><path d="M72 70 L86 84" stroke="#f59e0b" stroke-width="9" stroke-linecap="round"/></svg></span><span class="modeTxt">Parle Chasse aux Mots / Parle Kelime Avı
+    <small>Choisis la bonne carte / Doğru kelime kartını seç</small></span></button>
+  <button class="modeBtn" onclick="enterMode('cumle')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><rect x="13" y="16" width="54" height="64" rx="9" fill="#fff"/><path d="M24 32h32M24 44h32" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/><rect x="24" y="54" width="21" height="8" rx="4" fill="#ffd84d"/><path d="M50 58h7" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/><path d="M62 80 L84 36 L92 44 L70 84 L58 88 Z" fill="#fbbf24"/><path d="M84 36 L92 44 L88 32 Z" fill="#f472b6"/><path d="M62 80 L70 84 L58 88 Z" fill="#334155"/></svg></span><span class="modeTxt">Parle Complète / Parle Cümleyi Tamamla
+    <small>Trouve le mot manquant avec les lettres / Eksik kelimeyi harflerle bul</small></span></button>
+  <button class="modeBtn" onclick="enterMode('dinle')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M20 66V50a28 28 0 0 1 56 0v16" fill="none" stroke="#ffb020" stroke-width="9" stroke-linecap="round"/><rect x="11" y="56" width="17" height="28" rx="8" fill="#f97316"/><rect x="68" y="56" width="17" height="28" rx="8" fill="#f97316"/><circle cx="76" cy="22" r="14" fill="#fff"/><path d="M70 16a8 8 0 0 1 0 12M76 13a12 12 0 0 1 0 18" fill="none" stroke="#0ea5e9" stroke-width="3.5" stroke-linecap="round"/></svg></span><span class="modeTxt">Parle Écoute / Parle Dinle ve Bul
+    <small>Écoute et choisis le sens / Dinle, anlamını seç</small></span></button>
+  <button class="modeBtn" onclick="enterMode('dinresim')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M26 42V34a22 22 0 0 1 44 0v8" fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/><rect x="18" y="36" width="15" height="23" rx="7" fill="#2563eb"/><rect x="63" y="36" width="15" height="23" rx="7" fill="#2563eb"/><rect x="10" y="62" width="23" height="25" rx="5" fill="#fff"/><path d="M16 70l3-5 3 4h4l3-4 3 5a8 8 0 1 1-16 0Z" fill="#fb923c"/><rect x="37" y="62" width="23" height="25" rx="5" fill="#fef3c7"/><circle cx="48" cy="76" r="7" fill="#e5484d"/><path d="M48 69c1-4 5-5 7-4-1 4-4 5-7 4Z" fill="#22c55e"/><rect x="64" y="62" width="23" height="25" rx="5" fill="#e0f2fe"/><circle cx="75" cy="72" r="5" fill="#ffd84d"/><path d="M66 87l6-8 5 5 4-4 5 7Z" fill="#14b8a6"/></svg></span><span class="modeTxt">Parle Écoute Image / Parle Dinle ve Resim Bul
+    <small>Écoute et trouve la bonne image / Dinle, doğru resmi bul</small></span></button>
+  <button class="modeBtn" onclick="enterMode('resim')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><rect x="13" y="17" width="70" height="56" rx="9" fill="#bae6fd" stroke="#ffd84d" stroke-width="6"/><circle cx="68" cy="32" r="7" fill="#ffd84d"/><path d="M16 70l18-20 13 13 10-10 23 17Z" fill="#14b8a6"/><path d="M31 43l4-8 5 6h7l5-6 4 8a13 13 0 1 1-25 0Z" fill="#fb923c"/><circle cx="38" cy="50" r="2" fill="#1e293b"/><circle cx="48" cy="50" r="2" fill="#1e293b"/><path d="M34 84h28" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg></span><span class="modeTxt">Parle Image / Parle Yazıdan Resim Bul
+    <small>Lis et trouve la bonne image / Yazıyı oku, doğru resmi bul</small></span></button>
+  <button class="modeBtn bonusBtn" onclick="enterMode('bonus')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M14 82c16-2 12-18 26-20s16-14 30-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/><path d="M48 8l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2Z" fill="#ffd84d" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/><path d="M20 58c-6-8-20-2-14 8 3 6 14 11 14 11s11-5 14-11c6-10-8-16-14-8Z" fill="#f472b6"/><path d="M76 62c-4-6-15-2-11 6 2 5 11 9 11 9s9-4 11-9c4-8-7-12-11-6Z" fill="#e5484d"/></svg></span><span class="modeTxt">Bonus Voyage / Bonus Yolculuk
+    <small>Cœurs, XP et série, exercices mélangés / Can, XP ve seri, karışık sorular</small></span></button>
+  <button class="modeBtn" onclick="openLearn()"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M48 34C38 26 24 24 14 28v42c10-4 24-2 34 6 10-8 24-10 34-6V28c-10-4-24-2-34 6Z" fill="#fff"/><path d="M48 34v42" stroke="#cbd5e1" stroke-width="4"/><path d="M48 12l34 13-34 13L14 25Z" fill="#1e293b"/><path d="M34 32v12c0 6 28 6 28 0V32l-14 6Z" fill="#334155"/><path d="M82 25v18" stroke="#ffd84d" stroke-width="5" stroke-linecap="round"/><circle cx="82" cy="47" r="5" fill="#ffd84d"/><rect x="20" y="52" width="17" height="17" rx="4" fill="#e5484d"/><text x="28.5" y="65" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Arial">A</text><rect x="59" y="52" width="17" height="17" rx="4" fill="#0ea5e9"/><text x="67.5" y="65" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Arial">1</text></svg></span><span class="modeTxt">Parle Apprendre / Parle Öğren
+    <small>Lettres, nombres 0-1000, 53 animaux, couleurs / Harfler, 0-1000 sayılar, 53 hayvan, renkler</small></span></button>
+  <button class="modeBtn" onclick="openStory()"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="78" cy="18" r="10" fill="#ffd84d"/><circle cx="83" cy="15" r="9" fill="#16294d"/><path d="M18 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff"/><rect x="39" y="34" width="18" height="30" fill="#e2e8f0"/><rect x="29" y="42" width="12" height="22" fill="#cbd5e1"/><rect x="55" y="42" width="12" height="22" fill="#cbd5e1"/><path d="M48 18l10 16H38Z" fill="#e5484d"/><path d="M35 30l8 12H27Z" fill="#f472b6"/><path d="M61 30l8 12H53Z" fill="#f472b6"/><path d="M44 64v-9a4 4 0 0 1 8 0v9Z" fill="#7c3aed"/><path d="M48 70c-9-7-22-8-32-5v20c10-3 23-2 32 5 9-7 22-8 32-5V65c-10-3-23-2-32 5Z" fill="#fff"/><path d="M48 70v20" stroke="#cbd5e1" stroke-width="4"/></svg></span><span class="modeTxt">Parle Histoire / Parle Hikaye Alanı
+    <small>60 histoires, lis en français et en turc / 60 masal, Fransızca ve Türkçesi birlikte oku</small></span></button>
 </section>
 
 <section id="scrStory" class="screen">
   <div class="row">
     <button class="btn2 leave" onclick="backToMenu()">← Retour / Geri</button>
-    <span class="pill">v41 · Ses 3 · Fransız Kafe</span>
+    <span class="pill">v49 · Ses 3 · Fransız Kafe</span>
   </div>
   <div class="inviteBoxGlobal"></div>
   <h1 style="font-size:31px">📖 Histoire / Hikaye</h1>
-  <p class="sub">Le français et le turc ensemble, phrase par phrase<br>Fransızca ve Türkçesi birlikte, cümle cümle</p>
+  <p class="sub">60 histoires, 20 par niveau / 60 masal, her seviyede 20 masal<br>Le français et le turc ensemble / Fransızca ve Türkçesi birlikte</p>
   <div class="chips" id="storyCatChips">
     <button class="chip" data-scat="1">Facile<br>Kolay</button>
     <button class="chip" data-scat="2">Moyen<br>Orta</button>
     <button class="chip" data-scat="3">Difficile<br>Zor</button>
   </div>
-  <div class="chips">
-    <button class="chip" id="storyPick0" onclick="pickStory(0)"></button>
-    <button class="chip" id="storyPick1" onclick="pickStory(1)"></button>
+  <div class="row" style="align-items:stretch">
+    <button class="btn2 storyNavBtn" onclick="prevStory()" aria-label="Précédente / Önceki">←</button>
+    <select id="storySelect" onchange="pickStory(+this.value)" aria-label="Histoire / Masal"></select>
+    <button class="btn2 storyNavBtn" onclick="nextStory()" aria-label="Suivante / Sonraki">→</button>
   </div>
+  <button onclick="randomStory()">🎲 Nouvelle histoire / Yeni masal getir</button>
+  <p class="muted center" id="storyLibInfo" style="margin:0"></p>
   <h2 id="storyTitle" class="center" style="font-size:23px;margin:4px 0"></h2>
   <div class="storyAudioBtns">
     <button class="allBtn" onclick="speakStoryAll()">🔊 Tout écouter / Hepsini Dinle</button>
@@ -333,13 +377,39 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
   <div class="storyList" id="storyList"></div>
 </section>
 
+<section id="scrLearn" class="screen">
+  <div class="row">
+    <button class="btn2 leave" onclick="backToMenu()">← Retour / Geri</button>
+    <span class="pill">v49 · Ses 3 · Fransız Kafe</span>
+  </div>
+  <div class="inviteBoxGlobal"></div>
+  <h1 style="font-size:31px">🎓 Apprendre / Öğren</h1>
+  <p class="sub">Touche un bouton pour écouter en français et en turc<br>Fransızcasını ve Türkçesini dinlemek için düğmeye dokun</p>
+  <div class="chips" id="learnChips">
+    <button class="chip" data-learn="harfler">🔤 Lettres<br>Harfler</button>
+    <button class="chip" data-learn="sayilar">🔢 Nombres<br>Sayılar</button>
+    <button class="chip" data-learn="hayvanlar">🐶 Animaux<br>Hayvanlar</button>
+    <button class="chip" data-learn="renkler">🎨 Couleurs<br>Renkler</button>
+  </div>
+  <div class="chips hidden" id="learnRangeChips" style="margin-top:10px">
+    <button class="chip" data-range="0-20">0-20</button>
+    <button class="chip" data-range="21-40">21-40</button>
+    <button class="chip" data-range="41-60">41-60</button>
+    <button class="chip" data-range="61-80">61-80</button>
+    <button class="chip" data-range="81-100">81-100</button>
+    <button class="chip" data-range="yuzler">100-1000<br>Yüzler</button>
+  </div>
+  <p class="muted center" id="learnNote" style="margin-top:12px"></p>
+  <div class="learnGrid" id="learnGrid"></div>
+</section>
+
 <section id="scrLobby" class="screen">
   <div class="row">
     <button class="btn2 leave" onclick="backMode()">← Retour / Geri</button>
     <span id="conn" class="pill" style="cursor:pointer" onclick="enterMode(mode)">…</span>
   </div>
   <div id="connErr" class="muted center"></div>
-  <div class="muted center">v41 · Ses 3 · Fransız Kafe</div>
+  <div class="muted center">v49 · Ses 3 · Fransız Kafe</div>
   <h1 id="lobbyTitle" style="font-size:27px;margin:2px 0"></h1>
   <div class="card">
     <h2>Catégorie / Kategori</h2>
@@ -347,7 +417,11 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
       <button class="chip" data-cat="1">Mots courts<br>Temel kelimeler</button>
       <button class="chip" data-cat="2">Phrases du quotidien<br>Günlük cümleler</button>
       <button class="chip" data-cat="3">Phrases difficiles<br>Zor cümleler</button>
+      <button class="chip" data-cat="4">🐶 Animaux<br>Hayvanlar</button>
+      <button class="chip" data-cat="5">🔢 Nombres<br>Sayılar</button>
+      <button class="chip" data-cat="6">🎨 Couleurs<br>Renkler</button>
     </div>
+    <p class="muted center" id="libInfo" style="margin:10px 0 0"></p>
   </div>
   <div id="inviteBox"></div>
   <div class="card">
@@ -397,7 +471,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <div class="center muted" id="infoPron"></div>
     <div class="center" style="font-size:24px;margin:8px">⬇</div>
     <div class="infoMean" id="infoTr"></div>
-    <button class="btn2" id="infoSpeakBtn" onclick="speakWord()" style="margin-top:12px">🔊 Écouter / Dinle</button>
+    <button class="btn2" id="infoSpeakBtn" onclick="speakInfo()" style="margin-top:12px">🔊 Écouter les deux / İkisini de dinle</button>
     <hr style="border-color:#2c3d63;margin:18px 0">
     <div id="infoChoices" class="muted"></div>
     <div class="center big" id="infoScore" style="margin-top:12px"></div>
@@ -419,6 +493,11 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <div class="big" id="resultText"></div>
     <div class="big" id="resultScore" style="margin-top:14px"></div>
   </div>
+  <div id="rematchBox" class="hidden">
+    <button class="rematchBtn" id="rematchBtn" onclick="requestRematch()">🔁 Demander une revanche / Rövanş isteği gönder</button>
+    <p class="muted center" id="rematchMsg" style="margin:9px 0"></p>
+    <button class="btn2 hidden" id="rematchCancelBtn" onclick="cancelInvite()">Annuler la revanche / Rövanştan vazgeç</button>
+  </div>
   <div class="shareCard" id="shareCard">
     <div class="shareBrand">🇫🇷 Parle Türkçe 🇹🇷</div>
     <div class="shareTitle" id="shareTitle"></div>
@@ -439,36 +518,102 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 
 </div>
 <button id="soundBtn" onclick="toggleSound()" aria-label="Musique / Müzik" title="Musique / Müzik">🎵</button>
+<button id="homeBtn" class="hidden" onclick="goHome()" aria-label="Accueil / Ana sayfa" title="Accueil / Ana sayfa">🏠</button>
 <script>
 const DB="https://parle-turkce-oyun-ecee5-default-rtdb.europe-west1.firebasedatabase.app";
 const DATA={
-1:[["bonjour","merhaba","bonjur"],["merci","teşekkürler","mersi"],["oui","evet","vi"],["non","hayır","non"],["le chat","kedi","lö şa"],["le chien","köpek","lö şyen"],["la maison","ev","la mezon"],["l'eau","su","lo"],["le pain","ekmek","lö pen"],["le livre","kitap","lö livr"],["un ami","bir arkadaş","ön ami"],["l'école","okul","leköl"]],
-2:[["Comment ça va ?","Nasılsın?","koman sa va"],["Je vais bien","İyiyim","jö ve byen"],["Où sont les toilettes ?","Tuvalet nerede?","u son le tualet"],["Combien ça coûte ?","Bu ne kadar?","kombyen sa kut"],["Je ne comprends pas","Anlamıyorum","jö nö kompran pa"],["Pouvez-vous répéter ?","Tekrar eder misiniz?","puve vu repete"],["À demain","Yarın görüşürüz","a dömen"],["Bonne nuit","İyi geceler","bon nüi"],["S'il vous plaît","Lütfen","sil vu ple"],["Excusez-moi","Affedersiniz","eksküze mua"],["Je suis fatigué","Yorgunum","jö süi fatige"],["C'est délicieux","Çok lezzetli","se delisyö"]],
-3:[["Je voudrais apprendre le turc","Türkçe öğrenmek istiyorum","jö vudre aprandr lö türk"],["Nous nous verrons la semaine prochaine","Gelecek hafta görüşeceğiz","nu nu verron la sömen proşen"],["Pourriez-vous m'aider, s'il vous plaît ?","Bana yardım eder misiniz, lütfen?","purye vu mede sil vu ple"],["Je cherche la gare depuis une heure","Bir saattir tren istasyonunu arıyorum","jö şerş la gar döpüi ün ör"],["Ce restaurant est très recommandé","Bu restoran çok tavsiye ediliyor","sö restoran e tre rekomande"],["Nous avons réservé une table pour deux","İki kişilik masa ayırttık","nu zavon rezerve ün tabl pur dö"],["Il fait très froid aujourd'hui","Bugün hava çok soğuk","il fe tre frua ojur düi"],["Je dois partir tôt demain matin","Yarın sabah erken çıkmalıyım","jö dua partir to dömen maten"],["Pouvez-vous parler plus lentement ?","Daha yavaş konuşur musunuz?","puve vu parle plü lantman"],["C'est la première fois que je viens ici","Buraya ilk defa geliyorum","se la prömyer fua kö jö vyen isi"],["Nous aimons voyager en famille","Ailece seyahat etmeyi seviyoruz","nu zemon vuayaje an famiy"],["Le train part dans dix minutes","Tren on dakikaya kalkıyor","lö tren par dan di minüt"]]
+1:[["bonjour","merhaba","bonjur"],["merci","teşekkürler","mersi"],["oui","evet","vi"],["non","hayır","non"],["le chat","kedi","lö şa"],["le chien","köpek","lö şyen"],["la maison","ev","la mezon"],["l'eau","su","lo"],["le pain","ekmek","lö pen"],["le livre","kitap","lö livr"],["un ami","bir arkadaş","ön ami"],["l'école","okul","leköl"], ["la porte","kapı","la port"], ["la fenêtre","pencere","la fönętr"], ["la table","masa","la tabl"], ["la chaise","sandalye","la şez"], ["le soleil","güneş","lö söley"], ["la lune","ay","la lün"], ["la fleur","çiçek","la flör"], ["l'arbre","ağaç","larbr"], ["le lait","süt","lö le"], ["le fromage","peynir","lö fromaj"], ["la pomme","elma","la pom"], ["le café","kahve","lö kafe"],["le père","baba","lö per"], ["la mère","anne","la mer"], ["le frère","erkek kardeş","lö frer"], ["la sœur","kız kardeş","la sör"], ["le bébé","bebek","lö bebe"], ["la chambre","oda","la şambr"], ["la cuisine","mutfak","la küizin"], ["le jardin","bahçe","lö jarden"], ["la rue","sokak","la rü"], ["la ville","şehir","la vil"], ["le village","köy","lö vilaj"], ["la mer","deniz","la mer"], ["la montagne","dağ","la montany"], ["la forêt","orman","la fore"], ["la rivière","nehir","la rivyer"], ["le ciel","gökyüzü","lö syel"], ["la pluie","yağmur","la plüi"], ["la neige","kar","la nej"], ["le vent","rüzgar","lö van"], ["le feu","ateş","lö fö"], ["la main","el","la men"], ["le pied","ayak","lö pye"], ["la tête","baş","la tet"], ["l'œil","göz","löy"], ["le nez","burun","lö ne"], ["la bouche","ağız","la buş"], ["le riz","pirinç","lö ri"], ["la soupe","çorba","la sup"], ["le sucre","şeker","lö sükr"], ["le sel","tuz","lö sel"], ["la banane","muz","la banan"], ["l'orange","portakal","loranj"], ["le citron","limon","lö sitron"], ["le raisin","üzüm","lö rezen"], ["le stylo","kalem","lö stilo"], ["le cahier","defter","lö kaye"], ["le sac","çanta","lö sak"], ["la clé","anahtar","la kle"], ["le téléphone","telefon","lö telefon"], ["la voiture","araba","la vuatür"], ["le vélo","bisiklet","lö velo"], ["le train","tren","lö tren"], ["l'avion","uçak","lavyon"]],
+2:[["Comment ça va ?","Nasılsın?","koman sa va"],["Je vais bien","İyiyim","jö ve byen"],["Où sont les toilettes ?","Tuvalet nerede?","u son le tualet"],["Combien ça coûte ?","Bu ne kadar?","kombyen sa kut"],["Je ne comprends pas","Anlamıyorum","jö nö kompran pa"],["Pouvez-vous répéter ?","Tekrar eder misiniz?","puve vu repete"],["À demain","Yarın görüşürüz","a dömen"],["Bonne nuit","İyi geceler","bon nüi"],["S'il vous plaît","Lütfen","sil vu ple"],["Excusez-moi","Affedersiniz","eksküze mua"],["Je suis fatigué","Yorgunum","jö süi fatige"],["C'est délicieux","Çok lezzetli","se delisyö"], ["Où habites-tu ?","Nerede oturuyorsun?","u abit tü"], ["Je cherche mes clés","Anahtarlarımı arıyorum","jö şerş me kle"], ["À quelle heure ?","Saat kaçta?","a kel ör"], ["Je suis en retard","Geç kaldım","jö süi an rötar"], ["Bonne journée","İyi günler","bon jurne"], ["Bon appétit","Afiyet olsun","bon apeti"], ["Je ne sais pas","Bilmiyorum","jö nö se pa"], ["Bien sûr","Tabii ki","byen sür"], ["Peut-être","Belki","pötetr"], ["Attends-moi","Beni bekle","atan mua"], ["Je t'aime","Seni seviyorum","jö tem"], ["Fais attention","Dikkat et","fez atansyon"],["Salut","Selam","salü"], ["Au revoir","Hoşça kal","o rövuar"], ["À bientôt","Yakında görüşürüz","a byento"], ["Comment tu t'appelles ?","Adın ne?","koman tü tapel"], ["Je m'appelle","Adım","jö mapel"], ["D'où viens-tu ?","Nerelisin?","du vyen tü"], ["Je viens de Turquie","Türkiye'den geliyorum","jö vyen dö türki"], ["Quel âge as-tu ?","Kaç yaşındasın?","kel aj a tü"], ["J'ai faim","Açım","je fen"], ["J'ai soif","Susadım","je suaf"], ["J'ai chaud","Sıcakladım","je şo"], ["J'ai froid","Üşüdüm","je frua"], ["Je suis malade","Hastayım","jö süi malad"], ["Ça va ?","İyi misin?","sa va"], ["Très bien","Çok iyiyim","tre byen"], ["Pas mal","Fena değil","pa mal"], ["Où est la gare ?","Tren istasyonu nerede?","u e la gar"], ["À gauche","Solda","a goş"], ["À droite","Sağda","a druat"], ["Tout droit","Dümdüz","tu drua"], ["C'est loin","Uzak","se luen"], ["C'est près","Yakın","se pre"], ["Je veux ça","Bunu istiyorum","jö vö sa"], ["C'est trop cher","Çok pahalı","se tro şer"], ["L'addition, s'il vous plaît","Hesap, lütfen","ladisyon sil vu ple"], ["On y va","Hadi gidelim","on i va"]],
+3:[["Je voudrais apprendre le turc","Türkçe öğrenmek istiyorum","jö vudre aprandr lö türk"],["Nous nous verrons la semaine prochaine","Gelecek hafta görüşeceğiz","nu nu verron la sömen proşen"],["Pourriez-vous m'aider, s'il vous plaît ?","Bana yardım eder misiniz, lütfen?","purye vu mede sil vu ple"],["Je cherche la gare depuis une heure","Bir saattir tren istasyonunu arıyorum","jö şerş la gar döpüi ün ör"],["Ce restaurant est très recommandé","Bu restoran çok tavsiye ediliyor","sö restoran e tre rekomande"],["Nous avons réservé une table pour deux","İki kişilik masa ayırttık","nu zavon rezerve ün tabl pur dö"],["Il fait très froid aujourd'hui","Bugün hava çok soğuk","il fe tre frua ojur düi"],["Je dois partir tôt demain matin","Yarın sabah erken çıkmalıyım","jö dua partir to dömen maten"],["Pouvez-vous parler plus lentement ?","Daha yavaş konuşur musunuz?","puve vu parle plü lantman"],["C'est la première fois que je viens ici","Buraya ilk defa geliyorum","se la prömyer fua kö jö vyen isi"],["Nous aimons voyager en famille","Ailece seyahat etmeyi seviyoruz","nu zemon vuayaje an famiy"],["Le train part dans dix minutes","Tren on dakikaya kalkıyor","lö tren par dan di minüt"], ["Si tu veux, nous pouvons partir demain","İstersen yarın yola çıkabiliriz","si tü vö nu puvon partir dömen"], ["Bien que ce soit difficile, je continue","Zor olmasına rağmen devam ediyorum","byen kö sö sua difisil jö kontinü"], ["Je me demande si le magasin est encore ouvert","Mağazanın hâlâ açık olup olmadığını merak ediyorum","jö mö dömand si lö magazin e ankor uver"], ["Dès que j'arrive, je t'appellerai","Varır varmaz seni arayacağım","de kö jariv jö tapelre"], ["Il vaut mieux réserver à l'avance","Önceden rezervasyon yapmak daha iyi","il vo myö rezerve a lavans"], ["Nous nous sommes rencontrés il y a deux ans","İki yıl önce tanıştık","nu nu som rankontre il ya dö zan"], ["Je préférerais une chambre avec vue sur la mer","Deniz manzaralı bir oda tercih ederim","jö prefere ün şambr avek vü sür la mer"], ["Ce n'est pas ce que je voulais dire","Söylemek istediğim bu değildi","sö ne pa sö kö jö vule dir"], ["En arrivant à la maison, j'ai préparé le dîner","Eve varınca akşam yemeğini hazırladım","an arivan a la mezon je prepare lö dine"], ["Si j'avais le temps, je voyagerais plus souvent","Zamanım olsa daha sık seyahat ederdim","si jave lö tan jö vuayajre plü suvan"], ["Le train que nous avons pris était en retard","Bindiğimiz tren gecikmişti","lö tren kö nu zavon pri ete an rötar"], ["Je cherche un cadeau pour ma mère","Annem için bir hediye arıyorum","jö şerş ön kado pur ma mer"],["Je suis en train de préparer le repas","Yemek hazırlıyorum","jö süi an tren dö prepare lö röpa"], ["Il faut que tu viennes avec nous","Bizimle gelmen gerekiyor","il fo kö tü vyen avek nu"], ["Quoi qu'il arrive, je serai là","Ne olursa olsun orada olacağım","kua kil ariv jö söre la"], ["Je ne m'attendais pas à te voir ici","Seni burada görmeyi beklemiyordum","jö nö matande pa a tö vuar isi"], ["Plus je pratique, plus je progresse","Ne kadar pratik yaparsam o kadar ilerliyorum","plü jö pratik plü jö progres"], ["Il a plu pendant toute la journée","Bütün gün yağmur yağdı","il a plü pandan tut la jurne"], ["Nous aurions dû partir plus tôt","Daha erken çıkmalıydık","nu zoryon dü partir plü to"], ["Ce livre vaut la peine d'être lu","Bu kitap okunmaya değer","sö livr vo la pen detr lü"], ["Je te préviendrai dès que je saurai","Bilir bilmez sana haber vereceğim","jö tö prevyendre de kö jö sore"], ["Malgré la fatigue, elle a terminé son travail","Yorgunluğuna rağmen işini bitirdi","malgre la fatig el a termine son travay"], ["On apprend en faisant","Yaparak öğrenilir","on apran an fözan"], ["Je cherche quelqu'un qui parle turc","Türkçe konuşan birini arıyorum","jö şerş kelkön ki parl türk"], ["La réunion a été reportée à vendredi","Toplantı cumaya ertelendi","la reünyon a ete röporte a vandrödi"], ["Il vaut mieux prévenir que guérir","Önlemek tedavi etmekten iyidir","il vo myö prevönir kö gerir"], ["Nous sommes arrivés juste à temps","Tam zamanında vardık","nu som zarive jüst a tan"], ["Tu aurais dû me le dire plus tôt","Bana daha erken söylemeliydin","tü ore dü mö lö dir plü to"]],
+4:[["le chat","kedi","lö şa"],["le chien","köpek","lö şyen"],["l'oiseau","kuş","luazo"],["le poisson","balık","lö puason"],["le cheval","at","lö şöval"],["la vache","inek","la vaş"],["le mouton","koyun","lö muton"],["la chèvre","keçi","la şevr"],["la poule","tavuk","la pul"],["le canard","ördek","lö kanar"],["le lapin","tavşan","lö lapen"],["le lion","aslan","lö lyon"],["l'éléphant","fil","lelefan"],["le singe","maymun","lö senj"],["l'ours","ayı","lurs"],["le loup","kurt","lö lu"],["le renard","tilki","lö rönar"],["la grenouille","kurbağa","la grönuy"],["le cochon","domuz","lö koşon"], ["le coq","horoz","lö kok"], ["l'âne","eşek","lan"], ["la souris","fare","la suri"], ["le rat","sıçan","lö ra"], ["le serpent","yılan","lö serpan"], ["la tortue","kaplumbağa","la tortü"], ["le crocodile","timsah","lö krokodil"], ["le requin","köpek balığı","lö röken"], ["la baleine","balina","la balen"], ["le dauphin","yunus","lö dofen"], ["la pieuvre","ahtapot","la pyövr"], ["le crabe","yengeç","lö krab"], ["le papillon","kelebek","lö papiyon"], ["l'abeille","arı","labey"], ["la fourmi","karınca","la furmi"], ["l'araignée","örümcek","la-re-nye"], ["le hibou","baykuş","lö ibu"], ["l'aigle","kartal","legl"], ["le pingouin","penguen","lö penguen"], ["le kangourou","kanguru","lö kanguru"], ["le zèbre","zebra","lö zebr"], ["la girafe","zürafa","la jiraf"], ["l'hippopotame","su aygırı","lipopotam"], ["le rhinocéros","gergedan","lö rinoseros"], ["le tigre","kaplan","lö tigr"], ["le léopard","leopar","lö leopar"], ["le guépard","çita","lö gepar"], ["le panda","panda","lö panda"], ["le koala","koala","lö koala"], ["le cerf","geyik","lö ser"], ["le sanglier","yaban domuzu","lö sangliye"], ["l'écureuil","sincap","leküröy"], ["le hérisson","kirpi","lerison"], ["la chauve-souris","yarasa","la şov-suri"]],
+5:[["zéro","sıfır","zero"],["un","bir","ön"],["deux","iki","dö"],["trois","üç","trua"],["quatre","dört","katr"],["cinq","beş","senk"],["six","altı","sis"],["sept","yedi","set"],["huit","sekiz","üit"],["neuf","dokuz","nöf"],["dix","on","dis"],["onze","on bir","onz"],["douze","on iki","duz"],["treize","on üç","trez"],["quatorze","on dört","katorz"],["quinze","on beş","kenz"],["seize","on altı","sez"],["dix-sept","on yedi","dis-set"],["dix-huit","on sekiz","diz-üit"],["dix-neuf","on dokuz","diz-nöf"],["vingt","yirmi","vent"]],
+6:[["rouge","kırmızı","ruj"],["bleu","mavi","blö"],["vert","yeşil","ver"],["jaune","sarı","jon"],["orange","turuncu","oranj"],["rose","pembe","roz"],["violet","mor","vyole"],["noir","siyah","nuar"],["blanc","beyaz","blan"],["gris","gri","gri"],["marron","kahverengi","maron"],["turquoise","turkuaz","türkuaz"],["doré","altın rengi","dore"], ["argenté","gümüş rengi","arjante"], ["kaki","haki","kaki"], ["bordeaux","bordo","bordo"], ["lilas","leylak","lila"], ["corail","mercan","koray"], ["beige","bej","bej"], ["menthe","nane yeşili","mant"]]
 };
 const EMOJI={
-1:["👋","🙏","👍","👎","🐱","🐶","🏠","💧","🍞","📖","👫","🏫"],
-2:["🤔","😊","🚻","💰","🤷","🔁","👋🌅","🌙","🥺","🙇","😴","😋"],
-3:["🇹🇷📚","📅👋","🤝","🚉🔎","🍽️⭐","🍽️2️⃣","🥶","🌅⏰","🐢🗣️","🆕📍","👨‍👩‍👧✈️","🚆⏰"]
+1:["👋","🙏","👍","👎","🐱","🐶","🏠","💧","🍞","📖","👫","🏫", "🚪", "🪟", "🍽️", "🪑", "☀️", "🌙", "🌸", "🌳", "🥛", "🧀", "🍎", "☕","👨", "👩", "👦", "👧", "👶", "🛏️", "🍳", "🌻", "🛣️", "🏙️", "🏡", "🌊", "⛰️", "🌲", "🏞️", "☁️", "🌧️", "❄️", "🌬️", "🔥", "✋", "🦶", "🧑", "👁️", "👃", "👄", "🍚", "🍲", "🍬", "🧂", "🍌", "🍊", "🍋", "🍇", "🖊️", "📓", "🎒", "🔑", "📱", "🚗", "🚲", "🚆", "✈️"],
+2:["🤔","😊","🚻","💰","🤷","🔁","👋🌅","🌙","🥺","🙇","😴","😋", "🏠❓", "🔑🔎", "🕐", "🏃⏰", "☀️", "🍽️", "🤷", "👍", "🤔", "✋", "❤️", "⚠️","👋", "👋", "👋", "🏷️", "🙋", "🌍", "🇹🇷", "🎂", "🍽️", "💧", "🥵", "🥶", "🤒", "😊", "🌟", "🙂", "🚉", "⬅️", "➡️", "⬆️", "📍", "📍", "🛍️", "💸", "🧾", "🚶"],
+3:["🇹🇷📚","📅👋","🤝","🚉🔎","🍽️⭐","🍽️2️⃣","🥶","🌅⏰","🐢🗣️","🆕📍","👨‍👩‍👧✈️","🚆⏰", "🚗🌅", "💪", "🏪❓", "📞", "📅✅", "👋2️⃣", "🌊🛏️", "🗣️❌", "🏠🍽️", "⏰✈️", "🚆⏰", "🎁","🍳", "🤝", "💪", "😲", "📈", "🌧️", "⏰", "📖", "📞", "💼", "🛠️", "🗣️", "📅", "🩺", "⏱️", "🗣️"],
+4:["🐱","🐶","🐦","🐟","🐴","🐮","🐑","🐐","🐔","🦆","🐰","🦁","🐘","🐵","🐻","🐺","🦊","🐸","🐷", "🐓", "🫏", "🐭", "🐀", "🐍", "🐢", "🐊", "🦈", "🐳", "🐬", "🐙", "🦀", "🦋", "🐝", "🐜", "🕷️", "🦉", "🦅", "🐧", "🦘", "🦓", "🦒", "🦛", "🦏", "🐯", "🐆", "🐆💨", "🐼", "🐨", "🦌", "🐗", "🐿️", "🦔", "🦇"],
+5:["0️⃣","1️⃣","2️⃣","3️⃣","4️⃣","5️⃣","6️⃣","7️⃣","8️⃣","9️⃣","🔟","11","12","13","14","15","16","17","18","19","20"],
+6:["🔴","🔵","🟢","🟡","🟠","🌸","🟣","⚫","⚪","🌫️","🟤","🩵","✨", "🪙", "🫒", "🍷", "🪻", "🪸", "🏖️", "🌿"]
 };
-const PRON={
-1:["mèr-ha-ba","té-ché-kur-lèr","é-vèt","ha-yur","ké-di","keu-pèk","èv","sou","èk-mèk","ki-tap","bir ar-ka-dach","o-koul"],
-2:["na-sul-sun","i-yi-yim","tou-va-lèt nè-rè-dè","bou nè ka-dar","an-la-mu-yo-roum","tèk-rar é-dèr mi-si-niz","ya-run gueu-ru-chu-ruz","i-yi gué-djé-lèr","lut-fèn","af-fé-dèr-si-niz","yor-gou-noum","tçok lèz-zèt-li"],
-3:["turk-tché eu-rèn-mèk is-ti-yo-roum","gué-lé-djèk haf-ta gueu-ru-ché-djé-iz","ba-na yar-dum é-dèr mi-si-niz lut-fèn","bir sa-at-tir trèn is-tas-yo-nou-nou a-ru-yo-roum","bou rès-to-ran tçok tav-si-yé é-di-li-yor","i-ki ki-chi-lik ma-sa a-yurt-tuk","bou-gun ha-va tçok so-ouk","ya-run sa-bah èr-kèn tchuk-ma-lu-yum","da-ha ya-vach ko-nou-chour mou-sou-nouz","bou-ra-ya ilk dé-fa gué-li-yo-roum","a-i-lé-djé sé-ya-hat èt-mé-yi sé-vi-yo-rouz","trèn on da-ki-ka-ya kal-ku-yor"]
-};
+/* Türkçe okunuş: Türkçe gibi hecelenir (mer-ha-ba, te-şek-kür-ler, ke-di) */
+function trHeceWord(w){
+  const vowels="aeıioöuüâîû";
+  const idx=[...w].map((c,i)=>vowels.includes(c)?i:-1).filter(i=>i>=0);
+  if(idx.length<2)return w;
+  let out="",prev=0;
+  for(let k=0;k<idx.length-1;k++){
+    const i=idx[k],j=idx[k+1],c=j-i-1;
+    const cut=c<=1?i+1:c===2?i+2:i+3;
+    out+=w.slice(prev,cut)+"-";prev=cut;
+  }
+  return out+w.slice(prev);
+}
+function trHece(text){
+  return String(text).toLocaleLowerCase("tr-TR").split(" ").map(part=>{
+    const m=part.match(/^([^a-zçğışöüâîû']*)([a-zçğışöüâîû']+)([^a-zçğışöüâîû']*)$/);
+    if(!m)return part;
+    return m[1]+m[2].split("'").map(trHeceWord).join("'")+m[3];
+  }).join(" ");
+}
+const PRON={};
+[1,2,3,4,5,6].forEach(c=>{PRON[c]=DATA[c].map(it=>trHece(it[1]));});
 const STORIES={
-1:[["Le petit chat s'appelle Mimi.", "Küçük kedinin adı Mimi."], ["Mimi habite dans une petite maison.", "Mimi küçük bir evde yaşıyor."], ["Le matin, Mimi boit du lait.", "Sabah Mimi süt içiyor."], ["Après, elle joue dans le jardin.", "Sonra bahçede oynuyor."], ["Elle voit un petit oiseau.", "Küçük bir kuş görüyor."], ["L'oiseau chante dans l'arbre.", "Kuş ağaçta şarkı söylüyor."], ["Mimi court après un papillon.", "Mimi bir kelebeğin arkasından koşuyor."], ["Le papillon est jaune et bleu.", "Kelebek sarı ve mavi."], ["Le soir, Mimi rentre à la maison.", "Akşam Mimi eve dönüyor."], ["Elle dort sur un coussin rouge.", "Kırmızı bir yastığın üstünde uyuyor."], ["Ali se lève tôt le matin.", "Ali sabah erken kalkıyor."], ["Il mange du pain et du fromage.", "Ekmek ve peynir yiyor."], ["Il met son livre dans son sac.", "Kitabını çantasına koyuyor."], ["Sa mère lui dit au revoir.", "Annesi ona güle güle diyor."], ["Ali marche avec son ami.", "Ali arkadaşıyla yürüyor."], ["Ils arrivent devant l'école.", "Okulun önüne geliyorlar."], ["La maîtresse ouvre la porte.", "Öğretmen kapıyı açıyor."], ["Les enfants entrent dans la classe.", "Çocuklar sınıfa giriyor."], ["Ali écrit son nom sur le cahier.", "Ali deftere adını yazıyor."], ["Après l'école, il joue au ballon.", "Okuldan sonra top oynuyor."]],
-2:[["Samedi matin, Léa va au marché avec sa grand-mère.", "Cumartesi sabahı Léa büyükannesiyle pazara gidiyor."], ["Elles achètent des tomates, des pommes et du pain frais.", "Domates, elma ve taze ekmek alıyorlar."], ["Le vendeur leur offre une petite fleur.", "Satıcı onlara küçük bir çiçek veriyor."], ["Léa met les pommes dans son panier rouge.", "Léa elmaları kırmızı sepetine koyuyor."], ["Soudain, elle entend un chat derrière les caisses.", "Birden kasaların arkasında bir kedi duyuyor."], ["Le petit chat a faim et il tremble un peu.", "Küçük kedi aç ve biraz titriyor."], ["La grand-mère achète du lait pour le chat.", "Büyükanne kedi için süt alıyor."], ["Léa donne le lait doucement au petit chat.", "Léa sütü küçük kediye yavaşça veriyor."], ["Le chat boit tout et commence à ronronner.", "Kedi hepsini içiyor ve mırlamaya başlıyor."], ["Elles rentrent à la maison avec un nouvel ami.", "Eve yeni bir arkadaşla dönüyorlar."], ["Deniz attend le train à la gare avec son père.", "Deniz babasıyla istasyonda treni bekliyor."], ["Il tient son billet dans la main droite.", "Biletini sağ elinde tutuyor."], ["Le train arrive lentement sur le quai.", "Tren yavaşça perona geliyor."], ["Ils montent et cherchent leurs places près de la fenêtre.", "Biniyorlar ve pencerenin yanındaki yerlerini arıyorlar."], ["Deniz regarde les champs et les petites maisons.", "Deniz tarlalara ve küçük evlere bakıyor."], ["Son père lui achète un jus d'orange.", "Babası ona bir portakal suyu alıyor."], ["Après une heure, le train traverse un grand pont.", "Bir saat sonra tren büyük bir köprüden geçiyor."], ["Deniz voit la mer pour la première fois.", "Deniz denizi ilk kez görüyor."], ["Il prend une photo avec le téléphone de son père.", "Babasının telefonuyla bir fotoğraf çekiyor."], ["Le soir, ils arrivent chez sa tante.", "Akşam teyzesinin evine varıyorlar."]],
-3:[["En rangeant le grenier, Nora trouve une vieille lettre sans adresse.", "Tavan arasını toplarken Nora adresi olmayan eski bir mektup buluyor."], ["La lettre parle d'un jardin secret derrière la vieille école.", "Mektup eski okulun arkasındaki gizli bir bahçeden bahsediyor."], ["Le lendemain, elle décide d'y aller avec son frère.", "Ertesi gün kardeşiyle oraya gitmeye karar veriyor."], ["Ils traversent la cour sans faire de bruit.", "Avluyu hiç ses çıkarmadan geçiyorlar."], ["Derrière le mur, ils découvrent une porte en bois couverte de lierre.", "Duvarın arkasında sarmaşıkla kaplı ahşap bir kapı keşfediyorlar."], ["Nora pousse la porte, mais elle reste fermée.", "Nora kapıyı itiyor ama kapı kapalı kalıyor."], ["Son frère remarque une petite clé cachée sous une pierre.", "Kardeşi bir taşın altında saklı küçük bir anahtar fark ediyor."], ["Quand la porte s'ouvre, une odeur de fleurs remplit l'air.", "Kapı açılınca havayı çiçek kokusu dolduruyor."], ["Au milieu du jardin, un vieux pommier porte encore des fruits.", "Bahçenin ortasında yaşlı bir elma ağacı hâlâ meyve veriyor."], ["Ils promettent de revenir chaque semaine pour s'occuper du jardin.", "Bahçeyle ilgilenmek için her hafta geri gelmeye söz veriyorlar."], ["Marie a toujours rêvé de visiter Istanbul au printemps.", "Marie her zaman ilkbaharda İstanbul'u ziyaret etmeyi hayal etmişti."], ["Elle réserve un petit hôtel près du Bosphore.", "Boğaz'ın yakınında küçük bir otel ayırtıyor."], ["Le premier matin, elle prend un ferry avec les habitants.", "İlk sabah halkla birlikte bir vapura biniyor."], ["Elle écoute les mouettes et boit un thé chaud.", "Martıları dinliyor ve sıcak bir çay içiyor."], ["Dans un marché, un vendeur lui apprend quelques mots turcs.", "Bir pazarda bir satıcı ona birkaç Türkçe kelime öğretiyor."], ["Elle répète les mots et tout le monde sourit.", "Kelimeleri tekrar ediyor ve herkes gülümsüyor."], ["L'après-midi, elle se perd dans les petites rues.", "Öğleden sonra küçük sokaklarda kayboluyor."], ["Une vieille dame lui montre le chemin avec gentillesse.", "Yaşlı bir kadın ona nazikçe yolu gösteriyor."], ["Le soir, Marie écrit son voyage dans un cahier bleu.", "Akşam Marie yolculuğunu mavi bir deftere yazıyor."], ["Elle se promet de revenir avec sa famille l'année prochaine.", "Gelecek yıl ailesiyle geri gelmeye söz veriyor."]],
+1:[["Le petit chat s'appelle Mimi.", "Küçük kedinin adı Mimi."], ["Mimi habite dans une petite maison.", "Mimi küçük bir evde yaşıyor."], ["Le matin, Mimi boit du lait.", "Sabah Mimi süt içiyor."], ["Après, elle joue dans le jardin.", "Sonra bahçede oynuyor."], ["Elle voit un petit oiseau.", "Küçük bir kuş görüyor."], ["L'oiseau chante dans l'arbre.", "Kuş ağaçta şarkı söylüyor."], ["Mimi court après un papillon.", "Mimi bir kelebeğin arkasından koşuyor."], ["Le papillon est jaune et bleu.", "Kelebek sarı ve mavi."], ["Le soir, Mimi rentre à la maison.", "Akşam Mimi eve dönüyor."], ["Elle dort sur un coussin rouge.", "Kırmızı bir yastığın üstünde uyuyor."], ["Ali se lève tôt le matin.", "Ali sabah erken kalkıyor."], ["Il mange du pain et du fromage.", "Ekmek ve peynir yiyor."], ["Il met son livre dans son sac.", "Kitabını çantasına koyuyor."], ["Sa mère lui dit au revoir.", "Annesi ona güle güle diyor."], ["Ali marche avec son ami.", "Ali arkadaşıyla yürüyor."], ["Ils arrivent devant l'école.", "Okulun önüne geliyorlar."], ["La maîtresse ouvre la porte.", "Öğretmen kapıyı açıyor."], ["Les enfants entrent dans la classe.", "Çocuklar sınıfa giriyor."], ["Ali écrit son nom sur le cahier.", "Ali deftere adını yazıyor."], ["Après l'école, il joue au ballon.", "Okuldan sonra top oynuyor."], ["Milo est un petit chien blanc.","Küçük Milo beyaz bir köpek."], ["Il habite avec Elif et sa famille.","Elif ve ailesiyle yaşıyor."], ["Le matin, Milo attend devant la porte.","Sabah Milo kapının önünde bekliyor."], ["Elif met ses chaussures rouges.","Elif kırmızı ayakkabılarını giyiyor."], ["Ils vont au parc ensemble.","Birlikte parka gidiyorlar."], ["Milo court après une balle jaune.","Milo sarı bir topun arkasından koşuyor."], ["Il voit un grand arbre et un petit oiseau.","Büyük bir ağaç ve küçük bir kuş görüyor."], ["Elif donne de l'eau à Milo.","Elif Milo'ya su veriyor."], ["Après le parc, ils rentrent à la maison.","Parktan sonra eve dönüyorlar."], ["Milo dort près du canapé.","Milo kanepenin yanında uyuyor."], ["Aujourd'hui, nous allons à la plage.","Bugün plaja gidiyoruz."], ["Le soleil est chaud et le ciel est bleu.","Güneş sıcak ve gökyüzü mavi."], ["Papa met le parasol dans le sable.","Baba plaj şemsiyesini kuma koyuyor."], ["Maman prépare des sandwichs et des fruits.","Anne sandviç ve meyve hazırlıyor."], ["Je nage dans la mer avec ma sœur.","Kız kardeşimle denizde yüzüyorum."], ["L'eau est fraîche et propre.","Su serin ve temiz."], ["Nous faisons un château de sable.","Kumdan bir kale yapıyoruz."], ["Un crabe marche près de nos serviettes.","Bir yengeç havlularımızın yanında yürüyor."], ["Le soir, nous regardons le coucher du soleil.","Akşam gün batımını izliyoruz."], ["Je suis fatigué mais très heureux.","Yorgunum ama çok mutluyum."],["Elif a un petit chat.","Elif küçük bir kedi besliyor."], ["Le matin, Elif donne à manger à le chat.","Sabah Elif kediye yemek veriyor."], ["Ensuite, ils vont au parc ensemble.","Sonra birlikte parka gidiyorlar."], ["Le chat court après une balle rouge.","Kedi kırmızı bir topun arkasından koşuyor."], ["Elif regarde et rit beaucoup.","Elif bakıp çok gülüyor."], ["Après le parc, ils boivent de l'eau.","Parktan sonra su içiyorlar."], ["À la maison, Le chat dort près de la fenêtre.","Evde kedi pencerenin yanında uyuyor."], ["Elif lit un livre à côté de le chat.","Elif onun yanında kitap okuyor."], ["Le soir, ils mangent ensemble dans la cuisine.","Akşam mutfakta birlikte yemek yiyorlar."], ["Elif est très heureux avec le chat.","Elif kedi ile çok mutlu."], ["Noah a un petit chien.","Noah küçük bir köpek besliyor."], ["Le matin, Noah donne à manger à le chien.","Sabah Noah köpeğe yemek veriyor."], ["Ensuite, ils vont au parc ensemble.","Sonra birlikte parka gidiyorlar."], ["Le chien court après une balle jaune.","Köpek sarı bir topun arkasından koşuyor."], ["Noah regarde et rit beaucoup.","Noah bakıp çok gülüyor."], ["Après le parc, ils boivent de l'eau.","Parktan sonra su içiyorlar."], ["À la maison, Le chien dort près de la fenêtre.","Evde köpek pencerenin yanında uyuyor."], ["Noah lit un livre à côté de le chien.","Noah onun yanında kitap okuyor."], ["Le soir, ils mangent ensemble dans la cuisine.","Akşam mutfakta birlikte yemek yiyorlar."], ["Noah est très heureux avec le chien.","Noah köpek ile çok mutlu."], ["Zeynep a un petit lapin.","Zeynep küçük bir tavşan besliyor."], ["Le matin, Zeynep donne à manger à le lapin.","Sabah Zeynep tavşana yemek veriyor."], ["Ensuite, ils vont au parc ensemble.","Sonra birlikte parka gidiyorlar."], ["Le lapin saute dans l'herbe verte.","Tavşan yeşil çimlerde zıplıyor."], ["Zeynep regarde et rit beaucoup.","Zeynep bakıp çok gülüyor."], ["Après le parc, ils boivent de l'eau.","Parktan sonra su içiyorlar."], ["À la maison, Le lapin dort près de la fenêtre.","Evde tavşan pencerenin yanında uyuyor."], ["Zeynep lit un livre à côté de le lapin.","Zeynep onun yanında kitap okuyor."], ["Le soir, ils mangent ensemble dans la cuisine.","Akşam mutfakta birlikte yemek yiyorlar."], ["Zeynep est très heureux avec le lapin.","Zeynep tavşan ile çok mutlu."], ["Lucas a une petite tortue.","Lucas küçük bir kaplumbağa besliyor."], ["Le matin, Lucas donne à manger à la tortue.","Sabah Lucas kaplumbağaya yemek veriyor."], ["Ensuite, ils vont au parc ensemble.","Sonra birlikte parka gidiyorlar."], ["La tortue marche lentement dans l'herbe.","Kaplumbağa çimlerde yavaş yavaş yürüyor."], ["Lucas regarde et rit beaucoup.","Lucas bakıp çok gülüyor."], ["Après le parc, ils boivent de l'eau.","Parktan sonra su içiyorlar."], ["À la maison, La tortue dort près de la fenêtre.","Evde kaplumbağa pencerenin yanında uyuyor."], ["Lucas lit un livre à côté de la tortue.","Lucas onun yanında kitap okuyor."], ["Le soir, ils mangent ensemble dans la cuisine.","Akşam mutfakta birlikte yemek yiyorlar."], ["Lucas est très heureux avec la tortue.","Lucas kaplumbağa ile çok mutlu."], ["Aujourd'hui, Mia va au marché avec sa mère.","Bugün Mia annesiyle pazara gidiyor."], ["Le marché est plein de couleurs et de bruits.","Pazar renkler ve seslerle dolu."], ["Mia voit des pommes rouges.","Mia kırmızı elma görüyor."], ["« Je voudrais un kilo de pommes, s'il vous plaît. »","“Bir kilo elma, lütfen.”"], ["Le marchand met les fruits dans un sac en papier.","Satıcı meyveleri kağıt bir torbaya koyuyor."], ["Ensuite, Mia achète du pain frais.","Sonra Mia taze ekmek alıyor."], ["Sa mère achète aussi du fromage.","Annesi ayrıca peynir alıyor."], ["Ils rentrent à la maison à pied.","Eve yürüyerek dönüyorlar."], ["À la maison, Mia lave un fruit et le mange.","Evde Mia bir meyve yıkayıp yiyor."], ["« C'est délicieux ! » dit Mia.","“Çok lezzetli!” diyor Mia."], ["Aujourd'hui, Deniz va au marché avec son père.","Bugün Deniz babasıyla pazara gidiyor."], ["Le marché est plein de couleurs et de bruits.","Pazar renkler ve seslerle dolu."], ["Deniz voit des bananes jaunes.","Deniz sarı muz görüyor."], ["« Je voudrais un kilo de bananes, s'il vous plaît. »","“Bir kilo muz, lütfen.”"], ["Le marchand met les fruits dans un sac en papier.","Satıcı meyveleri kağıt bir torbaya koyuyor."], ["Ensuite, Deniz achète du pain frais.","Sonra Deniz taze ekmek alıyor."], ["Son père achète aussi du fromage.","Babası ayrıca peynir alıyor."], ["Ils rentrent à la maison à pied.","Eve yürüyerek dönüyorlar."], ["À la maison, Deniz lave un fruit et le mange.","Evde Deniz bir meyve yıkayıp yiyor."], ["« C'est délicieux ! » dit Deniz.","“Çok lezzetli!” diyor Deniz."], ["Aujourd'hui, Emma va au marché avec sa mère.","Bugün Emma annesiyle pazara gidiyor."], ["Le marché est plein de couleurs et de bruits.","Pazar renkler ve seslerle dolu."], ["Emma voit des oranges oranges.","Emma turuncu portakal görüyor."], ["« Je voudrais un kilo de oranges, s'il vous plaît. »","“Bir kilo portakal, lütfen.”"], ["Le marchand met les fruits dans un sac en papier.","Satıcı meyveleri kağıt bir torbaya koyuyor."], ["Ensuite, Emma achète du pain frais.","Sonra Emma taze ekmek alıyor."], ["Sa mère achète aussi du fromage.","Annesi ayrıca peynir alıyor."], ["Ils rentrent à la maison à pied.","Eve yürüyerek dönüyorlar."], ["À la maison, Emma lave un fruit et le mange.","Evde Emma bir meyve yıkayıp yiyor."], ["« C'est délicieux ! » dit Emma.","“Çok lezzetli!” diyor Emma."], ["Aujourd'hui, Kerem va au marché avec son père.","Bugün Kerem babasıyla pazara gidiyor."], ["Le marché est plein de couleurs et de bruits.","Pazar renkler ve seslerle dolu."], ["Kerem voit des raisins verts.","Kerem yeşil üzüm görüyor."], ["« Je voudrais un kilo de raisins, s'il vous plaît. »","“Bir kilo üzüm, lütfen.”"], ["Le marchand met les fruits dans un sac en papier.","Satıcı meyveleri kağıt bir torbaya koyuyor."], ["Ensuite, Kerem achète du pain frais.","Sonra Kerem taze ekmek alıyor."], ["Son père achète aussi du fromage.","Babası ayrıca peynir alıyor."], ["Ils rentrent à la maison à pied.","Eve yürüyerek dönüyorlar."], ["À la maison, Kerem lave un fruit et le mange.","Evde Kerem bir meyve yıkayıp yiyor."], ["« C'est délicieux ! » dit Kerem.","“Çok lezzetli!” diyor Kerem."], ["Selin se lève tôt le matin.","Selin sabah erken kalkıyor."], ["Elle prend son petit déjeuner avec sa famille.","Ailesiyle kahvaltı yapıyor."], ["Ensuite, elle met son sac sur le dos.","Sonra çantasını sırtına takıyor."], ["L'école est près de la maison.","Okul eve yakın."], ["En classe, Selin aime beaucoup les mathématiques.","Sınıfta Selin matematiği çok seviyor."], ["Son ami Mia est assis à côté de elle.","Arkadaşı Mia yanında oturuyor."], ["À la récréation, ils jouent au ballon.","Teneffüste top oynuyorlar."], ["L'enseignante écrit une phrase au tableau.","Öğretmen tahtaya bir cümle yazıyor."], ["Selin lit la phrase à voix haute.","Selin cümleyi yüksek sesle okuyor."], ["Le soir, elle raconte sa journée à sa famille.","Akşam ailesine gününü anlatıyor."], ["Hugo se lève tôt le matin.","Hugo sabah erken kalkıyor."], ["Il prend son petit déjeuner avec sa famille.","Ailesiyle kahvaltı yapıyor."], ["Ensuite, il met son sac sur le dos.","Sonra çantasını sırtına takıyor."], ["L'école est près de la maison.","Okul eve yakın."], ["En classe, Hugo aime beaucoup le dessin.","Sınıfta Hugo resmi çok seviyor."], ["Son ami Deniz est assis à côté de lui.","Arkadaşı Deniz yanında oturuyor."], ["À la récréation, ils jouent au ballon.","Teneffüste top oynuyorlar."], ["L'enseignante écrit une phrase au tableau.","Öğretmen tahtaya bir cümle yazıyor."], ["Hugo lit la phrase à voix haute.","Hugo cümleyi yüksek sesle okuyor."], ["Le soir, il raconte sa journée à sa famille.","Akşam ailesine gününü anlatıyor."], ["Lina se lève tôt le matin.","Lina sabah erken kalkıyor."], ["Elle prend son petit déjeuner avec sa famille.","Ailesiyle kahvaltı yapıyor."], ["Ensuite, elle met son sac sur le dos.","Sonra çantasını sırtına takıyor."], ["L'école est près de la maison.","Okul eve yakın."], ["En classe, Lina aime beaucoup la musique.","Sınıfta Lina müziği çok seviyor."], ["Son ami Emma est assis à côté de elle.","Arkadaşı Emma yanında oturuyor."], ["À la récréation, ils jouent au ballon.","Teneffüste top oynuyorlar."], ["L'enseignante écrit une phrase au tableau.","Öğretmen tahtaya bir cümle yazıyor."], ["Lina lit la phrase à voix haute.","Lina cümleyi yüksek sesle okuyor."], ["Le soir, elle raconte sa journée à sa famille.","Akşam ailesine gününü anlatıyor."], ["Yusuf se lève tôt le matin.","Yusuf sabah erken kalkıyor."], ["Il prend son petit déjeuner avec sa famille.","Ailesiyle kahvaltı yapıyor."], ["Ensuite, il met son sac sur le dos.","Sonra çantasını sırtına takıyor."], ["L'école est près de la maison.","Okul eve yakın."], ["En classe, Yusuf aime beaucoup le sport.","Sınıfta Yusuf sporu çok seviyor."], ["Son ami Lucas est assis à côté de lui.","Arkadaşı Lucas yanında oturuyor."], ["À la récréation, ils jouent au ballon.","Teneffüste top oynuyorlar."], ["L'enseignante écrit une phrase au tableau.","Öğretmen tahtaya bir cümle yazıyor."], ["Yusuf lit la phrase à voix haute.","Yusuf cümleyi yüksek sesle okuyor."], ["Le soir, il raconte sa journée à sa famille.","Akşam ailesine gününü anlatıyor."], ["C'est le printemps.","İlkbahar."], ["Aujourd'hui, il pleut doucement.","Bugün hafif yağmur yağıyor."], ["Chloé regarde par la fenêtre.","Chloé pencereden bakıyor."], ["Elle prend son parapluie rouge.","Kırmızı şemsiyesini alıyor."], ["Ensuite, elle sort dans le jardin.","Sonra bahçeye çıkıyor."], ["Elle regarde les fleurs du jardin.","Bahçedeki çiçeklere bakıyor."], ["Son voisin Elif arrive aussi.","Komşusu Elif de geliyor."], ["Ils rient et jouent ensemble.","Gülüp birlikte oynuyorlar."], ["Après une heure, Chloé rentre à la maison.","Bir saat sonra Chloé eve dönüyor."], ["Elle boit un chocolat chaud avec sa famille.","Ailesiyle sıcak çikolata içiyor."], ["C'est l'été.","Yaz."], ["Aujourd'hui, le soleil brille.","Bugün güneş parlıyor."], ["Mert regarde par la fenêtre.","Mert pencereden bakıyor."], ["Il met son chapeau jaune.","Sarı şapkasını takıyor."], ["Ensuite, il sort dans le jardin.","Sonra bahçeye çıkıyor."], ["Il mange une glace à la fraise.","Çilekli dondurma yiyor."], ["Son voisin Noah arrive aussi.","Komşusu Noah de geliyor."], ["Ils rient et jouent ensemble.","Gülüp birlikte oynuyorlar."], ["Après une heure, Mert rentre à la maison.","Bir saat sonra Mert eve dönüyor."], ["Il boit un chocolat chaud avec sa famille.","Ailesiyle sıcak çikolata içiyor."], ["C'est l'automne.","Sonbahar."], ["Aujourd'hui, les feuilles tombent.","Bugün yapraklar düşüyor."], ["Léa regarde par la fenêtre.","Léa pencereden bakıyor."], ["Elle met son écharpe orange.","Turuncu atkısını takıyor."], ["Ensuite, elle sort dans le jardin.","Sonra bahçeye çıkıyor."], ["Elle ramasse de belles feuilles.","Güzel yapraklar topluyor."], ["Son voisin Zeynep arrive aussi.","Komşusu Zeynep de geliyor."], ["Ils rient et jouent ensemble.","Gülüp birlikte oynuyorlar."], ["Après une heure, Léa rentre à la maison.","Bir saat sonra Léa eve dönüyor."], ["Elle boit un chocolat chaud avec sa famille.","Ailesiyle sıcak çikolata içiyor."], ["C'est l'hiver.","Kış."], ["Aujourd'hui, il neige.","Bugün kar yağıyor."], ["Emre regarde par la fenêtre.","Emre pencereden bakıyor."], ["Il met ses gants bleus.","Mavi eldivenlerini giyiyor."], ["Ensuite, il sort dans le jardin.","Sonra bahçeye çıkıyor."], ["Il fait un petit bonhomme de neige.","Küçük bir kardan adam yapıyor."], ["Son voisin Lucas arrive aussi.","Komşusu Lucas de geliyor."], ["Ils rient et jouent ensemble.","Gülüp birlikte oynuyorlar."], ["Après une heure, Emre rentre à la maison.","Bir saat sonra Emre eve dönüyor."], ["Il boit un chocolat chaud avec sa famille.","Ailesiyle sıcak çikolata içiyor."]],
+2:[["Samedi matin, Léa va au marché avec sa grand-mère.", "Cumartesi sabahı Léa büyükannesiyle pazara gidiyor."], ["Elles achètent des tomates, des pommes et du pain frais.", "Domates, elma ve taze ekmek alıyorlar."], ["Le vendeur leur offre une petite fleur.", "Satıcı onlara küçük bir çiçek veriyor."], ["Léa met les pommes dans son panier rouge.", "Léa elmaları kırmızı sepetine koyuyor."], ["Soudain, elle entend un chat derrière les caisses.", "Birden kasaların arkasında bir kedi duyuyor."], ["Le petit chat a faim et il tremble un peu.", "Küçük kedi aç ve biraz titriyor."], ["La grand-mère achète du lait pour le chat.", "Büyükanne kedi için süt alıyor."], ["Léa donne le lait doucement au petit chat.", "Léa sütü küçük kediye yavaşça veriyor."], ["Le chat boit tout et commence à ronronner.", "Kedi hepsini içiyor ve mırlamaya başlıyor."], ["Elles rentrent à la maison avec un nouvel ami.", "Eve yeni bir arkadaşla dönüyorlar."], ["Deniz attend le train à la gare avec son père.", "Deniz babasıyla istasyonda treni bekliyor."], ["Il tient son billet dans la main droite.", "Biletini sağ elinde tutuyor."], ["Le train arrive lentement sur le quai.", "Tren yavaşça perona geliyor."], ["Ils montent et cherchent leurs places près de la fenêtre.", "Biniyorlar ve pencerenin yanındaki yerlerini arıyorlar."], ["Deniz regarde les champs et les petites maisons.", "Deniz tarlalara ve küçük evlere bakıyor."], ["Son père lui achète un jus d'orange.", "Babası ona bir portakal suyu alıyor."], ["Après une heure, le train traverse un grand pont.", "Bir saat sonra tren büyük bir köprüden geçiyor."], ["Deniz voit la mer pour la première fois.", "Deniz denizi ilk kez görüyor."], ["Il prend une photo avec le téléphone de son père.", "Babasının telefonuyla bir fotoğraf çekiyor."], ["Le soir, ils arrivent chez sa tante.", "Akşam teyzesinin evine varıyorlar."], ["Pour son anniversaire, on offre un vélo rouge à Noah.","Doğum gününde Noah'ya kırmızı bir bisiklet hediye ediliyor."], ["Il veut aller à l'école à vélo dès le lendemain.","Ertesi günden itibaren okula bisikletle gitmek istiyor."], ["Sa mère lui rappelle de mettre son casque.","Annesi kaskını takmasını hatırlatıyor."], ["Noah traverse le parc en suivant la piste cyclable.","Noah bisiklet yolunu takip ederek parkı geçiyor."], ["En chemin, il croise son amie Zeynep.","Yolda arkadaşı Zeynep ile karşılaşıyor."], ["Zeynep a un problème avec la roue de son vélo.","Zeynep'in bisikletinin tekerleğinde bir sorun var."], ["Noah s'arrête pour l'aider à regonfler le pneu.","Noah lastiği şişirmesine yardım etmek için duruyor."], ["Quelques minutes plus tard, ils repartent ensemble.","Birkaç dakika sonra birlikte tekrar yola çıkıyorlar."], ["Ils arrivent à l'école juste avant la sonnerie.","Okula zilden hemen önce varıyorlar."], ["Noah est fier de son nouveau vélo.","Noah yeni bisikletiyle gurur duyuyor."], ["Pendant les vacances, Selin visite Lyon avec son cousin.","Tatilde Selin kuzeniyle Lyon'u geziyor."], ["Le matin, ils montent sur la colline de Fourvière.","Sabah Fourvière tepesine çıkıyorlar."], ["De là-haut, ils voient les deux fleuves de la ville.","Yukarıdan şehrin iki nehrini görüyorlar."], ["Ensuite, ils se promènent dans les vieilles rues.","Sonra eski sokaklarda geziniyorlar."], ["Selin achète une carte postale pour sa grand-mère.","Selin büyükannesi için bir kartpostal alıyor."], ["À midi, ils mangent dans un petit restaurant.","Öğlen küçük bir restoranda yemek yiyorlar."], ["L'après-midi, ils visitent un musée du cinéma.","Öğleden sonra bir sinema müzesi geziyorlar."], ["Selin prend beaucoup de photos pour sa famille.","Selin ailesi için birçok fotoğraf çekiyor."], ["Le soir, ils traversent un pont illuminé.","Akşam ışıklandırılmış bir köprüden geçiyorlar."], ["Selin promet de revenir l'année prochaine.","Selin gelecek yıl geri gelmeye söz veriyor."],["Hier, Nathan a perdu son parapluie bleu dans le bus.","Dün Nathan otobüste mavi şemsiyesini kaybetti."], ["Le soir, il s'en est rendu compte à la maison.","Akşam evde fark etti."], ["Il a cherché partout dans son sac.","Çantasının her yerine baktı."], ["Le lendemain matin, il est retourné au dépôt de bus.","Ertesi sabah otobüs durağına geri döndü."], ["Le chauffeur avait gardé l'objet en sécurité.","Şoför eşyayı güvenli bir yerde saklamıştı."], ["« C'est à vous ? » a demandé le chauffeur.","“Bu sizin mi?” diye sordu şoför."], ["Nathan a souri et a dit merci plusieurs fois.","Nathan gülümsedi ve defalarca teşekkür etti."], ["Depuis ce jour, il vérifie toujours son sac avant de partir.","O günden beri çıkmadan önce hep çantasını kontrol ediyor."], ["Il raconte cette histoire à ses amis.","Bu hikayeyi arkadaşlarına anlatıyor."], ["« La chance existe », dit il en riant.","“Şans diye bir şey var” diyor gülerek."], ["Hier, Aylin a perdu sa casquette rouge au parc.","Dün Aylin parkta kırmızı şapkasını kaybetti."], ["Le soir, elle s'en est rendue compte à la maison.","Akşam evde fark etti."], ["Elle a cherché partout dans son sac.","Çantasının her yerine baktı."], ["Le lendemain matin, elle est retournée au parc.","Ertesi sabah parka geri döndü."], ["Une dame avait gardé l'objet en sécurité.","Bir kadın eşyayı güvenli bir yerde saklamıştı."], ["« C'est à vous ? » a demandé une dame.","“Bu sizin mi?” diye sordu bir kadın."], ["Aylin a souri et a dit merci plusieurs fois.","Aylin gülümsedi ve defalarca teşekkür etti."], ["Depuis ce jour, elle vérifie toujours son sac avant de partir.","O günden beri çıkmadan önce hep çantasını kontrol ediyor."], ["Elle raconte cette histoire à ses amis.","Bu hikayeyi arkadaşlarına anlatıyor."], ["« La chance existe », dit elle en riant.","“Şans diye bir şey var” diyor gülerek."], ["Hier, Louis a perdu son carnet vert à la bibliothèque.","Dün Louis kütüphanede yeşil defterini kaybetti."], ["Le soir, il s'en est rendu compte à la maison.","Akşam evde fark etti."], ["Il a cherché partout dans son sac.","Çantasının her yerine baktı."], ["Le lendemain matin, il est retourné à la bibliothèque.","Ertesi sabah kütüphaneye geri döndü."], ["Le bibliothécaire avait gardé l'objet en sécurité.","Kütüphaneci eşyayı güvenli bir yerde saklamıştı."], ["« C'est à vous ? » a demandé le bibliothécaire.","“Bu sizin mi?” diye sordu kütüphaneci."], ["Louis a souri et a dit merci plusieurs fois.","Louis gülümsedi ve defalarca teşekkür etti."], ["Depuis ce jour, il vérifie toujours son sac avant de partir.","O günden beri çıkmadan önce hep çantasını kontrol ediyor."], ["Il raconte cette histoire à ses amis.","Bu hikayeyi arkadaşlarına anlatıyor."], ["« La chance existe », dit il en riant.","“Şans diye bir şey var” diyor gülerek."], ["Hier, İrem a perdu sa montre dorée dans le train.","Dün İrem trende altın saatini kaybetti."], ["Le soir, elle s'en est rendue compte à la maison.","Akşam evde fark etti."], ["Elle a cherché partout dans son sac.","Çantasının her yerine baktı."], ["Le lendemain matin, elle est allée à la gare.","Ertesi sabah tren istasyonuna gitti."], ["Le contrôleur avait gardé l'objet en sécurité.","Biletçi eşyayı güvenli bir yerde saklamıştı."], ["« C'est à vous ? » a demandé le contrôleur.","“Bu sizin mi?” diye sordu biletçi."], ["İrem a souri et a dit merci plusieurs fois.","İrem gülümsedi ve defalarca teşekkür etti."], ["Depuis ce jour, elle vérifie toujours son sac avant de partir.","O günden beri çıkmadan önce hep çantasını kontrol ediyor."], ["Elle raconte cette histoire à ses amis.","Bu hikayeyi arkadaşlarına anlatıyor."], ["« La chance existe », dit elle en riant.","“Şans diye bir şey var” diyor gülerek."], ["Pendant les vacances, Camille est allée à Istanbul en avion.","Tatilde Camille İstanbul'a uçakla gitti."], ["Le voyage a duré quelques heures.","Yolculuk birkaç saat sürdü."], ["En arrivant, elle a d'abord cherché un petit hôtel.","Varınca önce küçük bir otel aradı."], ["Le lendemain, elle a visité la vieille ville.","Ertesi gün eski şehri gezdi."], ["Elle a pris beaucoup de photos pour sa famille.","Ailesi için birçok fotoğraf çekti."], ["À midi, elle a goûté un simit.","Öğlen simit tattı."], ["Les gens étaient gentils et patients.","İnsanlar nazik ve sabırlıydı."], ["Le soir, elle a écrit une carte postale à son ami Elif.","Akşam arkadaşı Elif'e kartpostal yazdı."], ["Avant de repartir, elle a acheté un petit souvenir.","Dönmeden önce küçük bir hatıra aldı."], ["Camille veut revenir dans cette ville un jour.","Camille bir gün bu şehre geri dönmek istiyor."], ["Pendant les vacances, Baran est allé à Paris en train.","Tatilde Baran Paris'e trenle gitti."], ["Le voyage a duré quelques heures.","Yolculuk birkaç saat sürdü."], ["En arrivant, il a d'abord cherché un petit hôtel.","Varınca önce küçük bir otel aradı."], ["Le lendemain, il a visité un grand musée.","Ertesi gün büyük bir müzeyi gezdi."], ["Il a pris beaucoup de photos pour sa famille.","Ailesi için birçok fotoğraf çekti."], ["À midi, il a goûté une crêpe.","Öğlen krep tattı."], ["Les gens étaient gentils et patients.","İnsanlar nazik ve sabırlıydı."], ["Le soir, il a écrit une carte postale à son ami Noah.","Akşam arkadaşı Noah'ya kartpostal yazdı."], ["Avant de repartir, il a acheté un petit souvenir.","Dönmeden önce küçük bir hatıra aldı."], ["Baran veut revenir dans cette ville un jour.","Baran bir gün bu şehre geri dönmek istiyor."], ["Pendant les vacances, Jules est allé à Izmir en bus.","Tatilde Jules İzmir'e otobüsle gitti."], ["Le voyage a duré quelques heures.","Yolculuk birkaç saat sürdü."], ["En arrivant, il a d'abord cherché un petit hôtel.","Varınca önce küçük bir otel aradı."], ["Le lendemain, il a visité le bord de la mer.","Ertesi gün deniz kenarını gezdi."], ["Il a pris beaucoup de photos pour sa famille.","Ailesi için birçok fotoğraf çekti."], ["À midi, il a goûté un boyoz.","Öğlen boyoz tattı."], ["Les gens étaient gentils et patients.","İnsanlar nazik ve sabırlıydı."], ["Le soir, il a écrit une carte postale à son ami Deniz.","Akşam arkadaşı Deniz'e kartpostal yazdı."], ["Avant de repartir, il a acheté un petit souvenir.","Dönmeden önce küçük bir hatıra aldı."], ["Jules veut revenir dans cette ville un jour.","Jules bir gün bu şehre geri dönmek istiyor."], ["Pendant les vacances, Defne est allée à Marseille en voiture.","Tatilde Defne Marsilya'ya arabayla gitti."], ["Le voyage a duré quelques heures.","Yolculuk birkaç saat sürdü."], ["En arrivant, elle a d'abord cherché un petit hôtel.","Varınca önce küçük bir otel aradı."], ["Le lendemain, elle a visité le vieux port.","Ertesi gün eski limanı gezdi."], ["Elle a pris beaucoup de photos pour sa famille.","Ailesi için birçok fotoğraf çekti."], ["À midi, elle a goûté une soupe de poisson.","Öğlen balık çorbası tattı."], ["Les gens étaient gentils et patients.","İnsanlar nazik ve sabırlıydı."], ["Le soir, elle a écrit une carte postale à son ami Emma.","Akşam arkadaşı Emma'ya kartpostal yazdı."], ["Avant de repartir, elle a acheté un petit souvenir.","Dönmeden önce küçük bir hatıra aldı."], ["Defne veut revenir dans cette ville un jour.","Defne bir gün bu şehre geri dönmek istiyor."], ["Dimanche, Ece a décidé de cuisiner avec sa grand-mère.","Pazar günü Ece büyükannesiyle yemek yapmaya karar verdi."], ["Ils ont choisi de préparer une soupe de lentilles.","Mercimek çorbası yapmaya karar verdiler."], ["D'abord, ils sont allés acheter des lentilles et des oignons.","Önce mercimek ve soğan almaya gittiler."], ["À la maison, Ece a tout préparé sur la table.","Evde Ece her şeyi masada hazırladı."], ["Sa grand-mère lui a montré chaque étape lentement.","Büyükannesi her aşamayı yavaşça gösterdi."], ["Ece a mélangé, goûté et ajouté un peu de sel.","Ece karıştırdı, tattı ve biraz tuz ekledi."], ["Pendant la cuisson, la maison sentait très bon.","Pişerken ev çok güzel kokuyordu."], ["Toute la famille s'est assise autour de la table.","Bütün aile masanın etrafına oturdu."], ["Tout le monde a trouvé le plat délicieux.","Herkes yemeği çok lezzetli buldu."], ["Ece a noté la recette dans un cahier.","Ece tarifi bir deftere yazdı."], ["Dimanche, Théo a décidé de cuisiner avec son grand-père.","Pazar günü Théo büyükbabasıyla yemek yapmaya karar verdi."], ["Ils ont choisi de préparer une ratatouille.","Ratatuy yapmaya karar verdiler."], ["D'abord, ils sont allés acheter des tomates et des courgettes.","Önce domates ve kabak almaya gittiler."], ["À la maison, Théo a tout préparé sur la table.","Evde Théo her şeyi masada hazırladı."], ["Son grand-père lui a montré chaque étape lentement.","Büyükbabası her aşamayı yavaşça gösterdi."], ["Théo a mélangé, goûté et ajouté un peu de sel.","Théo karıştırdı, tattı ve biraz tuz ekledi."], ["Pendant la cuisson, la maison sentait très bon.","Pişerken ev çok güzel kokuyordu."], ["Toute la famille s'est assise autour de la table.","Bütün aile masanın etrafına oturdu."], ["Tout le monde a trouvé le plat délicieux.","Herkes yemeği çok lezzetli buldu."], ["Théo a noté la recette dans un cahier.","Théo tarifi bir deftere yazdı."], ["Dimanche, Melis a décidé de cuisiner avec sa grand-mère.","Pazar günü Melis büyükannesiyle yemek yapmaya karar verdi."], ["Ils ont choisi de préparer des légumes farcis.","Dolma yapmaya karar verdiler."], ["D'abord, ils sont allés acheter du riz et des poivrons.","Önce pirinç ve biber almaya gittiler."], ["À la maison, Melis a tout préparé sur la table.","Evde Melis her şeyi masada hazırladı."], ["Sa grand-mère lui a montré chaque étape lentement.","Büyükannesi her aşamayı yavaşça gösterdi."], ["Melis a mélangé, goûté et ajouté un peu de sel.","Melis karıştırdı, tattı ve biraz tuz ekledi."], ["Pendant la cuisson, la maison sentait très bon.","Pişerken ev çok güzel kokuyordu."], ["Toute la famille s'est assise autour de la table.","Bütün aile masanın etrafına oturdu."], ["Tout le monde a trouvé le plat délicieux.","Herkes yemeği çok lezzetli buldu."], ["Melis a noté la recette dans un cahier.","Melis tarifi bir deftere yazdı."], ["Dimanche, Raphael a décidé de cuisiner avec son grand-père.","Pazar günü Raphael büyükbabasıyla yemek yapmaya karar verdi."], ["Ils ont choisi de préparer un börek aux épinards.","Ispanaklı börek yapmaya karar verdiler."], ["D'abord, ils sont allés acheter des épinards et du fromage.","Önce ıspanak ve peynir almaya gittiler."], ["À la maison, Raphael a tout préparé sur la table.","Evde Raphael her şeyi masada hazırladı."], ["Son grand-père lui a montré chaque étape lentement.","Büyükbabası her aşamayı yavaşça gösterdi."], ["Raphael a mélangé, goûté et ajouté un peu de sel.","Raphael karıştırdı, tattı ve biraz tuz ekledi."], ["Pendant la cuisson, la maison sentait très bon.","Pişerken ev çok güzel kokuyordu."], ["Toute la famille s'est assise autour de la table.","Bütün aile masanın etrafına oturdu."], ["Tout le monde a trouvé le plat délicieux.","Herkes yemeği çok lezzetli buldu."], ["Raphael a noté la recette dans un cahier.","Raphael tarifi bir deftere yazdı."], ["Depuis un mois, Nina apprend le piano.","Bir aydır Nina piyanoyu öğreniyor."], ["Au début, ce n'était pas facile du tout.","Başta hiç kolay değildi."], ["Elle s'entraînait un peu chaque jour.","Her gün biraz pratik yapıyordu."], ["Son professeur lui donnait des conseils simples.","Öğretmeni ona basit tavsiyeler veriyordu."], ["Un jour, Nina a réussi un exercice difficile.","Bir gün Nina zor bir alıştırmayı başardı."], ["Elle était très fière de ce progrès.","Bu ilerlemeden çok gurur duyuyordu."], ["Ses amis lui ont demandé de montrer ce qu'elle sait faire.","Arkadaşları ne yapabildiğini göstermesini istedi."], ["Nina a souri, mais elle était un peu timide.","Nina gülümsedi ama biraz utangaçtı."], ["Finalement, tout le monde a applaudi.","Sonunda herkes alkışladı."], ["Nina sait maintenant que la patience donne des résultats.","Nina artık sabrın sonuç verdiğini biliyor."], ["Depuis un mois, Arda apprend la guitare.","Bir aydır Arda gitarı öğreniyor."], ["Au début, ce n'était pas facile du tout.","Başta hiç kolay değildi."], ["Il s'entraînait un peu chaque jour.","Her gün biraz pratik yapıyordu."], ["Son professeur lui donnait des conseils simples.","Öğretmeni ona basit tavsiyeler veriyordu."], ["Un jour, Arda a réussi un exercice difficile.","Bir gün Arda zor bir alıştırmayı başardı."], ["Il était très fier de ce progrès.","Bu ilerlemeden çok gurur duyuyordu."], ["Ses amis lui ont demandé de montrer ce qu'il sait faire.","Arkadaşları ne yapabildiğini göstermesini istedi."], ["Arda a souri, mais il était un peu timide.","Arda gülümsedi ama biraz utangaçtı."], ["Finalement, tout le monde a applaudi.","Sonunda herkes alkışladı."], ["Arda sait maintenant que la patience donne des résultats.","Arda artık sabrın sonuç verdiğini biliyor."], ["Depuis un mois, Zoé apprend la natation.","Bir aydır Zoé yüzmeyi öğreniyor."], ["Au début, ce n'était pas facile du tout.","Başta hiç kolay değildi."], ["Elle s'entraînait un peu chaque jour.","Her gün biraz pratik yapıyordu."], ["Son entraîneur lui donnait des conseils simples.","Antrenörü ona basit tavsiyeler veriyordu."], ["Un jour, Zoé a réussi un exercice difficile.","Bir gün Zoé zor bir alıştırmayı başardı."], ["Elle était très fière de ce progrès.","Bu ilerlemeden çok gurur duyuyordu."], ["Ses amis lui ont demandé de montrer ce qu'elle sait faire.","Arkadaşları ne yapabildiğini göstermesini istedi."], ["Zoé a souri, mais elle était un peu timide.","Zoé gülümsedi ama biraz utangaçtı."], ["Finalement, tout le monde a applaudi.","Sonunda herkes alkışladı."], ["Zoé sait maintenant que la patience donne des résultats.","Zoé artık sabrın sonuç verdiğini biliyor."], ["Depuis un mois, Kaan apprend le dessin.","Bir aydır Kaan resmi öğreniyor."], ["Au début, ce n'était pas facile du tout.","Başta hiç kolay değildi."], ["Il s'entraînait un peu chaque jour.","Her gün biraz pratik yapıyordu."], ["Son professeur lui donnait des conseils simples.","Öğretmeni ona basit tavsiyeler veriyordu."], ["Un jour, Kaan a réussi un exercice difficile.","Bir gün Kaan zor bir alıştırmayı başardı."], ["Il était très fier de ce progrès.","Bu ilerlemeden çok gurur duyuyordu."], ["Ses amis lui ont demandé de montrer ce qu'il sait faire.","Arkadaşları ne yapabildiğini göstermesini istedi."], ["Kaan a souri, mais il était un peu timide.","Kaan gülümsedi ama biraz utangaçtı."], ["Finalement, tout le monde a applaudi.","Sonunda herkes alkışladı."], ["Kaan sait maintenant que la patience donne des résultats.","Kaan artık sabrın sonuç verdiğini biliyor."]],
+3:[["En rangeant le grenier, Nora trouve une vieille lettre sans adresse.", "Tavan arasını toplarken Nora adresi olmayan eski bir mektup buluyor."], ["La lettre parle d'un jardin secret derrière la vieille école.", "Mektup eski okulun arkasındaki gizli bir bahçeden bahsediyor."], ["Le lendemain, elle décide d'y aller avec son frère.", "Ertesi gün kardeşiyle oraya gitmeye karar veriyor."], ["Ils traversent la cour sans faire de bruit.", "Avluyu hiç ses çıkarmadan geçiyorlar."], ["Derrière le mur, ils découvrent une porte en bois couverte de lierre.", "Duvarın arkasında sarmaşıkla kaplı ahşap bir kapı keşfediyorlar."], ["Nora pousse la porte, mais elle reste fermée.", "Nora kapıyı itiyor ama kapı kapalı kalıyor."], ["Son frère remarque une petite clé cachée sous une pierre.", "Kardeşi bir taşın altında saklı küçük bir anahtar fark ediyor."], ["Quand la porte s'ouvre, une odeur de fleurs remplit l'air.", "Kapı açılınca havayı çiçek kokusu dolduruyor."], ["Au milieu du jardin, un vieux pommier porte encore des fruits.", "Bahçenin ortasında yaşlı bir elma ağacı hâlâ meyve veriyor."], ["Ils promettent de revenir chaque semaine pour s'occuper du jardin.", "Bahçeyle ilgilenmek için her hafta geri gelmeye söz veriyorlar."], ["Marie a toujours rêvé de visiter Istanbul au printemps.", "Marie her zaman ilkbaharda İstanbul'u ziyaret etmeyi hayal etmişti."], ["Elle réserve un petit hôtel près du Bosphore.", "Boğaz'ın yakınında küçük bir otel ayırtıyor."], ["Le premier matin, elle prend un ferry avec les habitants.", "İlk sabah halkla birlikte bir vapura biniyor."], ["Elle écoute les mouettes et boit un thé chaud.", "Martıları dinliyor ve sıcak bir çay içiyor."], ["Dans un marché, un vendeur lui apprend quelques mots turcs.", "Bir pazarda bir satıcı ona birkaç Türkçe kelime öğretiyor."], ["Elle répète les mots et tout le monde sourit.", "Kelimeleri tekrar ediyor ve herkes gülümsüyor."], ["L'après-midi, elle se perd dans les petites rues.", "Öğleden sonra küçük sokaklarda kayboluyor."], ["Une vieille dame lui montre le chemin avec gentillesse.", "Yaşlı bir kadın ona nazikçe yolu gösteriyor."], ["Le soir, Marie écrit son voyage dans un cahier bleu.", "Akşam Marie yolculuğunu mavi bir deftere yazıyor."], ["Elle se promet de revenir avec sa famille l'année prochaine.", "Gelecek yıl ailesiyle geri gelmeye söz veriyor."], ["Lorsque le vieux chef de gare prit sa retraite, tout le village vint le saluer.","Eski gar şefi emekli olduğunda bütün köy onu selamlamaya geldi."], ["Pendant quarante ans, il avait accueilli les voyageurs par tous les temps.","Kırk yıl boyunca her havada yolcuları karşılamıştı."], ["Il connaissait par cœur les horaires et les histoires de chacun.","Saatleri ve herkesin hikayesini ezbere biliyordu."], ["Le dernier soir, il rangea lentement ses clés dans un tiroir.","Son akşam anahtarlarını yavaşça bir çekmeceye koydu."], ["Soudain, il aperçut une valise oubliée sous un banc.","Birden bir bankın altında unutulmuş bir valiz fark etti."], ["À l'intérieur se trouvaient des lettres jamais envoyées.","İçinde hiç gönderilmemiş mektuplar vardı."], ["Il décida de retrouver leurs destinataires avant de partir.","Ayrılmadan önce alıcılarını bulmaya karar verdi."], ["Cette recherche le mena de maison en maison pendant plusieurs semaines.","Bu arayış onu haftalarca ev ev dolaştırdı."], ["Chaque lettre réveilla un souvenir que l'on croyait perdu.","Her mektup kaybolduğu sanılan bir anıyı uyandırdı."], ["Finalement, son départ devint le plus beau voyage de sa vie.","Sonunda ayrılışı hayatının en güzel yolculuğuna dönüştü."], ["Avant de traverser l'Anatolie, Kerem acheta un carnet en cuir.","Anadolu'yu geçmeden önce Kerem deri bir defter aldı."], ["Il voulait y noter les mots qu'il entendrait dans chaque ville.","Her şehirde duyacağı kelimeleri oraya yazmak istiyordu."], ["À Konya, un vieil artisan lui raconta l'histoire de son atelier.","Konya'da yaşlı bir zanaatkâr ona atölyesinin hikayesini anlattı."], ["En Cappadoce, il se leva avant l'aube pour voir les montgolfières.","Kapadokya'da sıcak hava balonlarını görmek için şafaktan önce kalktı."], ["Chaque page se remplissait de dessins, de recettes et de prénoms.","Her sayfa çizimler, tarifler ve isimlerle doluyordu."], ["Un soir, il perdit le carnet dans un petit café de montagne.","Bir akşam defteri dağdaki küçük bir kafede kaybetti."], ["Le lendemain, le patron le lui rapporta sans l'avoir ouvert.","Ertesi gün sahibi defteri açmadan ona geri getirdi."], ["Kerem comprit que le voyage valait surtout par les rencontres.","Kerem yolculuğun asıl değerinin karşılaşmalar olduğunu anladı."], ["De retour chez lui, il lut le carnet à ses enfants.","Eve dönünce defteri çocuklarına okudu."], ["Depuis ce jour, le carnet reste ouvert sur la table du salon.","O günden beri defter salonun masasında açık duruyor."],["Lorsque Nora revint dans son village après dix ans, rien ne semblait avoir changé.","Nora on yıl sonra köyüne döndüğünde hiçbir şey değişmemiş gibi görünüyordu."], ["Pourtant, en regardant de plus près, elle remarqua que la vieille boulangerie avait disparu.","Oysa daha dikkatli bakınca eski fırının yok olduğunu fark etti."], ["Bien que le temps ait passé, les souvenirs revenaient un à un.","Zaman geçmiş olmasına rağmen anılar birer birer geri geliyordu."], ["Elle se souvenait des étés où elle courait pieds nus dans les champs.","tarlalarda yalınayak koştuğu yazları hatırlıyordu."], ["Soudain, sa voisine d'enfance l'appela par son prénom.","Birden çocukluk komşusu ona adıyla seslendi."], ["Ils parlèrent longtemps, comme si aucune année ne les avait séparés.","Sanki hiçbir yıl onları ayırmamış gibi uzun uzun konuştular."], ["Avant de repartir, Nora promit de revenir plus souvent.","Ayrılmadan önce Nora daha sık geleceğine söz verdi."], ["Sur le chemin du retour, elle comprit que certains lieux nous gardent en eux.","Dönüş yolunda bazı yerlerin bizi içinde sakladığını anladı."], ["Le soir même, elle écrivit tout dans un cahier.","Aynı akşam her şeyi bir deftere yazdı."], ["Depuis ce jour, le village n'est plus seulement un souvenir pour elle.","O günden beri köy onun için artık sadece bir anı değil."], ["Lorsque Karim revint dans la rue de son enfance après dix ans, rien ne semblait avoir changé.","Karim on yıl sonra çocukluğunun sokağına döndüğünde hiçbir şey değişmemiş gibi görünüyordu."], ["Pourtant, en regardant de plus près, il remarqua que les arbres avaient beaucoup grandi.","Oysa daha dikkatli bakınca ağaçların çok büyüdüğünü fark etti."], ["Bien que le temps ait passé, les souvenirs revenaient un à un.","Zaman geçmiş olmasına rağmen anılar birer birer geri geliyordu."], ["Il se souvenait des étés où il jouait au ballon jusqu'à la nuit.","geceye kadar top oynadığı yazları hatırlıyordu."], ["Soudain, son ancien instituteur l'appela par son prénom.","Birden eski öğretmeni ona adıyla seslendi."], ["Ils parlèrent longtemps, comme si aucune année ne les avait séparés.","Sanki hiçbir yıl onları ayırmamış gibi uzun uzun konuştular."], ["Avant de repartir, Karim promit de revenir plus souvent.","Ayrılmadan önce Karim daha sık geleceğine söz verdi."], ["Sur le chemin du retour, il comprit que certains lieux nous gardent en eux.","Dönüş yolunda bazı yerlerin bizi içinde sakladığını anladı."], ["Le soir même, il écrivit tout dans un cahier.","Aynı akşam her şeyi bir deftere yazdı."], ["Depuis ce jour, cette rue n'est plus seulement un souvenir pour lui.","O günden beri bu sokak onun için artık sadece bir anı değil."], ["Lorsque Sofia revint dans la maison près de la mer après dix ans, rien ne semblait avoir changé.","Sofia on yıl sonra deniz kenarındaki eve döndüğünde hiçbir şey değişmemiş gibi görünüyordu."], ["Pourtant, en regardant de plus près, elle remarqua que la porte était peinte en bleu.","Oysa daha dikkatli bakınca kapının maviye boyandığını fark etti."], ["Bien que le temps ait passé, les souvenirs revenaient un à un.","Zaman geçmiş olmasına rağmen anılar birer birer geri geliyordu."], ["Elle se souvenait des étés où elle cherchait des coquillages sur la plage.","plajda deniz kabuğu aradığı yazları hatırlıyordu."], ["Soudain, le pêcheur du port l'appela par son prénom.","Birden limandaki balıkçı ona adıyla seslendi."], ["Ils parlèrent longtemps, comme si aucune année ne les avait séparés.","Sanki hiçbir yıl onları ayırmamış gibi uzun uzun konuştular."], ["Avant de repartir, Sofia promit de revenir plus souvent.","Ayrılmadan önce Sofia daha sık geleceğine söz verdi."], ["Sur le chemin du retour, elle comprit que certains lieux nous gardent en eux.","Dönüş yolunda bazı yerlerin bizi içinde sakladığını anladı."], ["Le soir même, elle écrivit tout dans un cahier.","Aynı akşam her şeyi bir deftere yazdı."], ["Depuis ce jour, cette maison n'est plus seulement un souvenir pour elle.","O günden beri bu ev onun için artık sadece bir anı değil."], ["Lorsque Yılmaz revint dans son village de montagne après dix ans, rien ne semblait avoir changé.","Yılmaz on yıl sonra dağ köyüne döndüğünde hiçbir şey değişmemiş gibi görünüyordu."], ["Pourtant, en regardant de plus près, il remarqua que une nouvelle fontaine coulait sur la place.","Oysa daha dikkatli bakınca meydanda yeni bir çeşmenin aktığını fark etti."], ["Bien que le temps ait passé, les souvenirs revenaient un à un.","Zaman geçmiş olmasına rağmen anılar birer birer geri geliyordu."], ["Il se souvenait des étés où il gardait les moutons avec son grand-père.","büyükbabasıyla koyun güttüğü yazları hatırlıyordu."], ["Soudain, sa tante l'appela par son prénom.","Birden halası ona adıyla seslendi."], ["Ils parlèrent longtemps, comme si aucune année ne les avait séparés.","Sanki hiçbir yıl onları ayırmamış gibi uzun uzun konuştular."], ["Avant de repartir, Yılmaz promit de revenir plus souvent.","Ayrılmadan önce Yılmaz daha sık geleceğine söz verdi."], ["Sur le chemin du retour, il comprit que certains lieux nous gardent en eux.","Dönüş yolunda bazı yerlerin bizi içinde sakladığını anladı."], ["Le soir même, il écrivit tout dans un cahier.","Aynı akşam her şeyi bir deftere yazdı."], ["Depuis ce jour, le village n'est plus seulement un souvenir pour lui.","O günden beri köy onun için artık sadece bir anı değil."], ["Dans une petite rue de Gaziantep, Hasan tient un atelier depuis plus de trente ans.","Gaziantep'te küçük bir sokakta Hasan otuz yıldan uzun süredir bir atölye işletiyor."], ["Chaque matin, avant même que la ville ne se réveille, il ouvre sa porte en bois.","Her sabah, şehir uyanmadan önce ahşap kapısını açıyor."], ["Ceux qui entrent chez lui cherchent rarement seulement un objet en cuivre.","Onun dükkanına girenler nadiren sadece bakır bir eşya arar."], ["Ils viennent aussi pour les histoires que Hasan raconte en travaillant.","Çalışırken anlattığı hikayeler için de gelirler."], ["Bien que les grandes boutiques attirent de plus en plus de monde, ses clients lui restent fidèles.","Büyük mağazalar giderek daha çok insan çekse de müşterileri ona sadık kalıyor."], ["Un jour, un jeune apprenti lui demanda quel était son secret.","Bir gün genç bir çırak ona sırrının ne olduğunu sordu."], ["« Il faut aimer ce que l'on fait, même les jours difficiles », répondit Hasan.","“Zor günlerde bile yaptığın işi sevmek gerekir” diye cevap verdi Hasan."], ["Depuis, l'apprenti revient chaque semaine pour apprendre à ses côtés.","O günden beri çırak her hafta onun yanında öğrenmek için geliyor."], ["Peut-être qu'un jour, ce sera lui qui ouvrira la porte en bois.","Belki bir gün ahşap kapıyı açan o olacak."], ["En attendant, l'atelier continue de faire battre le cœur de la rue.","O zamana kadar atölye sokağın kalbini attırmaya devam ediyor."], ["Dans une petite rue de Lyon, Claire tient un atelier depuis plus de trente ans.","Lyon'da küçük bir sokakta Claire otuz yıldan uzun süredir bir atölye işletiyor."], ["Chaque matin, avant même que la ville ne se réveille, elle ouvre sa porte en bois.","Her sabah, şehir uyanmadan önce ahşap kapısını açıyor."], ["Ceux qui entrent chez elle cherchent rarement seulement un livre relié.","Onun dükkanına girenler nadiren sadece ciltli bir kitap arar."], ["Ils viennent aussi pour les histoires que Claire raconte en travaillant.","Çalışırken anlattığı hikayeler için de gelirler."], ["Bien que les grandes boutiques attirent de plus en plus de monde, ses clients lui restent fidèles.","Büyük mağazalar giderek daha çok insan çekse de müşterileri ona sadık kalıyor."], ["Un jour, un jeune apprenti lui demanda quel était son secret.","Bir gün genç bir çırak ona sırrının ne olduğunu sordu."], ["« Il faut aimer ce que l'on fait, même les jours difficiles », répondit Claire.","“Zor günlerde bile yaptığın işi sevmek gerekir” diye cevap verdi Claire."], ["Depuis, l'apprenti revient chaque semaine pour apprendre à ses côtés.","O günden beri çırak her hafta onun yanında öğrenmek için geliyor."], ["Peut-être qu'un jour, ce sera lui qui ouvrira la porte en bois.","Belki bir gün ahşap kapıyı açan o olacak."], ["En attendant, l'atelier continue de faire battre le cœur de la rue.","O zamana kadar atölye sokağın kalbini attırmaya devam ediyor."], ["Dans une petite rue de Konya, İbrahim tient un atelier depuis plus de trente ans.","Konya'da küçük bir sokakta İbrahim otuz yıldan uzun süredir bir atölye işletiyor."], ["Chaque matin, avant même que la ville ne se réveille, il ouvre sa porte en bois.","Her sabah, şehir uyanmadan önce ahşap kapısını açıyor."], ["Ceux qui entrent chez lui cherchent rarement seulement une pierre taillée.","Onun dükkanına girenler nadiren sadece yontulmuş bir taş arar."], ["Ils viennent aussi pour les histoires que İbrahim raconte en travaillant.","Çalışırken anlattığı hikayeler için de gelirler."], ["Bien que les grandes boutiques attirent de plus en plus de monde, ses clients lui restent fidèles.","Büyük mağazalar giderek daha çok insan çekse de müşterileri ona sadık kalıyor."], ["Un jour, un jeune apprenti lui demanda quel était son secret.","Bir gün genç bir çırak ona sırrının ne olduğunu sordu."], ["« Il faut aimer ce que l'on fait, même les jours difficiles », répondit İbrahim.","“Zor günlerde bile yaptığın işi sevmek gerekir” diye cevap verdi İbrahim."], ["Depuis, l'apprenti revient chaque semaine pour apprendre à ses côtés.","O günden beri çırak her hafta onun yanında öğrenmek için geliyor."], ["Peut-être qu'un jour, ce sera lui qui ouvrira la porte en bois.","Belki bir gün ahşap kapıyı açan o olacak."], ["En attendant, l'atelier continue de faire battre le cœur de la rue.","O zamana kadar atölye sokağın kalbini attırmaya devam ediyor."], ["Dans une petite rue de Marseille, Anaïs tient un atelier depuis plus de trente ans.","Marsilya'da küçük bir sokakta Anaïs otuz yıldan uzun süredir bir atölye işletiyor."], ["Chaque matin, avant même que la ville ne se réveille, elle ouvre sa porte en bois.","Her sabah, şehir uyanmadan önce ahşap kapısını açıyor."], ["Ceux qui entrent chez elle cherchent rarement seulement un vase en terre.","Onun dükkanına girenler nadiren sadece toprak bir vazo arar."], ["Ils viennent aussi pour les histoires que Anaïs raconte en travaillant.","Çalışırken anlattığı hikayeler için de gelirler."], ["Bien que les grandes boutiques attirent de plus en plus de monde, ses clients lui restent fidèles.","Büyük mağazalar giderek daha çok insan çekse de müşterileri ona sadık kalıyor."], ["Un jour, un jeune apprenti lui demanda quel était son secret.","Bir gün genç bir çırak ona sırrının ne olduğunu sordu."], ["« Il faut aimer ce que l'on fait, même les jours difficiles », répondit Anaïs.","“Zor günlerde bile yaptığın işi sevmek gerekir” diye cevap verdi Anaïs."], ["Depuis, l'apprenti revient chaque semaine pour apprendre à ses côtés.","O günden beri çırak her hafta onun yanında öğrenmek için geliyor."], ["Peut-être qu'un jour, ce sera lui qui ouvrira la porte en bois.","Belki bir gün ahşap kapıyı açan o olacak."], ["En attendant, l'atelier continue de faire battre le cœur de la rue.","O zamana kadar atölye sokağın kalbini attırmaya devam ediyor."], ["Le train de nuit quitta Ankara alors que la plupart des voyageurs dormaient déjà.","Gece treni Ankara'dan ayrıldığında yolcuların çoğu çoktan uyuyordu."], ["Deniz, il, regardait les lumières défiler derrière la vitre.","Deniz ise camın arkasından geçen ışıkları izliyordu."], ["En face de lui, une vieille dame lisait un livre aux pages jaunies.","Karşısında yaşlı bir kadın sayfaları sararmış bir kitap okuyordu."], ["Lorsque le contrôleur passa, ils échangèrent un sourire fatigué.","Biletçi geçtiğinde yorgun bir gülümseme paylaştılar."], ["« Vous allez loin ? » demanda une vieille dame.","“Uzağa mı gidiyorsunuz?” diye sordu yaşlı bir kadın."], ["Deniz hésita, puis raconta pourquoi il voyageait pour un nouveau travail.","Deniz tereddüt etti, sonra neden yeni bir iş için yolculuk ettiğini anlattı."], ["Ils parlèrent jusqu'à ce que le ciel commence à s'éclaircir.","Gökyüzü aydınlanmaya başlayana kadar konuştular."], ["À l'arrivée, ils se dirent au revoir sans échanger leurs noms.","Varışta isimlerini bile söylemeden vedalaştılar."], ["Pourtant, Deniz pensa souvent à cette conversation les semaines suivantes.","Oysa Deniz sonraki haftalarda bu konuşmayı sık sık düşündü."], ["Certaines rencontres, même brèves, changent la façon dont on voit le chemin.","Bazı karşılaşmalar, kısa bile olsa, yolu görme biçimimizi değiştirir."], ["Le train de nuit quitta Paris alors que la plupart des voyageurs dormaient déjà.","Gece treni Paris'ten ayrıldığında yolcuların çoğu çoktan uyuyordu."], ["Paul, il, regardait les lumières défiler derrière la vitre.","Paul ise camın arkasından geçen ışıkları izliyordu."], ["En face de lui, un musicien lisait un livre aux pages jaunies.","Karşısında bir müzisyen sayfaları sararmış bir kitap okuyordu."], ["Lorsque le contrôleur passa, ils échangèrent un sourire fatigué.","Biletçi geçtiğinde yorgun bir gülümseme paylaştılar."], ["« Vous allez loin ? » demanda un musicien.","“Uzağa mı gidiyorsunuz?” diye sordu bir müzisyen."], ["Paul hésita, puis raconta pourquoi il voyageait pour retrouver sa famille.","Paul tereddüt etti, sonra neden ailesine kavuşmak için yolculuk ettiğini anlattı."], ["Ils parlèrent jusqu'à ce que le ciel commence à s'éclaircir.","Gökyüzü aydınlanmaya başlayana kadar konuştular."], ["À l'arrivée, ils se dirent au revoir sans échanger leurs noms.","Varışta isimlerini bile söylemeden vedalaştılar."], ["Pourtant, Paul pensa souvent à cette conversation les semaines suivantes.","Oysa Paul sonraki haftalarda bu konuşmayı sık sık düşündü."], ["Certaines rencontres, même brèves, changent la façon dont on voit le chemin.","Bazı karşılaşmalar, kısa bile olsa, yolu görme biçimimizi değiştirir."], ["Le train de nuit quitta Izmir alors que la plupart des voyageurs dormaient déjà.","Gece treni İzmir'den ayrıldığında yolcuların çoğu çoktan uyuyordu."], ["Elif, elle, regardait les lumières défiler derrière la vitre.","Elif ise camın arkasından geçen ışıkları izliyordu."], ["En face de elle, un étudiant lisait un livre aux pages jaunies.","Karşısında bir öğrenci sayfaları sararmış bir kitap okuyordu."], ["Lorsque le contrôleur passa, ils échangèrent un sourire fatigué.","Biletçi geçtiğinde yorgun bir gülümseme paylaştılar."], ["« Vous allez loin ? » demanda un étudiant.","“Uzağa mı gidiyorsunuz?” diye sordu bir öğrenci."], ["Elif hésita, puis raconta pourquoi elle voyageait pour un examen important.","Elif tereddüt etti, sonra neden önemli bir sınav için yolculuk ettiğini anlattı."], ["Ils parlèrent jusqu'à ce que le ciel commence à s'éclaircir.","Gökyüzü aydınlanmaya başlayana kadar konuştular."], ["À l'arrivée, ils se dirent au revoir sans échanger leurs noms.","Varışta isimlerini bile söylemeden vedalaştılar."], ["Pourtant, Elif pensa souvent à cette conversation les semaines suivantes.","Oysa Elif sonraki haftalarda bu konuşmayı sık sık düşündü."], ["Certaines rencontres, même brèves, changent la façon dont on voit le chemin.","Bazı karşılaşmalar, kısa bile olsa, yolu görme biçimimizi değiştirir."], ["Le train de nuit quitta Lille alors que la plupart des voyageurs dormaient déjà.","Gece treni Lille'den ayrıldığında yolcuların çoğu çoktan uyuyordu."], ["Hugo, il, regardait les lumières défiler derrière la vitre.","Hugo ise camın arkasından geçen ışıkları izliyordu."], ["En face de lui, une photographe lisait un livre aux pages jaunies.","Karşısında bir fotoğrafçı sayfaları sararmış bir kitap okuyordu."], ["Lorsque le contrôleur passa, ils échangèrent un sourire fatigué.","Biletçi geçtiğinde yorgun bir gülümseme paylaştılar."], ["« Vous allez loin ? » demanda une photographe.","“Uzağa mı gidiyorsunuz?” diye sordu bir fotoğrafçı."], ["Hugo hésita, puis raconta pourquoi il voyageait pour photographier la mer.","Hugo tereddüt etti, sonra neden denizi fotoğraflamak için yolculuk ettiğini anlattı."], ["Ils parlèrent jusqu'à ce que le ciel commence à s'éclaircir.","Gökyüzü aydınlanmaya başlayana kadar konuştular."], ["À l'arrivée, ils se dirent au revoir sans échanger leurs noms.","Varışta isimlerini bile söylemeden vedalaştılar."], ["Pourtant, Hugo pensa souvent à cette conversation les semaines suivantes.","Oysa Hugo sonraki haftalarda bu konuşmayı sık sık düşündü."], ["Certaines rencontres, même brèves, changent la façon dont on voit le chemin.","Bazı karşılaşmalar, kısa bile olsa, yolu görme biçimimizi değiştirir."], ["Quand Marie commença à apprendre le turc, chaque mot lui semblait une petite montagne.","Marie Türkçe öğrenmeye başladığında her kelime ona küçük bir dağ gibi görünüyordu."], ["Au début, elle avait peur de faire des fautes devant les autres.","Başta başkalarının önünde hata yapmaktan korkuyordu."], ["Pourtant, plus elle osait parler, plus les gens l'encourageaient.","Oysa konuşmaya cesaret ettikçe insanlar onu daha çok teşvik ediyordu."], ["Un jour, au marché, elle réussit à demander des olives sans hésiter.","Bir gün pazarda tereddüt etmeden zeytin istemeyi başardı."], ["Le marchand sourit et lui répondit lentement, mot après mot.","Satıcı gülümsedi ve ona yavaşça, kelime kelime cevap verdi."], ["Ce petit échange donna à Marie plus de confiance que des mois d'exercices.","Bu küçük konuşma Marie'ye aylardır yaptığı alıştırmalardan daha çok güven verdi."], ["Depuis, elle note chaque nouveau mot dans un carnet bleu.","O günden beri her yeni kelimeyi mavi bir deftere yazıyor."], ["Bien que la grammaire reste parfois difficile, elle ne renonce plus.","Dil bilgisi bazen zor kalsa da artık vazgeçmiyor."], ["Pour elle, apprendre une langue, c'est apprendre à voir le monde autrement.","Onun için bir dil öğrenmek, dünyayı başka türlü görmeyi öğrenmektir."], ["Et chaque conversation devient un petit pont entre deux cultures.","Ve her konuşma iki kültür arasında küçük bir köprüye dönüşüyor."], ["Quand Ömer commença à apprendre le français, chaque mot lui semblait une petite montagne.","Ömer Fransızca öğrenmeye başladığında her kelime ona küçük bir dağ gibi görünüyordu."], ["Au début, il avait peur de faire des fautes devant les autres.","Başta başkalarının önünde hata yapmaktan korkuyordu."], ["Pourtant, plus il osait parler, plus les gens l'encourageaient.","Oysa konuşmaya cesaret ettikçe insanlar onu daha çok teşvik ediyordu."], ["Un jour, au marché, il réussit à demander du fromage sans hésiter.","Bir gün pazarda tereddüt etmeden peynir istemeyi başardı."], ["Le marchand sourit et lui répondit lentement, mot après mot.","Satıcı gülümsedi ve ona yavaşça, kelime kelime cevap verdi."], ["Ce petit échange donna à Ömer plus de confiance que des mois d'exercices.","Bu küçük konuşma Ömer'e aylardır yaptığı alıştırmalardan daha çok güven verdi."], ["Depuis, il note chaque nouveau mot dans un carnet bleu.","O günden beri her yeni kelimeyi mavi bir deftere yazıyor."], ["Bien que la grammaire reste parfois difficile, il ne renonce plus.","Dil bilgisi bazen zor kalsa da artık vazgeçmiyor."], ["Pour lui, apprendre une langue, c'est apprendre à voir le monde autrement.","Onun için bir dil öğrenmek, dünyayı başka türlü görmeyi öğrenmektir."], ["Et chaque conversation devient un petit pont entre deux cultures.","Ve her konuşma iki kültür arasında küçük bir köprüye dönüşüyor."], ["Quand Julie commença à apprendre le turc, chaque mot lui semblait une petite montagne.","Julie Türkçe öğrenmeye başladığında her kelime ona küçük bir dağ gibi görünüyordu."], ["Au début, elle avait peur de faire des fautes devant les autres.","Başta başkalarının önünde hata yapmaktan korkuyordu."], ["Pourtant, plus elle osait parler, plus les gens l'encourageaient.","Oysa konuşmaya cesaret ettikçe insanlar onu daha çok teşvik ediyordu."], ["Un jour, au marché, elle réussit à demander des cerises sans hésiter.","Bir gün pazarda tereddüt etmeden kiraz istemeyi başardı."], ["Le marchand sourit et lui répondit lentement, mot après mot.","Satıcı gülümsedi ve ona yavaşça, kelime kelime cevap verdi."], ["Ce petit échange donna à Julie plus de confiance que des mois d'exercices.","Bu küçük konuşma Julie'ye aylardır yaptığı alıştırmalardan daha çok güven verdi."], ["Depuis, elle note chaque nouveau mot dans un carnet bleu.","O günden beri her yeni kelimeyi mavi bir deftere yazıyor."], ["Bien que la grammaire reste parfois difficile, elle ne renonce plus.","Dil bilgisi bazen zor kalsa da artık vazgeçmiyor."], ["Pour elle, apprendre une langue, c'est apprendre à voir le monde autrement.","Onun için bir dil öğrenmek, dünyayı başka türlü görmeyi öğrenmektir."], ["Et chaque conversation devient un petit pont entre deux cultures.","Ve her konuşma iki kültür arasında küçük bir köprüye dönüşüyor."], ["Quand Serkan commença à apprendre le français, chaque mot lui semblait une petite montagne.","Serkan Fransızca öğrenmeye başladığında her kelime ona küçük bir dağ gibi görünüyordu."], ["Au début, il avait peur de faire des fautes devant les autres.","Başta başkalarının önünde hata yapmaktan korkuyordu."], ["Pourtant, plus il osait parler, plus les gens l'encourageaient.","Oysa konuşmaya cesaret ettikçe insanlar onu daha çok teşvik ediyordu."], ["Un jour, au marché, il réussit à demander des croissants sans hésiter.","Bir gün pazarda tereddüt etmeden kruvasan istemeyi başardı."], ["Le marchand sourit et lui répondit lentement, mot après mot.","Satıcı gülümsedi ve ona yavaşça, kelime kelime cevap verdi."], ["Ce petit échange donna à Serkan plus de confiance que des mois d'exercices.","Bu küçük konuşma Serkan'a aylardır yaptığı alıştırmalardan daha çok güven verdi."], ["Depuis, il note chaque nouveau mot dans un carnet bleu.","O günden beri her yeni kelimeyi mavi bir deftere yazıyor."], ["Bien que la grammaire reste parfois difficile, il ne renonce plus.","Dil bilgisi bazen zor kalsa da artık vazgeçmiyor."], ["Pour lui, apprendre une langue, c'est apprendre à voir le monde autrement.","Onun için bir dil öğrenmek, dünyayı başka türlü görmeyi öğrenmektir."], ["Et chaque conversation devient un petit pont entre deux cultures.","Ve her konuşma iki kültür arasında küçük bir köprüye dönüşüyor."]],
 };
-const STORY_TITLES={"1": [["Le petit chat", "Küçük kedi"], ["Ali va à l'école", "Ali okula gidiyor"]], "2": [["Au marché", "Pazarda"], ["Le train de Deniz", "Deniz'in treni"]], "3": [["La lettre perdue", "Kayıp mektup"], ["Le voyage de Marie", "Marie'nin yolculuğu"]]};
+const STORY_TITLES={"1":[["Le petit chat","Küçük kedi"],["Ali va à l'école","Ali okula gidiyor"],["Milo le petit chien","Küçük köpek Milo"],["À la plage","Plajda"],["Elif et le chat","Elif ve kedi"],["Noah et le chien","Noah ve köpek"],["Zeynep et le lapin","Zeynep ve tavşan"],["Lucas et la tortue","Lucas ve kaplumbağa"],["Mia au marché","Mia pazarda"],["Deniz au marché","Deniz pazarda"],["Emma au marché","Emma pazarda"],["Kerem au marché","Kerem pazarda"],["Selin à l'école","Selin okulda"],["Hugo à l'école","Hugo okulda"],["Lina à l'école","Lina okulda"],["Yusuf à l'école","Yusuf okulda"],["Chloé et le printemps","Chloé ve ilkbahar"],["Mert et l'été","Mert ve yaz"],["Léa et l'automne","Léa ve sonbahar"],["Emre et l'hiver","Emre ve kış"]],"2":[["Au marché","Pazarda"],["Le train de Deniz","Deniz'in treni"],["Le vélo rouge","Kırmızı bisiklet"],["Une journée à Lyon","Lyon'da bir gün"],["Le parapluie bleu perdu","Kayıp mavi şemsiye"],["La casquette rouge perdue","Kayıp kırmızı şapka"],["Le carnet vert perdu","Kayıp yeşil defter"],["La montre dorée perdue","Kayıp altın saat"],["Camille à Istanbul","Camille İstanbul'da"],["Baran à Paris","Baran Paris'te"],["Jules à Izmir","Jules İzmir'de"],["Defne à Marseille","Defne Marsilya'da"],["La recette de Ece","Ece'nin tarifi"],["La recette de Théo","Théo'nun tarifi"],["La recette de Melis","Melis'in tarifi"],["La recette de Raphael","Raphael'in tarifi"],["Nina apprend le piano","Nina piyanoyu öğreniyor"],["Arda apprend la guitare","Arda gitarı öğreniyor"],["Zoé apprend la natation","Zoé yüzmeyi öğreniyor"],["Kaan apprend le dessin","Kaan resmi öğreniyor"]],"3":[["La lettre perdue","Kayıp mektup"],["Le voyage de Marie","Marie'nin yolculuğu"],["Le vieux chef de gare","Eski gar şefi"],["Le carnet de voyage","Seyahat defteri"],["Le retour au village","Köye dönüş"],["La rue de son enfance","Çocukluğunun sokağı"],["La maison près de la mer","Deniz kenarındaki ev"],["Le retour à la montagne","Dağa dönüş"],["Le maître du cuivre","Bakır ustası"],["La relieuse de livres","Kitap ciltçisi"],["Le tailleur de pierre","Taş ustası"],["La potière du port","Limanın çömlekçisi"],["Le train de nuit pour Istanbul","İstanbul'a gece treni"],["Le train de nuit pour le sud","Güneye gece treni"],["La voyageuse de minuit","Gece yarısı yolcusu"],["Les lumières du train","Trenin ışıkları"],["Marie apprend le turc","Marie Türkçe öğreniyor"],["Ömer apprend le français","Ömer Fransızca öğreniyor"],["Le carnet bleu de Julie","Julie'nin mavi defteri"],["Le petit pont de Serkan","Serkan'ın küçük köprüsü"]]};
+const LEARN_LETTERS=[["A","a","a"],["B","be","be"],["C","se","ce"],["D","de","de"],["E","ö","e"],["F","ef","fe"],["G","je","ge"],["H","aş","he"],["I","i","ı"],["J","ji","je"],["K","ka","ke"],["L","el","le"],["M","em","me"],["N","en","ne"],["O","o","o"],["P","pe","pe"],["Q","kü","kü"],["R","er","re"],["S","es","se"],["T","te","te"],["U","ü","u"],["V","ve","ve"],["W","dublö ve","dublü ve"],["X","iks","iks"],["Y","i grek","ye"],["Z","zed","ze"],["Ç","se sediy","çe"],["Ğ","yumuşak ge","yumuşak ge"],["İ","i","i"],["Ö","ö","ö"],["Ş","şe","şe"],["Ü","ü","ü"]];
+
+/* ===== Sayı kütüphanesi / Bibliothèque des nombres v49 =====
+   0-100 tek tek, sonra 200, 300 ... 1000. Kelimeler otomatik üretilir. */
+function frNumWord(n){
+  const u=["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize","dix-sept","dix-huit","dix-neuf"];
+  const t={20:"vingt",30:"trente",40:"quarante",50:"cinquante",60:"soixante"};
+  if(n<20)return u[n];
+  if(n<70){const base=Math.floor(n/10)*10,r=n-base;return r===0?t[base]:r===1?t[base]+" et un":t[base]+"-"+u[r];}
+  if(n<80){const r=n-60;return r===11?"soixante et onze":"soixante-"+u[r];}
+  if(n<100){const r=n-80;return r===0?"quatre-vingts":"quatre-vingt-"+u[r];}
+  if(n===1000)return "mille";
+  const h=Math.floor(n/100),r=n%100;
+  const head=h===1?"cent":u[h]+" cent"+(r===0?"s":"");
+  return r?head+" "+frNumWord(r):head;
+}
+function trNumWord(n){
+  const u=["sıfır","bir","iki","üç","dört","beş","altı","yedi","sekiz","dokuz"];
+  const t=["","on","yirmi","otuz","kırk","elli","altmış","yetmiş","seksen","doksan"];
+  if(n<10)return u[n];
+  if(n<100)return t[Math.floor(n/10)]+(n%10?" "+u[n%10]:"");
+  if(n===1000)return "bin";
+  const h=Math.floor(n/100),r=n%100;
+  return (h>1?u[h]+" ":"")+"yüz"+(r?" "+trNumWord(r):"");
+}
+function frNumPron(n){
+  const u=["zero","ön","dö","trua","katr","senk","sis","set","üit","nöf","dis","onz","duz","trez","katorz","kenz","sez","dis-set","diz-üit","diz-nöf"];
+  const t={20:"vent",30:"trant",40:"karant",50:"senkant",60:"suasant"};
+  if(n<20)return u[n];
+  if(n<70){const base=Math.floor(n/10)*10,r=n-base;return r===0?t[base]:r===1?t[base]+" e ön":t[base]+"-"+u[r];}
+  if(n<80){const r=n-60;return r===11?"suasant e onz":"suasant-"+u[r];}
+  if(n<100){const r=n-80;return r===0?"katr-ven":"katr-ven-"+u[r];}
+  if(n===1000)return "mil";
+  const h=Math.floor(n/100),r=n%100;
+  const head=h===1?"san":u[h]+" san";
+  return r?head+" "+frNumPron(r):head;
+}
+function trNumPron(n){return trHece(trNumWord(n));}
+const NUMBER_VALUES=[...Array(101).keys(),200,300,400,500,600,700,800,900,1000];
+DATA[5]=NUMBER_VALUES.map(n=>[frNumWord(n),trNumWord(n),frNumPron(n)]);
+EMOJI[5]=NUMBER_VALUES.map(n=>String(n));
+PRON[5]=NUMBER_VALUES.map(n=>trNumPron(n));
 const $=id=>document.getElementById(id);
 let me=localStorage.getItem("pt_id");
 if(!me){me="p"+Math.random().toString(36).slice(2,10)+Date.now().toString(36);localStorage.setItem("pt_id",me);}
 let myName=localStorage.getItem("pt_name")||"",mySurname=localStorage.getItem("pt_surname")||"",myOrigin=localStorage.getItem("pt_origin")||"";
 let myIg=localStorage.getItem("pt_ig")||"",myPhoto=localStorage.getItem("pt_photo")||"";
 let mode="dart",category=2,difficulty="orta",connected=false,curStatus="idle";
-let heartbeat=null,lobbyPoll=null,matchPoll=null,timerInt=null,invitePoll=null,sentInvite=null,match=null,invitesCache={};
+let heartbeat=null,lobbyPoll=null,matchPoll=null,timerInt=null,invitePoll=null,sentInvite=null,match=null,invitesCache={},lastOpponent=null,rematchBusy=false,acceptingInvite=false;
 $("inpName").value=myName;$("inpSurname").value=mySurname;$("inpIg").value=myIg?("@"+myIg):"";
 function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function cleanIg(v){return String(v||"").trim().replace(/^@/,"").replace(/[^A-Za-z0-9._]/g,"").slice(0,30);}
@@ -494,7 +639,9 @@ document.querySelectorAll("#originChips .chip").forEach(b=>b.onclick=()=>{sfx("t
 paintOrigin();
 let serverOffset=0;
 function now(){return Date.now()+serverOffset;}
-function show(id){document.querySelectorAll(".screen").forEach(e=>e.classList.remove("on"));$(id).classList.add("on");}
+let curScreen="scrName";
+function show(id){curScreen=id;document.querySelectorAll(".screen").forEach(e=>e.classList.remove("on"));$(id).classList.add("on");
+  const hb=$("homeBtn");if(hb)hb.classList.toggle("hidden",id==="scrName");}
 let connFails=0;
 function noteOk(){connFails=0;if(!connected)setConn(true);}
 function noteFail(err){connFails++;if(connFails>=6)setConn(false,err);}
@@ -517,7 +664,7 @@ function setConn(ok,err){
   if(ce)ce.textContent=ok?"":("Erreur / Hata: "+(err||"")+" — touche le texte rouge pour réessayer / tekrar denemek için kırmızı yazıya bas");
 }
 
-/* ===== Musique et sons / Müzik ve sesler v41 ===== */
+/* ===== Musique et sons / Müzik ve sesler v49 ===== */
 let AC=null,musicGain=null,sfxGain=null,musicTimer=null,musicStep=0,nextNoteTime=0;
 let baseMusicGain=0.5,listenMute=false,speechMute=false,speechMuteTimer=null,speechMuteToken=0;
 let soundOn=localStorage.getItem("pt_sound")!=="0",lastTickSec=-1,lastInviteSoundId="";
@@ -561,7 +708,7 @@ function ensureAudio(){
       const wetM=AC.createGain();wetM.gain.value=0.28;musicGain.connect(wetM);wetM.connect(verb);
       const wetS=AC.createGain();wetS.gain.value=0.14;sfxGain.connect(wetS);wetS.connect(verb);
     }
-    if(AC.state==="suspended")AC.resume();
+    if(AC.state!=="running"){const rp=AC.resume();if(rp&&rp.catch)rp.catch(()=>{});}
     if(!listenMute)startMusic();
     return true;
   }catch(e){return false;}
@@ -624,11 +771,22 @@ function duckMusic(sec){
   return token;
 }
 function toggleSound(){
+  if(soundOn&&AC&&AC.state!=="running"){
+    speechMute=false;speechMuteToken++;clearTimeout(speechMuteTimer);speechMuteTimer=null;
+    ensureAudio();paintSoundBtn();
+    if(!listenMute){setGameGains(false);setTimeout(()=>sfx("welcome"),150);}
+    setTimeout(()=>{if(soundOn&&AC&&AC.state!=="running")showNotifyToast("🔇 Ses açılamadı / Son impossible","Tabletin sessiz modunu kapatıp sesini aç, sonra tekrar dene.");},450);
+    return;
+  }
   soundOn=!soundOn;
   localStorage.setItem("pt_sound",soundOn?"1":"0");
   paintSoundBtn();
-  if(soundOn){ensureAudio();if(!listenMute&&!speechMute){setGameGains(false);sfx("welcome");}}
-  else{speechMute=false;speechMuteToken++;clearTimeout(speechMuteTimer);speechMuteTimer=null;stopMusic();setGameGains(true);}
+  if(soundOn){
+    speechMute=false;speechMuteToken++;clearTimeout(speechMuteTimer);speechMuteTimer=null;
+    ensureAudio();
+    if(!listenMute){setGameGains(false);setTimeout(()=>sfx("welcome"),150);}
+  }
+  else{speechMute=false;speechMuteToken++;clearTimeout(speechMuteTimer);speechMuteTimer=null;stopMusic();setGameGains(true);try{speechSeq++;speechSynthesis.cancel();}catch(e){}}
 }
 function sfx(name,opt){
   if(listenMute||speechMute)return;
@@ -672,8 +830,18 @@ document.addEventListener("pointerdown",e=>{
     else{const token=++speechMuteToken;speechMute=true;clearTimeout(speechMuteTimer);setGameGains(true);speechMuteTimer=setTimeout(()=>endSpeechMute(token),1500);}
     return;
   }
+  try{loadSpeechVoices();}catch(err){}
   if(soundOn&&!listenMute)ensureAudio();
 },true);
+document.addEventListener("touchend",e=>{
+  const t=e.target;
+  if(t&&t.closest&&t.closest("#listenBtn,#speakBtn,#infoSpeakBtn"))return;
+  try{loadSpeechVoices();}catch(err){}
+  if(soundOn&&!listenMute)ensureAudio();
+},true);
+document.addEventListener("visibilitychange",()=>{
+  if(!document.hidden&&soundOn&&AC&&AC.state!=="running")ensureAudio();
+});
 document.addEventListener("keydown",e=>{
   const t=e.target;
   if(t&&(t.id==="listenBtn"||t.id==="speakBtn"||t.id==="infoSpeakBtn")){if(isListenQuestion())updateListenMute();return;}
@@ -712,9 +880,11 @@ document.querySelectorAll("#diffChips .chip").forEach(b=>b.onclick=()=>{sfx("tap
 function paintChips(){
   document.querySelectorAll("#catChips .chip").forEach(b=>b.classList.toggle("sel",+b.dataset.cat===category));
   document.querySelectorAll("#diffChips .chip").forEach(b=>b.classList.toggle("sel",b.dataset.diff===difficulty));
+  const info=$("libInfo");
+  if(info&&typeof libraryInfo==="function")info.textContent=libraryInfo(category,mode);
 }
 const MODE_TITLES={dart:"🎯 Parle Dart",kelime:"🔎 Parle Chasse aux Mots / Parle Kelime Avı",cumle:"✏️ Parle Complète / Parle Cümleyi Tamamla",dinle:"🔊 Parle Écoute / Parle Dinle ve Bul",dinresim:"🔊🖼️ Parle Écoute Image / Parle Dinle ve Resim Bul",resim:"🖼️ Parle Image / Parle Yazıdan Resim Bul",bonus:"⭐ Bonus Voyage / Bonus Yolculuk",hikayeFr:"📖 Parle Histoire / Parle Hikaye Çevir",hikayeTr:"📚 Parle Histoire / Parle Hikaye Çevir"};
-/* ===== Bildirimler / Notifications v41 ===== */
+/* ===== Bildirimler / Notifications v49 ===== */
 const NTFY_TOPIC="parle-giris-x7k9m2q8f4";
 const ADMIN_CODE="pt-admin-8k4m7x2q9f";
 let knownActivePlayers=null,lastPlayerWatchFetch=0,hiddenNewCount=0;
@@ -762,6 +932,7 @@ function notifyPlace(p){
   if(p.status==="lobby")return MODE_TITLES[p.mode]||"Salonda";
   if(p.status==="menu")return "🎮 Oyun seçiyor";
   if(p.status==="story")return "📖 Hikaye alanında";
+  if(p.status==="learn")return "🎓 Öğrenme alanında";
   if(p.status==="result")return "🏆 Sonuç ekranında";
   if(p.status==="invited")return "⏳ Davet bekliyor";
   if(p.status==="match")return "🎮 Maçta";
@@ -791,14 +962,92 @@ function alertNewPlayers(list){
     }catch(e){}
   }
 }
+/* ===== Oyuncu önerisi / Suggestion de joueur v49 =====
+   İki aktif oyuncu varsa üstte küçük bildirim: bu kişiyle oynamak ister misin? */
+let suggestionTarget=null,suggestionTimer=null;
+function suggestCooldownMap(){try{return JSON.parse(localStorage.getItem("pt_suggest_map")||"{}")||{};}catch(e){return{};}}
+function setSuggestCooldown(id,ms){
+  const map=suggestCooldownMap(),nowMs=Date.now();
+  Object.keys(map).forEach(k=>{if(map[k]<nowMs-86400000)delete map[k];});
+  map[id]=nowMs+ms;
+  try{localStorage.setItem("pt_suggest_map",JSON.stringify(map));}catch(e){}
+}
+function inviteFresh(v,ts){return !!v&&(ts-(v.createdAt||0)<(v.rematch?600000:90000));}
+function statusForScreen(){
+  if($("scrResult").classList.contains("on"))return "result";
+  if($("scrLobby").classList.contains("on"))return "lobby";
+  if($("scrStory").classList.contains("on"))return "story";
+  if($("scrLearn").classList.contains("on"))return "learn";
+  if($("scrMode").classList.contains("on"))return "menu";
+  return "lobby";
+}
+function canSuggestPlayer(id,p){
+  if(!myName||match||sentInvite||document.hidden)return false;
+  if(!["lobby","menu","story","learn","result"].includes(curStatus))return false;
+  if(!p||!["lobby","menu","story","learn","result"].includes(p.status))return false;
+  if(suggestionTarget&&suggestionTarget.id===id)return false;
+  const inc=Object.values(invitesCache||{}).some(v=>v&&v.from===id&&v.to===me&&v.status==="pending"&&inviteFresh(v,now()));
+  if(inc)return false;
+  const until=suggestCooldownMap()[id]||0;
+  return Date.now()>=until;
+}
+function showPlayerSuggestion(id,p){
+  if(!canSuggestPlayer(id,p))return false;
+  const name=((p.name||"")+" "+(p.surname||"")).trim()||"Yeni oyuncu";
+  const sugMode=p.status==="lobby"&&MODE_TITLES[p.mode]?p.mode:(mode||"dart");
+  const sugCat=p.status==="lobby"&&p.category>=1&&p.category<=6?p.category:(category||2);
+  suggestionTarget={id:id,name:name,origin:p.origin||"",mode:sugMode,category:sugCat};
+  const box=$("suggestBox");if(!box){suggestionTarget=null;return false;}
+  box.innerHTML='<div class="suggestToast" role="status"><b>🎮 '+esc(name)+' ile oynamak ister misin?</b>'
+    +'<div class="muted">Tu veux jouer avec '+esc(name)+' ? • '+flag(p.origin)+esc(notifyPlace(p))+'</div>'
+    +'<div class="muted" style="font-weight:800;color:#bbf7d0">'+esc(MODE_TITLES[sugMode]||sugMode)+' • '+esc(catLabel(sugCat))+'</div>'
+    +'<div class="suggestBtns"><button class="suggestPlay" onclick="acceptSuggestion()">✅ Oyna / Jouer</button>'
+    +'<button class="btn2" onclick="dismissSuggestion()">Şimdi değil / Pas maintenant</button></div></div>';
+  setSuggestCooldown(id,20*60000);
+  sfx("newPlayer");
+  try{if(navigator.vibrate)navigator.vibrate([100,50,100]);}catch(e){}
+  clearTimeout(suggestionTimer);
+  suggestionTimer=setTimeout(hidePlayerSuggestion,20000);
+  return true;
+}
+function hidePlayerSuggestion(){
+  clearTimeout(suggestionTimer);suggestionTimer=null;suggestionTarget=null;
+  const box=$("suggestBox");if(box)box.innerHTML="";
+}
+function dismissSuggestion(){
+  if(suggestionTarget)setSuggestCooldown(suggestionTarget.id,60*60000);
+  hidePlayerSuggestion();
+}
+async function acceptSuggestion(){
+  if(!suggestionTarget||match||sentInvite)return;
+  const t=suggestionTarget;
+  hidePlayerSuggestion();
+  setSuggestCooldown(t.id,20*60000);
+  const wasLobby=$("scrLobby").classList.contains("on"),prevMode=mode;
+  mode=t.mode;category=t.category;paintChips();
+  $("lobbyTitle").textContent=MODE_TITLES[mode]||mode;
+  if(!wasLobby||prevMode!==mode)await enterMode(mode);
+  const ok=await sendInvite(t.id,t.name,t.origin);
+  if(ok&&sentInvite)showNotifyToast("🎮 İstek gönderildi / Demande envoyée",t.name+" bekleniyor…");
+}
+function trySuggestFromActive(active){
+  if(suggestionTarget||match||sentInvite)return false;
+  const candidates=[...active.entries()]
+    .filter(([id,p])=>canSuggestPlayer(id,p))
+    .sort((a,b)=>placeRank(a[1])-placeRank(b[1]));
+  if(!candidates.length)return false;
+  return showPlayerSuggestion(candidates[0][0],candidates[0][1]);
+}
 function checkNewPlayers(players){
   if(!myName||curStatus==="idle")return;
   const nowTs=now(),active=new Map();
   Object.entries(players||{}).forEach(([id,p])=>{
-    if(id!==me&&p&&["lobby","menu","story","result","invited","match"].includes(p.status)&&(nowTs-(p.lastSeen||0)<90000))active.set(id,p);
+    if(id!==me&&p&&["lobby","menu","story","learn","result","invited","match"].includes(p.status)&&(nowTs-(p.lastSeen||0)<90000))active.set(id,p);
   });
+  if(suggestionTarget&&!active.has(suggestionTarget.id))hidePlayerSuggestion();
   if(knownActivePlayers===null){
     knownActivePlayers=new Map([...active.keys()].map(id=>[id,nowTs]));
+    trySuggestFromActive(active);
     return;
   }
   const fresh=[];
@@ -808,7 +1057,13 @@ function checkNewPlayers(players){
     knownActivePlayers.set(id,nowTs);
   });
   knownActivePlayers.forEach((seen,id)=>{if(nowTs-seen>600000)knownActivePlayers.delete(id);});
-  alertNewPlayers(fresh.slice(0,5));
+  let alertList=fresh.slice(0,5);
+  if(fresh.length&&!suggestionTarget){
+    const cand=fresh.filter(([id,p])=>canSuggestPlayer(id,p)).sort((a,b)=>placeRank(a[1])-placeRank(b[1]))[0];
+    if(cand&&showPlayerSuggestion(cand[0],cand[1]))alertList=alertList.filter(x=>x[0]!==cand[0]);
+  }
+  alertNewPlayers(alertList);
+  if(!fresh.length)trySuggestFromActive(active);
 }
 document.addEventListener("visibilitychange",()=>{
   if(!document.hidden){hiddenNewCount=0;document.title=baseTitle;}
@@ -816,12 +1071,13 @@ document.addEventListener("visibilitychange",()=>{
 checkAdminLink();
 function sendPresence(){if(!myName||curStatus==="idle")return Promise.resolve();return fb("players/"+me,"PATCH",{name:myName,surname:mySurname,origin:myOrigin,category:category,lastSeen:now(),status:curStatus,mode:mode}).catch(()=>{});}
 function startPresence(){clearInterval(heartbeat);sendPresence();heartbeat=setInterval(sendPresence,4000);}
-function catLabel(c){return c===1?"Mots courts / Temel kelimeler":c===3?"Phrases difficiles / Zor cümleler":"Phrases du quotidien / Günlük cümleler";}
+function catLabel(c){return {1:"Mots courts / Temel kelimeler",2:"Phrases du quotidien / Günlük cümleler",3:"Phrases difficiles / Zor cümleler",4:"🐶 Animaux / Hayvanlar",5:"🔢 Nombres / Sayılar",6:"🎨 Couleurs / Renkler"}[c]||"Phrases du quotidien / Günlük cümleler";}
 function playerPlace(p){
   const t=MODE_TITLES[p.mode]||p.mode||"";
   if(p.status==="lobby")return p.mode===mode?"✅ Même salon / Aynı salon • "+t:"📍 "+t;
   if(p.status==="menu")return "🎮 Choisit un jeu / Oyun seçiyor";
   if(p.status==="story")return "📖 Histoire / Hikaye alanında";
+  if(p.status==="learn")return "🎓 Apprendre / Öğrenme alanında";
   if(p.status==="result")return "🏆 Résultat / Sonuç ekranında";
   if(p.status==="invited")return "⏳ En attente / Davet bekliyor • "+t;
   if(p.status==="match")return "🎮 En partie / Maçta • "+t;
@@ -829,7 +1085,7 @@ function playerPlace(p){
 }
 function placeRank(p){
   if(p.status==="lobby")return p.mode===mode?0:1;
-  if(p.status==="menu"||p.status==="story")return 2;
+  if(p.status==="menu"||p.status==="story"||p.status==="learn")return 2;
   if(p.status==="result")return 3;
   if(p.status==="invited")return 4;
   return 5;
@@ -838,7 +1094,7 @@ function clearInviteBoxes(){$("inviteBox").innerHTML="";document.querySelectorAl
 async function enterMode(m){
   
   clearListenMute();sfx("mode");
-  mode=m;sentInvite=null;match=null;curStatus="lobby";paintChips();
+  mode=m;match=null;curStatus="lobby";paintChips();
   $("lobbyTitle").textContent=MODE_TITLES[m]||m;
   $("inviteBox").innerHTML="";show("scrLobby");
   try{
@@ -870,14 +1126,14 @@ async function pollLobby(){
     const players=res[0]||{};
     invitesCache=res[1]||{};
     const nowTs=now();
-    const act=Object.entries(players).filter(([id,p])=>id!==me&&p&&["lobby","menu","story","result","invited","match"].includes(p.status)&&(nowTs-(p.lastSeen||0)<90000))
+    const act=Object.entries(players).filter(([id,p])=>id!==me&&p&&["lobby","menu","story","learn","result","invited","match"].includes(p.status)&&(nowTs-(p.lastSeen||0)<90000))
       .sort((a,b)=>placeRank(a[1])-placeRank(b[1])||String(a[1].name||"").localeCompare(String(b[1].name||"")));
     $("conn").textContent="🟢 Connecté / Bağlı • "+(act.length+1)+" actif / aktif";
     lastPlayerWatchFetch=Date.now();checkNewPlayers(players);
     const selfRow='<div class="player"><div class="avatar">'+avatarHtml(myPhoto,esc(((myName||"?")[0]+((mySurname||"")[0]||"")).toUpperCase()))+'</div><div><b>'+flag(myOrigin)+esc(fullName())+'</b><div class="muted">'+flag(myOrigin)+originLabel(myOrigin)+' • Toi / Sen • '+esc(MODE_TITLES[mode]||mode)+'</div></div></div>';
     $("activeList").innerHTML=selfRow+(act.length?act.map(([id,p])=>{
-      const inc=Object.entries(invitesCache).find(([iid,v])=>v&&v.from===id&&v.to===me&&v.status==="pending"&&(nowTs-(v.createdAt||0)<90000));
-      const canInvite=["lobby","menu","story","result"].includes(p.status);
+      const inc=Object.entries(invitesCache).find(([iid,v])=>v&&v.from===id&&v.to===me&&v.status==="pending"&&inviteFresh(v,nowTs));
+      const canInvite=["lobby","menu","story","learn","result"].includes(p.status);
       const btn=inc?'<button onclick="acceptInvite(decodeURIComponent('+jsArg(inc[0])+'))">✅ Accepter<br>Kabul Et</button>'
         :canInvite?'<button onclick="sendInvite(decodeURIComponent('+jsArg(id)+'),decodeURIComponent('+jsArg(p.name+" "+(p.surname||""))+'),decodeURIComponent('+jsArg(p.origin||"")+'))">'+(p.status==="lobby"&&p.mode===mode?'Envoyer une demande<br>İstek Gönder':'Inviter à ce jeu<br>Bu oyuna davet et')+'</button>'
         :'<span class="pill">Occupé / Meşgul</span>';
@@ -889,29 +1145,88 @@ async function pollLobby(){
   }catch(e){}
   lobbyBusy=false;
 }
+function rememberOpponent(){
+  if(!match)return;
+  lastOpponent={type:match.type,oppId:match.oppId,oppName:match.oppName,oppOrigin:match.oppOrigin||"",mode:match.mode,category:match.category};
+}
+function paintRematch(msg){
+  const btn=$("rematchBtn"),box=$("rematchBox"),cancel=$("rematchCancelBtn"),m=$("rematchMsg");
+  if(!btn||!box||!cancel||!m)return;
+  if(!lastOpponent){box.classList.add("hidden");return;}
+  box.classList.remove("hidden");
+  const waiting=!!(sentInvite&&sentInvite.toId===lastOpponent.oppId);
+  btn.disabled=waiting||rematchBusy;
+  if(lastOpponent.type==="bot")btn.textContent="🔁 Rejouer avec Parle / Parle ile tekrar oyna";
+  else btn.textContent=waiting?"⏳ Revanche envoyée / Rövanş isteği gönderildi":"🔁 Demander une revanche / Rövanş isteği gönder";
+  cancel.classList.toggle("hidden",!waiting);
+  m.textContent=msg||(waiting?lastOpponent.oppName+" bekleniyor… / En attente de "+lastOpponent.oppName
+    :flag(lastOpponent.oppOrigin)+lastOpponent.oppName+" • "+(MODE_TITLES[lastOpponent.mode]||lastOpponent.mode)+" • "+catLabel(lastOpponent.category));
+}
+async function requestRematch(){
+  if(!lastOpponent||match||rematchBusy)return;
+  if(lastOpponent.type==="bot"){mode=lastOpponent.mode;category=lastOpponent.category;paintChips();startBot();return;}
+  if(sentInvite){paintRematch();return;}
+  rematchBusy=true;paintRematch("Gönderiliyor… / Envoi…");
+  try{
+    const res=await Promise.all([fb("invites"),fb("players/"+lastOpponent.oppId)]);
+    invitesCache=res[0]||{};
+    const inc=Object.entries(invitesCache).find(([id,v])=>v&&v.from===lastOpponent.oppId&&v.to===me&&v.status==="pending"&&inviteFresh(v,now()));
+    if(inc){rematchBusy=false;await acceptInvite(inc[0]);return;}
+    const pl=res[1];
+    if(!pl||now()-(pl.lastSeen||0)>90000||pl.status==="offline"){
+      rematchBusy=false;
+      paintRematch("Rakip şu an oyunda değil / L'adversaire n'est plus en ligne");
+      showNotifyToast("🔁 Rövanş gönderilemedi",lastOpponent.oppName+" şu an oyunda görünmüyor.");
+      return;
+    }
+    mode=lastOpponent.mode;category=lastOpponent.category;paintChips();
+    $("lobbyTitle").textContent=MODE_TITLES[mode]||mode;
+    const ok=await sendInvite(lastOpponent.oppId,lastOpponent.oppName,lastOpponent.oppOrigin,true);
+    rematchBusy=false;
+    paintRematch(ok?(pl.status==="match"
+      ?"Rövanş isteği gönderildi, rakip maçı bitirince görecek"
+      :"Rövanş isteği "+lastOpponent.oppName+" kişisine gönderildi, kabul etmesi bekleniyor")
+      :"Rövanş gönderilemedi, tekrar dene");
+  }catch(e){
+    rematchBusy=false;
+    paintRematch("Bağlantı sorunu, tekrar dene / Problème de connexion, réessaie");
+  }
+}
 function renderInvites(){
   if(match)return;
-  const nowTs=now();let incomingHtml="",sentHtml="";
-  const incoming=Object.entries(invitesCache).filter(([id,v])=>v&&v.to===me&&v.status==="pending"&&(nowTs-(v.createdAt||0)<90000))
+  const nowTs=now();let incomingHtml="",sentHtml="",rematchMsgOverride=null;
+  const cross=sentInvite?Object.entries(invitesCache).find(([id,v])=>v&&v.from===sentInvite.toId&&v.to===me&&v.status==="pending"&&inviteFresh(v,nowTs)):null;
+  if(cross&&String(me)>String(sentInvite.toId)){acceptInvite(cross[0]);return;}
+  let incoming=Object.entries(invitesCache).filter(([id,v])=>v&&v.to===me&&v.status==="pending"&&inviteFresh(v,nowTs))
     .sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0))[0];
+  if(cross&&incoming&&incoming[0]===cross[0])incoming=null;
   if(incoming){
     const[id,v]=incoming;
+    hidePlayerSuggestion();
     if(lastInviteSoundId!==id){lastInviteSoundId=id;sfx("invite");}
-    incomingHtml='<div class="banner"><b>'+flag(v.fromOrigin)+esc(v.fromName)+'</b><div class="muted">t\'invite à jouer / seni oyuna davet ediyor</div><div style="font-weight:900;margin-top:6px">'+esc(MODE_TITLES[v.mode]||v.mode||"")+(v.category?'<div class="muted">'+esc(catLabel(v.category))+'</div>':"")+'</div>'+
+    incomingHtml='<div class="banner"><b>'+flag(v.fromOrigin)+esc(v.fromName)+'</b><div class="muted">'+(v.rematch?"🔁 veut une revanche / rövanş istiyor":"t\'invite à jouer / seni oyuna davet ediyor")+'</div><div style="font-weight:900;margin-top:6px">'+esc(MODE_TITLES[v.mode]||v.mode||"")+(v.category?'<div class="muted">'+esc(catLabel(v.category))+'</div>':"")+'</div>'+
     '<div class="row" style="margin-top:10px"><button onclick="acceptInvite(decodeURIComponent('+jsArg(id)+'))">Accepter / Kabul Et</button>'+
     '<button class="btn2" onclick="rejectInvite(decodeURIComponent('+jsArg(id)+'))">Refuser / Reddet</button></div></div>';
   }
   if(sentInvite){
     const v=invitesCache[sentInvite.id];
     if(v&&v.status==="accepted"){const s=sentInvite;sentInvite=null;clearInviteBoxes();hostEnter(s);return;}
-    if(v&&v.status==="rejected"){sentHtml='<div class="banner">Demande refusée / İstek reddedildi.</div>';sentInvite=null;curStatus="lobby";sendPresence();}
+    if(v&&v.status==="rejected"){sentHtml='<div class="banner">Demande refusée / İstek reddedildi.</div>';if(sentInvite.rematch)rematchMsgOverride="Rövanş isteği reddedildi / Revanche refusée";sentInvite=null;curStatus=statusForScreen();sendPresence();}
+    else if(v&&v.status==="pending"&&!inviteFresh(v,nowTs)){
+      sentHtml='<div class="banner">Demande expirée / İstek süresi doldu, tekrar gönder.</div>';
+      if(sentInvite.rematch)rematchMsgOverride="Rövanş isteği süresi doldu, tekrar gönder";
+      const expId=sentInvite.id;sentInvite=null;curStatus=statusForScreen();sendPresence();
+      fb("invites/"+expId,"PATCH",{status:"cancelled"}).catch(()=>{});
+      if(invitesCache[expId])invitesCache[expId].status="cancelled";
+    }
     else if(v&&v.status==="pending"){
-      sentHtml='<div class="banner"><div class="muted">En attente de '+esc(sentInvite.toName)+' / '+esc(sentInvite.toName)+' bekleniyor…</div><div style="font-weight:900;margin-top:6px">'+esc(MODE_TITLES[mode]||mode)+'</div>'+
+      sentHtml='<div class="banner"><div class="muted">'+(sentInvite.rematch?"🔁 Rövanş isteği gönderildi, ":"")+'En attente de '+esc(sentInvite.toName)+' / '+esc(sentInvite.toName)+' bekleniyor…</div><div style="font-weight:900;margin-top:6px">'+esc(MODE_TITLES[sentInvite.mode||mode]||sentInvite.mode||mode)+'</div>'+
       '<button class="btn2" style="margin-top:10px" onclick="cancelInvite()">Annuler / Vazgeç</button></div>';
     }
   }
   $("inviteBox").innerHTML=incomingHtml+sentHtml;
   document.querySelectorAll(".inviteBoxGlobal").forEach(el=>el.innerHTML=incomingHtml);
+  paintRematch(rematchMsgOverride||undefined);
 }
 let inviteBusy=false;
 async function pollInvites(){
@@ -929,39 +1244,108 @@ async function pollInvites(){
 }
 function startInvitePoll(){clearInterval(invitePoll);pollInvites();invitePoll=setInterval(pollInvites,2000);}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function makeQids(cat){if(isStoryMode(mode)){const n=STORIES[cat].length/10;const start=Math.floor(Math.random()*n)*10;return Array.from({length:10},(_,i)=>start+i);}return shuffle(DATA[cat].map((_,i)=>i)).slice(0,10);}
-function seededQids(mid,cat,modeArg){const rnd=seeded(hashCode(mid+"-qids-"+cat));if(isStoryMode(modeArg)){const n=STORIES[cat].length/10;const start=Math.floor(rnd()*n)*10;return Array.from({length:10},(_,i)=>start+i);}const a=DATA[cat].map((_,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,10);}
-async function sendInvite(toId,toName,toOrigin){
-  if(sentInvite||match)return;
-  const inc=Object.entries(invitesCache).find(([id,v])=>v&&v.from===toId&&v.to===me&&v.status==="pending"&&(now()-(v.createdAt||0)<90000));
-  if(inc){acceptInvite(inc[0]);return;}
+/* ===== Soru kütüphanesi / Bibliothèque de questions v49 =====
+   Her kategori bir kütüphane. Görülen soru, havuz bitmeden tekrar gelmez.
+   Havuz bitince yeni tur başlar, son maçın soruları yine dışarıda kalır. */
+function libraryKey(cat,modeArg){return isStoryMode(modeArg)?"story"+cat:"cat"+cat;}
+function libraryPoolSize(cat,modeArg){return isStoryMode(modeArg)?STORIES[cat].length/10:DATA[cat].length;}
+function loadLibrary(){try{return JSON.parse(localStorage.getItem("pt_library_seen")||"{}")||{};}catch(e){return{};}}
+function saveLibrary(lib){try{localStorage.setItem("pt_library_seen",JSON.stringify(lib));}catch(e){}}
+function libraryEntry(lib,key){if(!lib[key]||!Array.isArray(lib[key].seen))lib[key]={seen:[],last:[]};return lib[key];}
+function libraryInfo(cat,modeArg){
+  cat=isStoryMode(modeArg)?Math.min(3,Math.max(1,cat||1)):Math.min(6,Math.max(1,cat||2));
+  const pool=libraryPoolSize(cat,modeArg);
+  const entry=loadLibrary()[libraryKey(cat,modeArg)];
+  const seen=entry&&Array.isArray(entry.seen)?entry.seen.filter(i=>i<pool).length:0;
+  const left=Math.max(pool-seen,0);
+  return "📚 Soru kütüphanesi: "+pool+" soru • "+seen+" görüldü, "+left+" yeni kaldı. Gördüklerin havuz bitmeden tekrar etmez.";
+}
+function drawFromLibrary(cat,modeArg,seedText){
+  cat=isStoryMode(modeArg)?Math.min(3,Math.max(1,cat||1)):Math.min(6,Math.max(1,cat||2));
+  const pool=libraryPoolSize(cat,modeArg);
+  const need=isStoryMode(modeArg)?1:10;
+  const lib=loadLibrary(),key=libraryKey(cat,modeArg),entry=libraryEntry(lib,key);
+  let unseen=Array.from({length:pool},(_,i)=>i).filter(i=>!entry.seen.includes(i));
+  if(unseen.length<need){
+    entry.seen=[];
+    const last=Array.isArray(entry.last)?entry.last:[];
+    unseen=Array.from({length:pool},(_,i)=>i).filter(i=>pool-last.length>=need?!last.includes(i):true);
+    saveLibrary(lib);
+  }
+  const rnd=seedText?seeded(hashCode(seedText+"-qids-"+cat)):Math.random;
+  for(let i=unseen.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[unseen[i],unseen[j]]=[unseen[j],unseen[i]];}
+  const picked=unseen.slice(0,need);
+  if(isStoryMode(modeArg))return Array.from({length:10},(_,i)=>picked[0]*10+i);
+  return picked;
+}
+function markSeenQuestions(m){
+  if(!m||!Array.isArray(m.qids))return;
+  const lib=loadLibrary(),key=libraryKey(m.category,m.mode),entry=libraryEntry(lib,key);
+  const ids=isStoryMode(m.mode)?[Math.floor(m.qids[0]/10)]:m.qids.slice();
+  ids.forEach(id=>{if(!entry.seen.includes(id))entry.seen.push(id);});
+  entry.last=ids;
+  saveLibrary(lib);
+}
+function makeQids(cat){return drawFromLibrary(cat,mode);}
+function seededQids(mid,cat,modeArg){
+  const rnd=seeded(hashCode(mid+"-qids-"+cat));
+  if(isStoryMode(modeArg)){const n=STORIES[cat].length/10;const start=Math.floor(rnd()*n)*10;return Array.from({length:10},(_,i)=>start+i);}
+  const a=DATA[cat].map((_,i)=>i);
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a.slice(0,10);
+}
+async function sendInvite(toId,toName,toOrigin,isRematch){
+  if(sentInvite||match)return false;
+  const inc=Object.entries(invitesCache).find(([id,v])=>v&&v.from===toId&&v.to===me&&v.status==="pending"&&inviteFresh(v,now()));
+  if(inc){await acceptInvite(inc[0]);return true;}
   const matchId="g"+Math.random().toString(36).slice(2,10),invId="i"+Math.random().toString(36).slice(2,10);
-  const qids=seededQids(matchId,category,mode);
+  const qids=drawFromLibrary(category,mode,matchId);
   try{
-    await fb("games/"+matchId,"PUT",{mode:mode,category:category,host:me,guest:toId,hostName:fullName(),guestName:toName,hostOrigin:myOrigin,guestOrigin:toOrigin||"",questionIds:qids,round:0,status:"waiting",createdAt:now()});
-    await fb("invites/"+invId,"PUT",{from:me,to:toId,fromName:fullName(),fromOrigin:myOrigin,mode:mode,category:category,matchId:matchId,status:"pending",createdAt:now()});
-    sentInvite={id:invId,matchId:matchId,toId:toId,toName:toName,toOrigin:toOrigin||""};curStatus="invited";sendPresence();sfx("inviteSent");renderInvites();
-  }catch(e){noteFail(e&&e.message);}
+    await fb("games/"+matchId,"PUT",{mode:mode,category:category,host:me,guest:toId,hostName:fullName(),guestName:toName,hostOrigin:myOrigin,guestOrigin:toOrigin||"",questionIds:qids,round:0,status:"waiting",rematch:!!isRematch,createdAt:now()});
+    const inv={from:me,to:toId,fromName:fullName(),fromOrigin:myOrigin,mode:mode,category:category,matchId:matchId,status:"pending",rematch:!!isRematch,createdAt:now()};
+    await fb("invites/"+invId,"PUT",inv);
+    invitesCache[invId]=inv;
+    sentInvite={id:invId,matchId:matchId,toId:toId,toName:toName,toOrigin:toOrigin||"",mode:mode,category:category,rematch:!!isRematch,createdAt:inv.createdAt};
+    curStatus="invited";sendPresence();sfx("inviteSent");renderInvites();
+    return true;
+  }catch(e){noteFail(e&&e.message);return false;}
 }
 async function cancelInvite(){
-  if(!sentInvite)return;sfx("delete");const s=sentInvite;sentInvite=null;curStatus="lobby";sendPresence();
+  if(!sentInvite)return;sfx("delete");const s=sentInvite;sentInvite=null;
+  curStatus=statusForScreen();sendPresence();
   try{await fb("invites/"+s.id,"PATCH",{status:"cancelled"});}catch(e){}
+  if(invitesCache[s.id])invitesCache[s.id].status="cancelled";
   renderInvites();
+  if(s.rematch)paintRematch("Rövanş isteğinden vazgeçtin / Revanche annulée");
 }
 async function rejectInvite(id){sfx("delete");try{await fb("invites/"+id,"PATCH",{status:"rejected"});}catch(e){}if(invitesCache[id])invitesCache[id].status="rejected";renderInvites();pollLobby();pollInvites();}
 async function acceptInvite(id){
-  const v=invitesCache[id];if(!v||match)return;
+  const v=invitesCache[id];if(!v||match||acceptingInvite)return;
+  acceptingInvite=true;
   try{
     if(sentInvite){const s=sentInvite;sentInvite=null;try{await fb("invites/"+s.id,"PATCH",{status:"cancelled"});}catch(e){}}
+    const g=await fb("games/"+v.matchId);
+    if(!g){
+      try{await fb("invites/"+id,"PATCH",{status:"rejected"});}catch(e){}
+      if(invitesCache[id])invitesCache[id].status="rejected";
+      showNotifyToast("⚠️ Davet bulunamadı / Invitation introuvable","Bu davetin maçı yok, arkadaşın tekrar göndersin.");
+      renderInvites();return;
+    }
     sfx("accept");
     await fb("invites/"+id,"PATCH",{status:"accepted"});
     await fb("games/"+v.matchId,"PATCH",{status:"playing",roundStartedAt:now()+1500});
-    const g=await fb("games/"+v.matchId);g.id=v.matchId;
+    if(invitesCache[id])invitesCache[id].status="accepted";
+    g.id=v.matchId;
     enterOnline(g,false);
   }catch(e){noteFail(e&&e.message);}
+  finally{acceptingInvite=false;}
 }
 async function hostEnter(s){
-  try{const g=await fb("games/"+s.matchId);g.id=s.matchId;enterOnline(g,true);}catch(e){noteFail(e&&e.message);}
+  try{
+    const g=await fb("games/"+s.matchId);
+    if(!g){showNotifyToast("⚠️ Maç bulunamadı / Partie introuvable","Tekrar davet gönder.");curStatus=statusForScreen();sendPresence();renderInvites();return;}
+    g.id=s.matchId;enterOnline(g,true);
+  }catch(e){noteFail(e&&e.message);}
 }
 function newMatchBase(type,g,isHost){
   return{type:type,id:g?g.id||sentInvite&&sentInvite.matchId:"bot",mode:g?g.mode:mode,category:g?g.category:category,
@@ -970,14 +1354,17 @@ function newMatchBase(type,g,isHost){
   scores:[0,0],hearts:5,xp:0,streak:0,bestStreak:0,dayStreak:+(localStorage.getItem("pt_day_streak")||0),bonusScored:{},roundResults:{},myChoice:null,oppChoice:null,myText:null,oppText:null,targetWord:"",blankSentence:"",letters:[],built:[],revealed:false,readyMe:false,readyOpp:false,scored:{},advancing:false,pollCount:0,opts:[],correct:0};
 }
 function startBot(){
-  clearInterval(lobbyPoll);curStatus="match";sendPresence();match=newMatchBase("bot",null,false);match.id="bot"+Date.now();
+  clearInterval(lobbyPoll);hidePlayerSuggestion();curStatus="match";sendPresence();match=newMatchBase("bot",null,false);match.id="bot"+Date.now();
+  markSeenQuestions(match);
   show("scrGame");startRound();
 }
 function enterOnline(g,isHost){
   if(match&&match.type==="online")return;
-  clearInterval(lobbyPoll);curStatus="match";mode=g.mode||mode;category=g.category||category;paintChips();clearInviteBoxes();sendPresence();
+  clearInterval(lobbyPoll);curStatus="match";mode=g.mode||mode;category=isStoryMode(mode)?Math.min(3,Math.max(1,g.category||1)):Math.min(6,Math.max(1,g.category||category||2));paintChips();clearInviteBoxes();sendPresence();
   if(!g.id)g.id=isHost&&sentInvite?sentInvite.matchId:(Object.values(invitesCache).find(v=>v&&v.to===me&&v.status==="accepted")||{}).matchId;
   match=newMatchBase("online",g,isHost);
+  hidePlayerSuggestion();
+  markSeenQuestions(match);
   show("scrGame");startRound();
   clearInterval(matchPoll);matchPoll=setInterval(pollMatch,1000);
 }
@@ -985,7 +1372,34 @@ function hashCode(s){let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))
 function seeded(seed){let x=seed||1;return()=>{x=(x*1103515245+12345)%2147483648;return x/2147483648;};}
 function optionsFor(qid){
   const rnd=seeded(hashCode(match.id+"-"+match.round+"-"+qid));
-  const ds=isStoryMode(match.mode)?STORIES[match.category]:DATA[match.category];const others=ds.map((_,i)=>i).filter(i=>i!==qid);
+  const ds=isStoryMode(match.mode)?STORIES[match.category]:DATA[match.category];
+  let others;
+  if(!isStoryMode(match.mode)&&match.category===5){
+    const val=NUMBER_VALUES[qid];
+    const near=[...new Set([val-1,val+1,val-2,val+2,val-10,val+10,val-100,val+100,val-200,val+200]
+      .map(v=>NUMBER_VALUES.indexOf(v)).filter(i=>i>=0&&i!==qid))];
+    for(let i=near.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[near[i],near[j]]=[near[j],near[i]];}
+    others=near.slice(0,3);
+    if(others.length<3){
+      const rest=ds.map((_,i)=>i).filter(i=>i!==qid&&!others.includes(i));
+      for(let i=rest.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]];}
+      others=others.concat(rest.slice(0,3-others.length));
+    }
+    const opts=[qid].concat(others);
+    for(let i=opts.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}
+    return{opts:opts,correct:opts.indexOf(qid)};
+  }else{
+    others=ds.map((_,i)=>i).filter(i=>i!==qid);
+    const qt=(typeof qType==="function")?qType():"";
+    if(qt==="resim"||qt==="dinresim"){
+      const seenEmoji=new Set([EMOJI[match.category][qid]]);
+      others=others.filter(i=>{
+        const e=EMOJI[match.category][i];
+        if(seenEmoji.has(e))return false;
+        seenEmoji.add(e);return true;
+      });
+    }
+  }
   for(let i=others.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[others[i],others[j]]=[others[j],others[i]];}
   const opts=[qid].concat(others.slice(0,3));
   for(let i=opts.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}
@@ -1060,7 +1474,7 @@ async function submitWord(){
   if(match.built.length!==match.targetWord.length)return;
   const word=match.built.map(i=>match.letters[i].ch).join("");
   const ok=word.toLowerCase()===match.targetWord.toLowerCase();
-  await choose(ok?match.correct:(match.correct+1)%4,word);
+  await choose(ok?match.correct:(match.correct+1)%4,word,true);
 }
 function qType(){return match&&match.mode==="bonus"?["kelime","dinle","resim","dinresim"][match.round%4]:match?match.mode:"";}
 function paintBonus(){
@@ -1105,7 +1519,7 @@ function renderQuestion(){
   if(qt==="dart"){
     $("playArea").className="boardWrap";
     const nums=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5].map((n,i)=>{const a=(-90+i*18)*Math.PI/180;return '<span class="num" style="left:'+(50+45.5*Math.cos(a))+'%;top:'+(50+45.5*Math.sin(a))+'%">'+n+'</span>';}).join("");
-    $("playArea").innerHTML='<div class="board" id="board"><div class="wires"></div><div class="ring ringOuter"></div><div class="ring ringInner"></div><div class="bull"></div>'+nums+labels.map((t,i)=>'<button class="target t'+i+'" onclick="choose('+i+')"><span class="letter">'+'ABCD'[i]+'</span><span>'+esc(t)+'</span></button>').join("")+'</div>';
+    $("playArea").innerHTML='<div class="board" id="board"><div class="wires"></div><div class="ring ringOuter"></div><div class="ring ringInner"></div><div class="bull"></div>'+nums+labels.map((t,i)=>'<button class="target t'+i+'" onclick="choose('+i+')"><span class="letter">'+'ABCD'[i]+'</span><span'+(t.length>30?' style="font-size:12px"':t.length>18?' style="font-size:13px"':"")+'>'+esc(t)+'</span></button>').join("")+'</div>';
   }else if(qt==="dinresim"){
     $("playArea").className="listenWrap";
     $("playArea").innerHTML='<button class="listenBtn" id="listenBtn" onclick="speakWord()">🔊 Écouter / Dinle</button><div class="cards">'+match.opts.map((oi,i)=>'<button class="picard" onclick="choose('+i+')"><span class="letter">'+'ABCD'[i]+'</span><span class="pic">'+EMOJI[match.category][oi]+'</span></button>').join("")+'</div>';
@@ -1126,71 +1540,205 @@ function renderQuestion(){
   }
 }
 function speakWord(){
+  try{speakItems([{text:promptText(curItem()),lang:speakLang(),rate:0.95}]);}catch(e){}
+}
+function speakInfo(){
   try{
-    const text=promptText(curItem());
-    const token=updateListenMute()?0:duckMusic(Math.min(9,Math.max(1.8,text.length*0.085)));
-    const u=new SpeechSynthesisUtterance(text);u.lang=speakLang();
-    if(token){u.onend=()=>endSpeechMute(token);u.onerror=()=>endSpeechMute(token);}
-    speechSynthesis.speak(u);
+    const it=curItem(),pLang=speakLang(),aLang=pLang==="fr-FR"?"tr-TR":"fr-FR";
+    speakItems([{text:promptText(it),lang:pLang,rate:0.95},{text:answerText(it),lang:aLang,rate:0.95}]);
   }catch(e){}
 }
-let storyCat=1,storyIdx=0;
-function openStory(){sfx("page");storyCat=1;storyIdx=0;curStatus="story";renderStory();show("scrStory");startPresence();startInvitePoll();}
+let storyCat=1,storyIdx=0,speechVoices=[],speechSeq=0,speechWatchdog=null;
+function loadSpeechVoices(){try{speechVoices=speechSynthesis.getVoices()||[];}catch(e){speechVoices=[];}}
+try{if("speechSynthesis" in window){loadSpeechVoices();speechSynthesis.onvoiceschanged=loadSpeechVoices;}}catch(e){}
+let warnedNoTrVoice=false,warnedNoFrVoice=false;
+function voiceFor(lang){
+  if(!speechVoices.length)loadSpeechVoices();
+  const target=String(lang||"").toLowerCase().replace(/_/g,"-"),prefix=target.slice(0,2);
+  const norm=v=>String(v.lang||"").toLowerCase().replace(/_/g,"-");
+  const byName=v=>String(v.name||"").toLocaleLowerCase("tr-TR");
+  const iso3=prefix==="tr"?"tur":prefix==="fr"?"fra":"";
+  const keys=prefix==="tr"?["türk","turk","emel","filiz","yelda"]:prefix==="fr"?["français","francais","french","thomas","amélie","amelie","audrey","hortense","julie","marie","paul"]:[];
+  return speechVoices.find(v=>norm(v)===target)
+    ||speechVoices.find(v=>norm(v).startsWith(prefix)||(iso3&&norm(v).startsWith(iso3)))
+    ||speechVoices.find(v=>keys.some(k=>byName(v).includes(k)))||null;
+}
+function storyUtterance(text,lang,rate){
+  const u=new SpeechSynthesisUtterance(text);
+  const isTr=String(lang||"").startsWith("tr");
+  u.lang=lang;u.rate=(rate||0.92)*(isTr?0.94:1);u.volume=1;u.pitch=1;
+  const v=voiceFor(lang);if(v)u.voice=v;
+  else if(isTr&&speechVoices.length&&!warnedNoTrVoice){
+    warnedNoTrVoice=true;
+    showNotifyToast("🇹🇷 Türkçe ses bulunamadı / Voix turque introuvable","Bu cihazda Türkçe ses yok, Türkçe Fransız sesiyle okunabilir. Cihazın ses ayarlarından Türkçe sesi indir. / Installe la voix turque dans les réglages de l'appareil.");
+  }
+  else if(!isTr&&speechVoices.length&&!warnedNoFrVoice){
+    warnedNoFrVoice=true;
+    showNotifyToast("🇫🇷 Fransızca ses bulunamadı / Voix française introuvable","Bu cihazda Fransızca ses yok, Fransızca çalmayabilir. Cihazın ses ayarlarından Fransızca sesi indir. / Installe la voix française dans les réglages de l'appareil.");
+  }
+  return u;
+}
+function speakItems(items){
+  const seq=++speechSeq;
+  clearTimeout(speechWatchdog);
+  let wasSpeaking=false;
+  try{wasSpeaking=!!(speechSynthesis.speaking||speechSynthesis.pending);speechSynthesis.cancel();}catch(e){}
+  const totalChars=items.reduce((a,it)=>a+String(it.text||"").length,0);
+  const token=duckMusic(Math.min(240,Math.max(4,totalChars*0.14+items.length)));
+  let idx=0;
+  const finish=()=>{
+    if(seq!==speechSeq)return;
+    clearTimeout(speechWatchdog);
+    if(token)endSpeechMute(token);
+  };
+  const next=()=>{
+    if(seq!==speechSeq)return;
+    if(idx>=items.length){finish();return;}
+    const item=items[idx++];
+    const u=storyUtterance(item.text,item.lang,item.rate);
+    let done=false,started=false,checks=0,checkInt=null;
+    const advance=err=>{
+      if(done||seq!==speechSeq)return;
+      done=true;clearTimeout(speechWatchdog);if(checkInt)clearInterval(checkInt);
+      const code=err&&err.error;
+      if(code&&code!=="canceled"&&code!=="interrupted"){
+        const isFrItem=String(item.lang||"").startsWith("fr");
+        showNotifyToast(isFrItem?"🔇 Fransızca ses okunamadı / Voix française impossible":"🔇 Ses okunamadı / Voix impossible",
+          isFrItem?"Cihazda Fransızca ses olmayabilir. Ses ayarlarından Fransızca sesi indir, sessiz modu kapat, tekrar dene."
+                  :"Tabletin sesini aç, sessiz modu kapat, sonra tekrar dene.");
+        finish();return;
+      }
+      next();
+    };
+    u.onstart=()=>{started=true;};
+    u.onend=()=>advance();
+    u.onerror=advance;
+    speechWatchdog=setTimeout(()=>advance(),Math.min(30000,Math.max(7000,String(item.text||"").length*220+3500)));
+    checkInt=setInterval(()=>{
+      if(done||seq!==speechSeq){clearInterval(checkInt);return;}
+      try{if(speechSynthesis.speaking||speechSynthesis.pending)started=true;}catch(e){}
+      if(started){clearInterval(checkInt);return;}
+      if(++checks>=35){
+        clearInterval(checkInt);
+        if(!started&&!done){
+          try{speechSynthesis.cancel();}catch(e){}
+          advance({error:"not-started"});
+        }
+      }
+    },120);
+    try{if(speechSynthesis.resume)speechSynthesis.resume();speechSynthesis.speak(u);}catch(e){advance({error:"synthesis-failed"});}
+  };
+  setTimeout(next,wasSpeaking?280:160);
+}
+function openStory(){sfx("page");storyCat=1;storyIdx=Math.floor(drawFromLibrary(1,"hikayeFr")[0]/10);curStatus="story";renderStory();show("scrStory");startPresence();startInvitePoll();}
 function backToMenu(){stopStory();curStatus="menu";show("scrMode");sendPresence();}
+let learnTopic="harfler",learnNumRange="0-20";
+function openLearn(){sfx("page");curStatus="learn";renderLearn();show("scrLearn");startPresence();startInvitePoll();}
+function renderLearn(){
+  document.querySelectorAll("#learnChips .chip").forEach(b=>b.classList.toggle("sel",b.dataset.learn===learnTopic));
+  document.querySelectorAll("#learnRangeChips .chip").forEach(b=>b.classList.toggle("sel",b.dataset.range===learnNumRange));
+  $("learnRangeChips").classList.toggle("hidden",learnTopic!=="sayilar");
+  const grid=$("learnGrid"),note=$("learnNote");
+  if(learnTopic==="sayilar"){
+    const values=learnNumRange==="yuzler"?[100,200,300,400,500,600,700,800,900,1000]
+      :(()=>{const[a,b]=learnNumRange.split("-").map(Number);return Array.from({length:b-a+1},(_,i)=>a+i);})();
+    note.textContent="0-100 tek tek öğren, sonra yüzler: 100, 200, 300 ... 1000. Dikkat: 70 = soixante-dix (60+10), 80 = quatre-vingts (4x20), 90 = quatre-vingt-dix (4x20+10).";
+    grid.innerHTML=values.map(n=>'<div class="learnCard"><div class="learnBig">'+n+'</div><div class="learnFr">🇫🇷 '+esc(frNumWord(n))+'</div><div class="learnTr">🇹🇷 '+esc(trNumWord(n))+'</div><div class="muted learnPron">🇫🇷 Okunuş: '+esc(frNumPron(n))+'<br>🇹🇷 Okunuş: '+esc(trNumPron(n))+'</div><div class="learnBtns"><button onclick="speakLearnNumber('+n+',\'fr\')">🔊 🇫🇷</button><button onclick="speakLearnNumber('+n+',\'tr\')">🔊 🇹🇷</button><button onclick="speakLearnNumber('+n+',\'both\')">🔊 İkisi</button></div></div>').join("");
+    return;
+  }
+  if(learnTopic==="harfler"){
+    note.textContent="Alphabet français : 26 lettres • Fransız alfabesi 26 harf, Türk alfabesi 29 harf. Ç Ğ İ Ö Ş Ü Türkçede var, Q W X Fransızcada var.";
+    grid.innerHTML=LEARN_LETTERS.map((it,i)=>'<div class="learnCard"><div class="learnBig">'+esc(it[0])+'</div><div class="learnFr">🇫🇷 okunuşu: '+esc(it[1])+'</div><div class="learnTr">🇹🇷 okunuşu: '+esc(it[2])+'</div><div class="learnBtns"><button onclick="speakLearn('+i+',\'fr\')">🔊 🇫🇷</button><button onclick="speakLearn('+i+',\'tr\')">🔊 🇹🇷</button><button onclick="speakLearn('+i+',\'both\')">🔊 İkisi</button></div></div>').join("");
+    return;
+  }
+  const cat=learnTopic==="hayvanlar"?4:6;
+  note.textContent=catLabel(cat)+" • Kütüphanede "+DATA[cat].length+" tane var. Lobide kategori seçip arkadaşınla da oynayabilirsin.";
+  grid.innerHTML=DATA[cat].map((it,i)=>'<div class="learnCard"><div class="learnBig">'+EMOJI[cat][i]+'</div><div class="learnFr">🇫🇷 '+esc(it[0])+'</div><div class="learnTr">🇹🇷 '+esc(it[1])+'</div><div class="muted learnPron">🇫🇷 Okunuş: '+esc(it[2])+'<br>🇹🇷 Okunuş: '+esc(PRON[cat][i])+'</div><div class="learnBtns"><button onclick="speakLearn('+i+',\'fr\')">🔊 🇫🇷</button><button onclick="speakLearn('+i+',\'tr\')">🔊 🇹🇷</button><button onclick="speakLearn('+i+',\'both\')">🔊 İkisi</button></div></div>').join("");
+}
+document.querySelectorAll("#learnChips .chip").forEach(b=>b.onclick=()=>{sfx("page");learnTopic=b.dataset.learn;renderLearn();});
+document.querySelectorAll("#learnRangeChips .chip").forEach(b=>b.onclick=()=>{sfx("page");learnNumRange=b.dataset.range;renderLearn();});
+function speakLearnNumber(n,which){
+  try{
+    const items=[];
+    if(which==="fr"||which==="both")items.push({text:frNumWord(n),lang:"fr-FR",rate:0.9});
+    if(which==="tr"||which==="both")items.push({text:trNumWord(n),lang:"tr-TR",rate:0.9});
+    speakItems(items);
+  }catch(e){}
+}
+function speakLearn(i,which){
+  try{
+    let frText,trText;
+    if(learnTopic==="harfler"){frText=LEARN_LETTERS[i][0];trText=LEARN_LETTERS[i][2];}
+    else{
+      const cat=learnTopic==="hayvanlar"?4:6;
+      frText=DATA[cat][i][0];trText=DATA[cat][i][1];
+    }
+    const items=[];
+    if(which==="fr"||which==="both")items.push({text:frText,lang:"fr-FR",rate:0.9});
+    if(which==="tr"||which==="both")items.push({text:trText,lang:"tr-TR",rate:0.9});
+    speakItems(items);
+  }catch(e){}
+}
 function pickStory(i){sfx("page");storyIdx=i;renderStory();}
+function prevStory(){sfx("page");const n=STORY_TITLES[storyCat].length;storyIdx=(storyIdx-1+n)%n;renderStory();}
+function nextStory(){sfx("page");const n=STORY_TITLES[storyCat].length;storyIdx=(storyIdx+1)%n;renderStory();}
+function randomStory(){sfx("page");storyIdx=Math.floor(drawFromLibrary(storyCat,"hikayeFr")[0]/10);renderStory();}
+function markStorySeen(){
+  const lib=loadLibrary(),entry=libraryEntry(lib,"story"+storyCat);
+  if(!entry.seen.includes(storyIdx))entry.seen.push(storyIdx);
+  entry.last=[storyIdx];
+  saveLibrary(lib);
+  return entry;
+}
 function renderStory(){
   stopStory();
   document.querySelectorAll("#storyCatChips .chip").forEach(b=>b.classList.toggle("sel",+b.dataset.scat===storyCat));
   const titles=STORY_TITLES[storyCat];
-  $("storyPick0").textContent="1. "+titles[0][0]+" / "+titles[0][1];
-  $("storyPick1").textContent="2. "+titles[1][0]+" / "+titles[1][1];
-  $("storyPick0").classList.toggle("sel",storyIdx===0);
-  $("storyPick1").classList.toggle("sel",storyIdx===1);
+  if(storyIdx>=titles.length)storyIdx=0;
+  const entry=markStorySeen();
+  const seenCount=entry.seen.filter(i=>i<titles.length).length;
+  const totalTales=Object.values(STORY_TITLES).reduce((a,v)=>a+v.length,0);
+  $("storySelect").innerHTML=titles.map((t,i)=>'<option value="'+i+'"'+(i===storyIdx?' selected':'')+'>'+(i+1)+'. '+esc(t[0])+' / '+esc(t[1])+'</option>').join("");
+  $("storySelect").value=String(storyIdx);
+  $("storyLibInfo").textContent="📚 Masal kütüphanesi: "+totalTales+" masal • Bu seviyede "+titles.length+" masal, "+seenCount+" açıldı, "+(titles.length-seenCount)+" yeni kaldı. Yeni masal getir, açılmamış masal çeker.";
   $("storyTitle").textContent=titles[storyIdx][0]+" / "+titles[storyIdx][1];
   const items=STORIES[storyCat].slice(storyIdx*10,storyIdx*10+10);
   $("storyList").innerHTML=items.map((it,i)=>'<div class="storyPair"><span class="storyNum">'+(i+1)+'</span><div class="storyFr">🇫🇷 '+esc(it[0])+'</div><div class="storyTr">🇹🇷 '+esc(it[1])+'</div><div class="storyBtns"><button onclick="speakSentenceFr('+i+')">🔊 🇫🇷 Écouter / Dinle</button><button onclick="speakSentenceTr('+i+')">🔊 🇹🇷 Écouter / Dinle</button><button onclick="speakSentence('+i+')">🔊 🇫🇷🇹🇷 Les deux / İkisi</button></div></div>').join("");
 }
-document.querySelectorAll("#storyCatChips .chip").forEach(b=>b.onclick=()=>{sfx("page");storyCat=+b.dataset.scat;storyIdx=0;renderStory();});
-function storyUtterance(text,lang){
-  const u=new SpeechSynthesisUtterance(text);u.lang=lang;u.rate=0.92;return u;
-}
+document.querySelectorAll("#storyCatChips .chip").forEach(b=>b.onclick=()=>{sfx("page");storyCat=+b.dataset.scat;storyIdx=Math.floor(drawFromLibrary(storyCat,"hikayeFr")[0]/10);renderStory();});
 function speakSentenceFr(i){
   try{const it=STORIES[storyCat][storyIdx*10+i];
-    speechSynthesis.cancel();const token=duckMusic(12);
-    const u=storyUtterance(it[0],"fr-FR");u.onend=()=>endSpeechMute(token);u.onerror=()=>endSpeechMute(token);
-    speechSynthesis.speak(u);
+    speakItems([{text:it[0],lang:"fr-FR"}]);
   }catch(e){}
 }
 function speakSentenceTr(i){
   try{const it=STORIES[storyCat][storyIdx*10+i];
-    speechSynthesis.cancel();const token=duckMusic(12);
-    const u=storyUtterance(it[1],"tr-TR");u.onend=()=>endSpeechMute(token);u.onerror=()=>endSpeechMute(token);
-    speechSynthesis.speak(u);
+    speakItems([{text:it[1],lang:"tr-TR"}]);
   }catch(e){}
 }
 function speakSentence(i){
   try{const it=STORIES[storyCat][storyIdx*10+i];
-    speechSynthesis.cancel();const token=duckMusic(20);
-    speechSynthesis.speak(storyUtterance(it[0],"fr-FR"));
-    const u2=storyUtterance(it[1],"tr-TR");u2.onend=()=>endSpeechMute(token);u2.onerror=()=>endSpeechMute(token);
-    speechSynthesis.speak(u2);
+    speakItems([{text:it[0],lang:"fr-FR"},{text:it[1],lang:"tr-TR"}]);
   }catch(e){}
 }
 function speakStoryAll(){
-  try{speechSynthesis.cancel();const token=duckMusic(180);
-    const items=STORIES[storyCat].slice(storyIdx*10,storyIdx*10+10);
-    items.forEach((it,idx)=>{
-      speechSynthesis.speak(storyUtterance(it[0],"fr-FR"));
-      const u=storyUtterance(it[1],"tr-TR");
-      if(idx===items.length-1){u.onend=()=>endSpeechMute(token);u.onerror=()=>endSpeechMute(token);}
-      speechSynthesis.speak(u);
+  try{
+    const items=[];
+    STORIES[storyCat].slice(storyIdx*10,storyIdx*10+10).forEach(it=>{
+      items.push({text:it[0],lang:"fr-FR"});
+      items.push({text:it[1],lang:"tr-TR"});
     });
+    speakItems(items);
   }catch(e){}
 }
-function stopStory(){try{speechSynthesis.cancel();endSpeechMute();}catch(e){}}
-async function choose(i,text){
+function stopStory(){
+  speechSeq++;clearTimeout(speechWatchdog);
+  try{speechSynthesis.cancel();}catch(e){}
+  endSpeechMute();
+}
+async function choose(i,text,allowLate){
   if(!match||match.revealed||match.myChoice!==null)return;
-  if(now()-match.roundStartedAt>roundLimitMs())return;
+  if(!allowLate&&now()-match.roundStartedAt>roundLimitMs())return;
   match.myChoice=i;match.myText=text||null;sfx(qType()==="dart"?"dart":"tap");paintChoices();
   $("gameStatus").textContent=match.oppChoice===null?"En attente de l'adversaire / Rakip bekleniyor":"";
   if(match.type==="online"){
@@ -1370,7 +1918,8 @@ function opponentLeft(){
   $("resultText").textContent="L'adversaire est parti / Rakip ayrıldı";
   $("resultScore").textContent=match?match.scores[0]+" — "+match.scores[1]:"";
   $("shareCard").classList.add("hidden");
-  match=null;knownActivePlayers=null;lastPlayerWatchFetch=0;curStatus="result";show("scrResult");
+  rememberOpponent();
+  match=null;knownActivePlayers=null;lastPlayerWatchFetch=0;curStatus="result";show("scrResult");paintRematch();
 }
 async function recordStats(a,b){
   try{
@@ -1407,8 +1956,8 @@ function buildShare(a,b){
   }else if(a<b){
     headline="💪 Je reviendrai plus fort sur Parle Türkçe ! / Parle Türkçe'de daha güçlü döneceğim!";
     title="💪 Plus fort la prochaine fois / Bir dahaki sefere daha güçlü";
-    invite="Partage et demande ta revanche ! / Paylaş ve rövanşını iste!";
-    btn="📣 Demander ma revanche / Rövanşımı iste";
+    invite="Partage ton résultat, puis demande ta revanche avec le bouton vert ! / Sonucunu paylaş, sonra yeşil düğmeyle rövanşını iste!";
+    btn="📣 Partager mon résultat / Sonucumu paylaş";
     titleFr="💪 Plus fort la prochaine fois";titleTr="Bir dahaki sefere daha güçlü";
   }else{
     headline="🤝 Beau match sur Parle Türkçe ! / Parle Türkçe'de güzel maçtı!";
@@ -1568,10 +2117,11 @@ function showResult(){
   buildShare(a,b);
   if(match.type==="online"&&match.isHost)fb("games/"+match.id,"PATCH",{status:"finished"}).catch(()=>{});
   if(!match.recorded){match.recorded=true;recordStats(a,b);}
-  match=null;knownActivePlayers=null;lastPlayerWatchFetch=0;curStatus="result";show("scrResult");
+  rememberOpponent();
+  match=null;knownActivePlayers=null;lastPlayerWatchFetch=0;curStatus="result";show("scrResult");paintRematch();
 }
 async function leaveMatch(){
-  clearListenMute();
+  clearListenMute();try{stopStory();}catch(e){}
   if(match&&match.type==="online"){
     try{await fb("games/"+match.id,"PATCH",{leftBy:me,status:"left"});}catch(e){}
   }
@@ -1579,11 +2129,47 @@ async function leaveMatch(){
 }
 function backLobby(){enterMode(mode);}
 async function backMode(){
-  clearListenMute();clearInterval(lobbyPoll);clearInterval(matchPoll);clearInterval(timerInt);
+  clearListenMute();try{stopStory();}catch(e){}clearInterval(lobbyPoll);clearInterval(matchPoll);clearInterval(timerInt);
   curStatus="menu";match=null;
   if(sentInvite){const s=sentInvite;sentInvite=null;try{await fb("invites/"+s.id,"PATCH",{status:"cancelled"});}catch(e){}}
+  paintRematch();
   show("scrMode");startPresence();startInvitePoll();
 }
+/* ===== En başa dönüş / Retour à l'accueil ===== */
+function goStart(){
+  sfx("page");clearListenMute();try{stopStory();}catch(e){}
+  clearInterval(lobbyPoll);clearInterval(matchPoll);clearInterval(timerInt);
+  if(myName)$("inpName").value=myName;
+  if(mySurname)$("inpSurname").value=mySurname;
+  if(myIg)$("inpIg").value="@"+myIg;
+  paintOrigin();curStatus="menu";show("scrName");
+  try{window.scrollTo(0,0);}catch(e){}
+}
+async function goHome(){
+  if(curScreen==="scrName")return;
+  if(match&&(curScreen==="scrGame"||curScreen==="scrInfo")){
+    if(!confirm("Quitter la partie et revenir à l'accueil ? / Maçtan çıkıp ana sayfaya dönmek istiyor musun?"))return;
+  }
+  sfx("page");clearListenMute();try{stopStory();}catch(e){}
+  clearInterval(lobbyPoll);clearInterval(matchPoll);clearInterval(timerInt);
+  if(match&&match.type==="online"){
+    try{await fb("games/"+match.id,"PATCH",{leftBy:me,status:"left"});}catch(e){}
+  }
+  match=null;
+  if(sentInvite){const s=sentInvite;sentInvite=null;try{await fb("invites/"+s.id,"PATCH",{status:"cancelled"});}catch(e){}}
+  curStatus="menu";paintRematch();show("scrMode");startPresence();startInvitePoll();
+  try{window.scrollTo(0,0);}catch(e){}
+}
+/* Telefonun geri tuşu oyundan çıkarmasın, bir ekran geri gitsin */
+try{history.pushState({pt:1},"");}catch(e){}
+window.addEventListener("popstate",()=>{
+  if(curScreen==="scrName")return;
+  try{history.pushState({pt:1},"");}catch(e){}
+  if(curScreen==="scrGame"||curScreen==="scrInfo")leaveMatch();
+  else if(curScreen==="scrLobby"||curScreen==="scrResult")backMode();
+  else if(curScreen==="scrStory"||curScreen==="scrLearn")backToMenu();
+  else if(curScreen==="scrMode")goStart();
+});
 window.addEventListener("pagehide",()=>{
   try{fetch(DB+"/players/"+me+".json",{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:"offline",lastSeen:0}),keepalive:true});}catch(e){}
 });
