@@ -228,13 +228,8 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 #scrMode .modeBtn.bonusBtn{background:linear-gradient(135deg,#22c55e,#15803d 55%,#14532d);border:3px solid #ffd84d;box-shadow:0 14px 30px #22c55e55}
 .bonusBar{background:linear-gradient(135deg,#14532d,#166534);border:2px solid #4ade80;border-radius:16px;padding:10px 8px;text-align:center;font-weight:900;font-size:16px;line-height:1.45}
 .shareHint{font-size:13px;opacity:.9;line-height:1.45;margin:10px 2px 0}
-.followCard{text-align:center;border:2px solid #f2b705;background:linear-gradient(160deg,#3b1030,#1d1030 60%,#14213d)}
-.followLock{font-size:44px;line-height:1;margin:4px 0 8px}
-.followSteps{text-align:left;line-height:1.65;font-weight:700;background:#ffffff10;border:1px solid #ffffff22;border-radius:16px;padding:12px 14px;margin:14px 0}
-.followBtn{display:block;text-decoration:none;text-align:center;border-radius:16px;padding:18px 16px;font-size:19px;font-weight:950;color:#fff;background:linear-gradient(135deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf 85%,#4f5bd5);box-shadow:0 12px 28px #d6297666}
-.followBtn:active{transform:scale(.98)}
-#followDoneBtn{margin-top:12px}
-#followDoneBtn:disabled{opacity:.45;filter:grayscale(.6)}
+.igBtn{display:block;text-decoration:none;text-align:center;border-radius:16px;padding:14px 16px;font-size:17px;font-weight:950;color:#fff;background:linear-gradient(135deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf 85%,#4f5bd5);box-shadow:0 12px 28px #d6297666;margin-top:14px}
+.igBtn:active{transform:scale(.98)}
 .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .photoPick{display:flex;align-items:center;gap:14px;margin:14px 0;text-align:left}
 #photoPreview{width:78px;height:78px;flex:0 0 78px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;background:#0d1526;border:3px solid #ffd84d;overflow:hidden}
@@ -253,20 +248,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 <section id="scrName" class="screen on">
   <h1>Parle Türkçe</h1>
   <p class="sub">Joue en français et en turc / Fransızca ve Türkçe oyna</p>
-  <div class="card followCard" id="followCard">
-    <div class="followLock">🔒</div>
-    <h2>Suis-nous d'abord / Önce Takip Et</h2>
-    <p class="muted">🇫🇷 Pour jouer, suis d'abord <b>@parle.turkce</b> sur Instagram.<br>🇹🇷 Oynamak için önce Instagram'da <b>@parle.turkce</b> hesabını takip et.</p>
-    <div class="followSteps">
-      1️⃣ Touche le bouton Instagram / Instagram düğmesine bas<br>
-      2️⃣ Suis le compte / Hesabı takip et<br>
-      3️⃣ Reviens ici et entre dans le jeu / Buraya dön, oyuna gir 🎮
-    </div>
-    <a class="followBtn" href="https://www.instagram.com/parle.turkce" target="_blank" rel="noopener" onclick="markFollowOpened()">📸 Suivre @parle.turkce<br>@parle.turkce'yi Takip Et</a>
-    <button class="enterBtn" id="followDoneBtn" onclick="confirmFollow()" disabled>✅ J'ai suivi, entrer / Takip Ettim, Oyuna Gir</button>
-    <p id="followErr" class="muted center">Le bouton vert s'ouvre après le passage sur Instagram. / Yeşil düğme, Instagram'a gittikten sonra açılır.</p>
-  </div>
-  <div class="card hidden" id="nameCard">
+  <div class="card" id="nameCard">
     <label for="inpName">Prénom / İsim</label>
     <input id="inpName" autocomplete="given-name" maxlength="30" placeholder="Prénom / İsim" onkeydown="if(event.key==='Enter')saveName()">
     <label for="inpSurname">Nom / Soy isim</label>
@@ -291,10 +273,11 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <button class="enterBtn" onclick="saveName()">🎮 Entrer dans le jeu / Oyuna Gir</button>
     <p id="nameErr" class="muted center"></p>
   </div>
-  <div class="aboutCard hidden" id="aboutCard">
+  <div class="aboutCard" id="aboutCard">
     <h2>ℹ️ À propos / Hakkımızda</h2>
     <p>🇫🇷 <b>Parle Türkçe</b> rapproche les francophones et les turcophones autour d'un jeu simple et joyeux. Notre objectif : apprendre les mots du quotidien en jouant, écouter la prononciation, découvrir l'autre culture et créer de vrais échanges entre les deux langues. Notre vision : faire de chaque partie un petit pont entre la France et la Turquie, où l'on apprend sans peur de se tromper et où chaque mot rapproche les personnes.</p>
     <p>🇹🇷 <b>Parle Türkçe</b>, Fransızca ve Türkçe konuşanları basit ve eğlenceli bir oyunda buluşturur. Amacımız: günlük kelimeleri oynayarak öğretmek, telaffuzu duyurmak, diğer kültürü tanıtmak ve iki dil arasında gerçek bir bağ kurmak. Vizyonumuz: her oyunu Fransa ile Türkiye arasında küçük bir köprü yapmak; hata yapmaktan korkmadan öğrenilen, her kelimenin insanları birbirine yaklaştırdığı bir alan oluşturmak.</p>
+    <a class="igBtn" href="https://www.instagram.com/parle.turkce" target="_blank" rel="noopener">📸 @parle.turkce<br>Suis-nous / Bizi takip et</a>
   </div>
 </section>
 
@@ -323,7 +306,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
 <section id="scrStory" class="screen">
   <div class="row">
     <button class="btn2 leave" onclick="backToMenu()">← Retour / Geri</button>
-    <span class="pill">v39 · Ses 3 · Fransız Kafe</span>
+    <span class="pill">v40 · Ses 3 · Fransız Kafe</span>
   </div>
   <div class="inviteBoxGlobal"></div>
   <h1 style="font-size:31px">📖 Histoire / Hikaye</h1>
@@ -351,7 +334,7 @@ background:#0f172ae8;color:#fff;border:3px solid #fff;font-size:clamp(13px,3.8vw
     <span id="conn" class="pill" style="cursor:pointer" onclick="enterMode(mode)">…</span>
   </div>
   <div id="connErr" class="muted center"></div>
-  <div class="muted center">v39 · Ses 3 · Fransız Kafe</div>
+  <div class="muted center">v40 · Ses 3 · Fransız Kafe</div>
   <h1 id="lobbyTitle" style="font-size:27px;margin:2px 0"></h1>
   <div class="card">
     <h2>Catégorie / Kategori</h2>
@@ -528,42 +511,8 @@ function setConn(ok,err){
   const ce=$("connErr");
   if(ce)ce.textContent=ok?"":("Erreur / Hata: "+(err||"")+" — touche le texte rouge pour réessayer / tekrar denemek için kırmızı yazıya bas");
 }
-let followOpenedAt=0;
-function hasFollowed(){return localStorage.getItem("pt_followed")==="1";}
-function paintFollowGate(){
-  const ok=hasFollowed();
-  $("followCard").classList.toggle("hidden",ok);
-  $("nameCard").classList.toggle("hidden",!ok);
-  $("aboutCard").classList.toggle("hidden",!ok);
-}
-function enableFollowDone(){
-  if(!followOpenedAt)return;
-  $("followDoneBtn").disabled=false;
-  $("followErr").textContent="✅ Tu peux entrer. / Artık oyuna girebilirsin.";
-}
-function markFollowOpened(){
-  followOpenedAt=Date.now();
-  $("followErr").textContent="📸 Suis le compte, puis reviens ici. / Hesabı takip et, sonra buraya dön.";
-  setTimeout(enableFollowDone,5000);
-}
-document.addEventListener("visibilitychange",()=>{
-  if(followOpenedAt&&!document.hidden&&Date.now()-followOpenedAt>1500)enableFollowDone();
-});
-function confirmFollow(){
-  if($("followDoneBtn").disabled)return;
-  localStorage.setItem("pt_followed","1");
-  paintFollowGate();sfx("welcome");
-  try{window.scrollTo(0,0);}catch(e){}
-}
-function requireFollow(){
-  if(hasFollowed())return true;
-  show("scrName");paintFollowGate();
-  $("followErr").textContent="🔒 Suis d'abord @parle.turkce. / Önce @parle.turkce hesabını takip et.";
-  return false;
-}
-paintFollowGate();
 
-/* ===== Musique et sons / Müzik ve sesler v39 ===== */
+/* ===== Musique et sons / Müzik ve sesler v40 ===== */
 let AC=null,musicGain=null,sfxGain=null,musicTimer=null,musicStep=0,nextNoteTime=0;
 let baseMusicGain=0.5,listenMute=false,speechMute=false,speechMuteTimer=null,speechMuteToken=0;
 let soundOn=localStorage.getItem("pt_sound")!=="0",lastTickSec=-1,lastInviteSoundId="";
@@ -744,7 +693,7 @@ $("inpPhoto").addEventListener("change",e=>{
 });
 paintPhotoPreview();
 function saveName(){
-  if(!requireFollow())return;
+  
   myName=$("inpName").value.trim();mySurname=$("inpSurname").value.trim();
   if(!myName||!mySurname){sfx("wrong");$("nameErr").textContent="Écris ton prénom et ton nom. / İsim ve soy ismin ikisini de yaz.";return;}
   if(!myOrigin){sfx("wrong");$("nameErr").textContent="Choisis : turc ou français ? / Seç: Türk müsün Fransız mısın?";return;}
@@ -781,7 +730,7 @@ function placeRank(p){
 }
 function clearInviteBoxes(){$("inviteBox").innerHTML="";document.querySelectorAll(".inviteBoxGlobal").forEach(el=>el.innerHTML="");}
 async function enterMode(m){
-  if(!requireFollow())return;
+  
   clearListenMute();sfx("mode");
   mode=m;sentInvite=null;match=null;curStatus="lobby";paintChips();
   $("lobbyTitle").textContent=MODE_TITLES[m]||m;
@@ -1072,7 +1021,7 @@ function speakWord(){
   }catch(e){}
 }
 let storyCat=1,storyIdx=0;
-function openStory(){if(!requireFollow())return;sfx("page");storyCat=1;storyIdx=0;curStatus="story";renderStory();show("scrStory");startPresence();startInvitePoll();}
+function openStory(){sfx("page");storyCat=1;storyIdx=0;curStatus="story";renderStory();show("scrStory");startPresence();startInvitePoll();}
 function backToMenu(){stopStory();curStatus="menu";show("scrMode");sendPresence();}
 function pickStory(i){sfx("page");storyIdx=i;renderStory();}
 function renderStory(){
