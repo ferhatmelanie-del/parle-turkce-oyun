@@ -1,7 +1,7 @@
 {
   "name": "Parle Türkçe",
   "short_name": "Parle Türkçe",
-  "description": "Fransızca ve Türkçe kelime oyunu. / Jeu de mots français-turc.",
+  "description": "Fransızca ve Türkçe kelime oyunu, her ekranda sohbet, 50 şiir, 50 mini kitap ve güncel günlük burç yorumu. / Jeu de mots français-turc, discussion sur tous les écrans, 50 poèmes, 50 mini-livres et horoscope du jour.",
   "lang": "tr",
   "dir": "ltr",
   "start_url": "./",
