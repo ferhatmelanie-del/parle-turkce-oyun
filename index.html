@@ -1213,10 +1213,12 @@ body.chatOff #chatFab,body.chatOff #chatPreview,body.chatOff #chatGameBtn{displa
 
 
 
-/* ===== v74 Hazır rakipler: isim aynen, küçük ✨ işareti ===== */
+/* ===== v75 Hazır rakipler: 5erli dönüşüm, seviye, kişilik, puan ===== */
 .avatar{overflow:hidden}
 .avatar svg,.chatMiniAvatar svg,#chatAvatar svg{width:100%;height:100%;display:block;border-radius:50%}
 .botBadge{display:inline-block;vertical-align:1px;margin-left:4px;font-size:14px;line-height:1}
+.player .pill{flex:0 1 104px}
+.player .muted{font-size:13px;line-height:1.4}
 .player{align-items:flex-start}
 .player>div:nth-child(2){flex:1;min-width:0}
 .player button{flex:0 1 118px}
@@ -1313,7 +1315,7 @@ body.chatOff #chatFab,body.chatOff #chatPreview,body.chatOff #chatGameBtn{displa
   <p class="horoscopeSourceLine">✨ <span data-tr="Günlük burç kaynağı" data-fr="Source de l'horoscope du jour">Günlük burç kaynağı</span> : <a href="https://sigastra.com" target="_blank" rel="noopener">Sigastra</a></p>
 
   <div class="menuGroup"><div class="menuGroupTitle"><span data-tr="🎮 Oyunlar" data-fr="🎮 Jeux">🎮 Oyunlar</span></div><div class="menuGrid"><button class="modeBtn" data-mode="dart" onclick="enterMode('dart')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="40" cy="52" r="31" fill="#fff"/><circle cx="40" cy="52" r="24" fill="#e5484d"/><circle cx="40" cy="52" r="17" fill="#fff"/><circle cx="40" cy="52" r="10" fill="#e5484d"/><circle cx="40" cy="52" r="4.5" fill="#ffd84d"/><path d="M82 14 L47 45" stroke="#ffd84d" stroke-width="5" stroke-linecap="round"/><path d="M82 14 L70 12 L76 24 Z" fill="#22d3ee"/><path d="M82 14 L84 26 L72 20 Z" fill="#f472b6"/></svg></span><span class="modeTxt"><b data-tr="Dart" data-fr="Fléchettes">Dart</b><small data-tr="Doğru cevaba dart at" data-fr="Lance sur la bonne réponse">Doğru cevaba dart at</small></span></button><button class="modeBtn" data-mode="kelime" onclick="enterMode('kelime')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><rect x="14" y="26" width="36" height="48" rx="7" fill="#fff" transform="rotate(-8 32 50)"/><path d="M22 42h20M22 52h20M22 62h13" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/><rect x="42" y="18" width="36" height="48" rx="7" fill="#ffd84d" transform="rotate(7 60 42)"/><path d="M51 34h18M51 44h18" stroke="#b45309" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="58" r="17" fill="#bae6fd" fill-opacity=".55" stroke="#fff" stroke-width="6"/><path d="M72 70 L86 84" stroke="#f59e0b" stroke-width="9" stroke-linecap="round"/></svg></span><span class="modeTxt"><b data-tr="Kelime Avı" data-fr="Chasse aux Mots">Kelime Avı</b><small data-tr="Doğru kartı seç" data-fr="Choisis la bonne carte">Doğru kartı seç</small></span></button><button class="modeBtn" data-mode="cumle" onclick="enterMode('cumle')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><rect x="13" y="16" width="54" height="64" rx="9" fill="#fff"/><path d="M24 32h32M24 44h32" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/><rect x="24" y="54" width="21" height="8" rx="4" fill="#ffd84d"/><path d="M50 58h7" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/><path d="M62 80 L84 36 L92 44 L70 84 L58 88 Z" fill="#fbbf24"/><path d="M84 36 L92 44 L88 32 Z" fill="#f472b6"/><path d="M62 80 L70 84 L58 88 Z" fill="#334155"/></svg></span><span class="modeTxt"><b data-tr="Cümleyi Tamamla" data-fr="Complète">Cümleyi Tamamla</b><small data-tr="Eksik kelimeyi harflerle bul" data-fr="Trouve le mot avec les lettres">Eksik kelimeyi harflerle bul</small></span></button><button class="modeBtn" data-mode="dinle" onclick="enterMode('dinle')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M20 66V50a28 28 0 0 1 56 0v16" fill="none" stroke="#ffb020" stroke-width="9" stroke-linecap="round"/><rect x="11" y="56" width="17" height="28" rx="8" fill="#f97316"/><rect x="68" y="56" width="17" height="28" rx="8" fill="#f97316"/><circle cx="76" cy="22" r="14" fill="#fff"/><path d="M70 16a8 8 0 0 1 0 12M76 13a12 12 0 0 1 0 18" fill="none" stroke="#0ea5e9" stroke-width="3.5" stroke-linecap="round"/></svg></span><span class="modeTxt"><b data-tr="Dinle ve Bul" data-fr="Écoute">Dinle ve Bul</b><small data-tr="Dinle, anlamını seç" data-fr="Écoute et choisis le sens">Dinle, anlamını seç</small></span></button><button class="modeBtn" data-mode="dinresim" onclick="enterMode('dinresim')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M26 42V34a22 22 0 0 1 44 0v8" fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/><rect x="18" y="36" width="15" height="23" rx="7" fill="#2563eb"/><rect x="63" y="36" width="15" height="23" rx="7" fill="#2563eb"/><rect x="10" y="62" width="23" height="25" rx="5" fill="#fff"/><path d="M16 70l3-5 3 4h4l3-4 3 5a8 8 0 1 1-16 0Z" fill="#fb923c"/><rect x="37" y="62" width="23" height="25" rx="5" fill="#fef3c7"/><circle cx="48" cy="76" r="7" fill="#e5484d"/><path d="M48 69c1-4 5-5 7-4-1 4-4 5-7 4Z" fill="#22c55e"/><rect x="64" y="62" width="23" height="25" rx="5" fill="#e0f2fe"/><circle cx="75" cy="72" r="5" fill="#ffd84d"/><path d="M66 87l6-8 5 5 4-4 5 7Z" fill="#14b8a6"/></svg></span><span class="modeTxt"><b data-tr="Dinle, Resim Bul" data-fr="Écoute Image">Dinle, Resim Bul</b><small data-tr="Dinle, doğru resmi bul" data-fr="Écoute et trouve l'image">Dinle, doğru resmi bul</small></span></button><button class="modeBtn" data-mode="resim" onclick="enterMode('resim')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><rect x="13" y="17" width="70" height="56" rx="9" fill="#bae6fd" stroke="#ffd84d" stroke-width="6"/><circle cx="68" cy="32" r="7" fill="#ffd84d"/><path d="M16 70l18-20 13 13 10-10 23 17Z" fill="#14b8a6"/><path d="M31 43l4-8 5 6h7l5-6 4 8a13 13 0 1 1-25 0Z" fill="#fb923c"/><circle cx="38" cy="50" r="2" fill="#1e293b"/><circle cx="48" cy="50" r="2" fill="#1e293b"/><path d="M34 84h28" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg></span><span class="modeTxt"><b data-tr="Yazıdan Resim Bul" data-fr="Image">Yazıdan Resim Bul</b><small data-tr="Oku, doğru resmi bul" data-fr="Lis et trouve l'image">Oku, doğru resmi bul</small></span></button></div></div><div class="menuGroup"><div class="menuGroupTitle"><span data-tr="⭐ Macera" data-fr="⭐ Aventure">⭐ Macera</span></div><div class="menuGrid"><button class="modeBtn bonusBtn" data-mode="bonus" onclick="enterMode('bonus')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M14 82c16-2 12-18 26-20s16-14 30-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/><path d="M48 8l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2Z" fill="#ffd84d" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/><path d="M20 58c-6-8-20-2-14 8 3 6 14 11 14 11s11-5 14-11c6-10-8-16-14-8Z" fill="#f472b6"/><path d="M76 62c-4-6-15-2-11 6 2 5 11 9 11 9s9-4 11-9c4-8-7-12-11-6Z" fill="#e5484d"/></svg></span><span class="modeTxt"><b data-tr="Bonus Yolculuk" data-fr="Bonus Voyage">Bonus Yolculuk</b><small data-tr="Can, XP, karışık sorular" data-fr="Cœurs, XP, exercices mélangés">Can, XP, karışık sorular</small></span></button><button class="modeBtn coopBtn" data-mode="yikim" onclick="enterMode('yikim')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="20" cy="18" r="10" fill="#ffd84d"/><path d="M12 58l18-16 18 16v24H34V66H26v16H12Z" fill="#fff"/><path d="M8 58l22-20 22 20" fill="none" stroke="#7f1d1d" stroke-width="7" stroke-linecap="round"/><path d="M66 82V58" stroke="#14532d" stroke-width="7" stroke-linecap="round"/><circle cx="66" cy="46" r="17" fill="#22c55e"/><path d="M78 12l3 9 9-3-6 8 8 5-10 2 2 10-8-7-6 8-1-10-10 1 7-8-8-6 10-1Z" fill="#fb923c" stroke="#fff" stroke-width="2"/></svg></span><span class="modeTxt"><b id="coopModeTitle">Ortak Yıkım</b>
-    <small id="coopModeSub">10 bölüm, cevaplar vidalarda</small></span></button></div></div><div class="menuGroup"><div class="menuGroupTitle"><span data-tr="📚 Öğrenme" data-fr="📚 Apprentissage">📚 Öğrenme</span></div><div class="menuGrid"><button class="modeBtn" data-mode="ogren" onclick="openLearn()"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M48 34C38 26 24 24 14 28v42c10-4 24-2 34 6 10-8 24-10 34-6V28c-10-4-24-2-34 6Z" fill="#fff"/><path d="M48 34v42" stroke="#cbd5e1" stroke-width="4"/><path d="M48 12l34 13-34 13L14 25Z" fill="#1e293b"/><path d="M34 32v12c0 6 28 6 28 0V32l-14 6Z" fill="#334155"/><path d="M82 25v18" stroke="#ffd84d" stroke-width="5" stroke-linecap="round"/><circle cx="82" cy="47" r="5" fill="#ffd84d"/><rect x="20" y="52" width="17" height="17" rx="4" fill="#e5484d"/><text x="28.5" y="65" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Arial">A</text><rect x="59" y="52" width="17" height="17" rx="4" fill="#0ea5e9"/><text x="67.5" y="65" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Arial">1</text></svg></span><span class="modeTxt"><b data-tr="Öğren" data-fr="Apprendre">Öğren</b><small data-tr="Harfler, sayılar, hayvanlar, renkler" data-fr="Lettres, nombres, animaux, couleurs">Harfler, sayılar, hayvanlar, renkler</small></span></button><button class="modeBtn" data-mode="hikaye" onclick="openStory()"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="78" cy="18" r="10" fill="#ffd84d"/><circle cx="83" cy="15" r="9" fill="#16294d"/><path d="M18 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff"/><rect x="39" y="34" width="18" height="30" fill="#e2e8f0"/><rect x="29" y="42" width="12" height="22" fill="#cbd5e1"/><rect x="55" y="42" width="12" height="22" fill="#cbd5e1"/><path d="M48 18l10 16H38Z" fill="#e5484d"/><path d="M35 30l8 12H27Z" fill="#f472b6"/><path d="M61 30l8 12H53Z" fill="#f472b6"/><path d="M44 64v-9a4 4 0 0 1 8 0v9Z" fill="#7c3aed"/><path d="M48 70c-9-7-22-8-32-5v20c10-3 23-2 32 5 9-7 22-8 32-5V65c-10-3-23-2-32 5Z" fill="#fff"/><path d="M48 70v20" stroke="#cbd5e1" stroke-width="4"/></svg></span><span class="modeTxt"><b data-tr="Hikayeler" data-fr="Histoires">Hikayeler</b><small data-tr="60 masal, iki dil birlikte" data-fr="60 histoires, deux langues">60 masal, iki dil birlikte</small></span></button><button class="modeBtn libraryBtn" data-mode="kitaplik" onclick="openLibrary('poems','scrMode')"><span class="modePic" aria-hidden="true">📚</span><span class="modeTxt"><b data-tr="Kitaplık: Şiir &amp; Kitap" data-fr="Bibliothèque : poèmes &amp; livres">Kitaplık: Şiir &amp; Kitap</b><small data-tr="50 şiir · 50 mini kitap · iki dil birlikte" data-fr="50 poèmes · 50 mini-livres · deux langues">50 şiir · 50 mini kitap · iki dil birlikte</small></span></button></div></div><p class="verLine">◆ Parle Türkçe · v74 ◆</p>
+    <small id="coopModeSub">10 bölüm, cevaplar vidalarda</small></span></button></div></div><div class="menuGroup"><div class="menuGroupTitle"><span data-tr="📚 Öğrenme" data-fr="📚 Apprentissage">📚 Öğrenme</span></div><div class="menuGrid"><button class="modeBtn" data-mode="ogren" onclick="openLearn()"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M48 34C38 26 24 24 14 28v42c10-4 24-2 34 6 10-8 24-10 34-6V28c-10-4-24-2-34 6Z" fill="#fff"/><path d="M48 34v42" stroke="#cbd5e1" stroke-width="4"/><path d="M48 12l34 13-34 13L14 25Z" fill="#1e293b"/><path d="M34 32v12c0 6 28 6 28 0V32l-14 6Z" fill="#334155"/><path d="M82 25v18" stroke="#ffd84d" stroke-width="5" stroke-linecap="round"/><circle cx="82" cy="47" r="5" fill="#ffd84d"/><rect x="20" y="52" width="17" height="17" rx="4" fill="#e5484d"/><text x="28.5" y="65" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Arial">A</text><rect x="59" y="52" width="17" height="17" rx="4" fill="#0ea5e9"/><text x="67.5" y="65" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Arial">1</text></svg></span><span class="modeTxt"><b data-tr="Öğren" data-fr="Apprendre">Öğren</b><small data-tr="Harfler, sayılar, hayvanlar, renkler" data-fr="Lettres, nombres, animaux, couleurs">Harfler, sayılar, hayvanlar, renkler</small></span></button><button class="modeBtn" data-mode="hikaye" onclick="openStory()"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="78" cy="18" r="10" fill="#ffd84d"/><circle cx="83" cy="15" r="9" fill="#16294d"/><path d="M18 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff"/><rect x="39" y="34" width="18" height="30" fill="#e2e8f0"/><rect x="29" y="42" width="12" height="22" fill="#cbd5e1"/><rect x="55" y="42" width="12" height="22" fill="#cbd5e1"/><path d="M48 18l10 16H38Z" fill="#e5484d"/><path d="M35 30l8 12H27Z" fill="#f472b6"/><path d="M61 30l8 12H53Z" fill="#f472b6"/><path d="M44 64v-9a4 4 0 0 1 8 0v9Z" fill="#7c3aed"/><path d="M48 70c-9-7-22-8-32-5v20c10-3 23-2 32 5 9-7 22-8 32-5V65c-10-3-23-2-32 5Z" fill="#fff"/><path d="M48 70v20" stroke="#cbd5e1" stroke-width="4"/></svg></span><span class="modeTxt"><b data-tr="Hikayeler" data-fr="Histoires">Hikayeler</b><small data-tr="60 masal, iki dil birlikte" data-fr="60 histoires, deux langues">60 masal, iki dil birlikte</small></span></button><button class="modeBtn libraryBtn" data-mode="kitaplik" onclick="openLibrary('poems','scrMode')"><span class="modePic" aria-hidden="true">📚</span><span class="modeTxt"><b data-tr="Kitaplık: Şiir &amp; Kitap" data-fr="Bibliothèque : poèmes &amp; livres">Kitaplık: Şiir &amp; Kitap</b><small data-tr="50 şiir · 50 mini kitap · iki dil birlikte" data-fr="50 poèmes · 50 mini-livres · deux langues">50 şiir · 50 mini kitap · iki dil birlikte</small></span></button></div></div><p class="verLine">◆ Parle Türkçe · v75 ◆</p>
 </section>
 
 
@@ -1455,6 +1457,7 @@ body.chatOff #chatFab,body.chatOff #chatPreview,body.chatOff #chatGameBtn{displa
   </div>
   <div class="card">
     <h2 data-tr="🏆 En çok kazananlar" data-fr="🏆 Plus de victoires">🏆 En çok kazananlar</h2>
+    <p class="muted" style="margin:-6px 0 8px" data-tr="✨ Parle'nin hazır rakipleri de puanlarıyla burada" data-fr="✨ Les adversaires prêtes de Parle y sont aussi, avec leurs points">✨ Parle'nin hazır rakipleri de puanlarıyla burada</p>
     <div id="leaderList"><p class="muted" data-tr="Yükleniyor…" data-fr="Chargement…">Yükleniyor…</p></div>
   </div>
 </section>
@@ -2180,7 +2183,7 @@ function difficultyLabel(d){
 }
 function difficultySeconds(d){return d==="kolay"?30:d==="zor"?12:20;}
 
-/* ===== v74 Hazır rakipler: 36 kadın profili, her an 30 aktif, ✨ işaretiyle belli ===== */
+/* ===== v75 Hazır rakipler: 36 profil, 30 aktif, 5erli gruplar dönüşümlü, ✨ ile belli ===== */
 const BOT_NAMES=[
  ["elif","Elif","Yılmaz"],["zeynep","Zeynep","Arslan"],["deniz","Deniz","Aksoy"],["selin","Selin","Kaya"],
  ["merve","Merve","Şahin"],["ayse","Ayşe","Demir"],["fatma","Fatma","Çelik"],["emine","Emine","Koç"],
@@ -2205,13 +2208,30 @@ const BOT_PROFILES=BOT_NAMES.map(function(n,i){
   ["Cümle Ustası","Maîtresse des phrases"],["Yeni Gezgin","Nouvelle voyageuse"],["Kelime Dostu","Amie des mots"],
   ["Bilge Oyuncu","Joueuse sage"],["Şampiyon Adayı","Future championne"],["Neşeli Oyuncu","Joueuse joyeuse"],
   ["Sakin Güç","Force tranquille"],["Dil Gezgini","Voyageuse des langues"],["Parlak Zihin","Esprit brillant"]];
+ const personalities=[["hizli","⚡ Hızlı","⚡ Rapide"],["sakin","🌿 Sakin","🌿 Calme"],["sakaci","😄 Şakacı","😄 Rigolote"],["azimli","🎯 Azimli","🎯 Déterminée"],["nazik","🌸 Nazik","🌸 Douce"],["rekabetci","🔥 Rekabetçi","🔥 Compétitive"]];
+ const pers=personalities[i%personalities.length];
  return {id:"bot-"+n[0],name:n[1],surname:n[2],origin:i<18?"tr":"fr",zodiac:zodiacs[i%12],
+  level:2+((i*7)%24),personality:pers[0],personalityTr:pers[1],personalityFr:pers[2],
   skill:.42+((i*13)%55)/100,emoji:emojis[i%emojis.length],hair:hairs[i%hairs.length],skin:skins[i%skins.length],
   bg:bgs[i%bgs.length],top:tops[(i+5)%tops.length],style:styles[i%styles.length],
   titleTr:titles[i%titles.length][0],titleFr:titles[i%titles.length][1]};
 });
 function botById(id){return BOT_PROFILES.find(b=>b.id===id)||null;}
 function botFullName(b){return b?(b.name+" "+b.surname).trim():"Parle";}
+function botStats(b){
+ const d=new Date(),mins=d.getHours()*60+d.getMinutes(),seed=hashCode(b.id+"-stats");
+ const playedToday=Math.floor((mins/24)*(.55+b.skill));
+ const games=35+b.level*7+(seed%29)+playedToday;
+ const wins=Math.floor(games*(.28+b.skill*.48));
+ const points=140+b.level*42+(seed%260)+playedToday*9+Math.floor(wins*.7);
+ return {games:games,wins:wins,points:points,level:b.level};
+}
+function botMetaLine(p){
+ if(!p||!p.isBot)return"";
+ const b=botById(p.botId||p.id);if(!b)return"";
+ const st=botStats(b);
+ return '<div class="muted">⭐ '+(isFr()?"Niv. ":"Sv. ")+b.level+' • '+esc(isFr()?b.personalityFr:b.personalityTr)+'<br>🏆 '+st.points+(isFr()?" points":" puan")+'</div>';
+}
 const BOT_AVATAR_CACHE={};
 function botAvatarHtml(b){
  if(!b)return "🤖";
@@ -2240,16 +2260,25 @@ function botAvatarHtml(b){
 }
 function activeBotPlayers(){
  const bucket=Math.floor(Date.now()/240000);
- const rnd=seeded(hashCode("aktif-botlar-"+bucket));
+ const day=Math.floor(Date.now()/86400000);
+ const rnd=seeded(hashCode("hazir-rakipler-"+day));
  const list=BOT_PROFILES.slice();
  for(let i=list.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[list[i],list[j]]=[list[j],list[i]];}
  const modes=["dart","kelime","cumle","dinle","dinresim","resim","bonus","yikim"];
+ const roles=["lobbySame","match","result","lobbyOther","menu","learnStory"];
  return list.slice(0,30).map((b,i)=>{
+  const group=Math.floor(i/5);
+  const role=roles[(group+bucket)%roles.length];
   const otherMode=modes[(bucket+i*3)%modes.length];
-  const status=i<20?"lobby":i<24?"menu":i<27?"learn":"story";
-  const botMode=i<12?(mode||"dart"):otherMode;
-  return [b.id,{name:b.name,surname:b.surname,origin:b.origin,zodiac:b.zodiac,mode:botMode,status:status,
-   category:1+((bucket+i)%6),lastSeen:now(),isBot:true,botId:b.id,skill:b.skill,photo:"",
+  let status="lobby",botMode=otherMode;
+  if(role==="lobbySame"){status="lobby";botMode=mode||"dart";}
+  else if(role==="match"){status="match";}
+  else if(role==="result"){status="result";}
+  else if(role==="menu"){status="menu";}
+  else if(role==="learnStory"){status=i%2?"learn":"story";}
+  return [b.id,{name:b.name,surname:b.surname,origin:b.origin,zodiac:b.zodiac,mode:botMode,status:status,role:role,group:group,
+   category:1+((bucket+i)%6),lastSeen:now(),isBot:true,botId:b.id,skill:b.skill,level:b.level,
+   personality:b.personality,stats:botStats(b),photo:"",
    cosmetics:{frame:"gold",emoji:b.emoji,titleTr:b.titleTr,titleFr:b.titleFr}}];
  });
 }
@@ -2407,7 +2436,7 @@ function alertNewPlayers(list){
 }
 /* ===== Oyuncu önerisi / Suggestion de joueur v62 =====
    İki aktif oyuncu varsa üstte küçük bildirim: bu kişiyle oynamak ister misin? */
-let suggestionTarget=null,suggestionTimer=null;
+let suggestionTarget=null,suggestionTimer=null,botSuggestTimer=null,botSuggestSessionDone=false;
 function suggestCooldownMap(){try{return JSON.parse(localStorage.getItem("pt_suggest_map")||"{}")||{};}catch(e){return{};}}
 function setSuggestCooldown(id,ms){
   const map=suggestCooldownMap(),nowMs=Date.now();
@@ -2430,7 +2459,7 @@ function canSuggestPlayer(id,p){
   if(!myName||match||sentInvite||pendingPlay||inviteSending||acceptingInvite||hostEntering||document.hidden)return false;
   if(!["lobby","menu","story","learn","result"].includes(curStatus))return false;
   if(!p||!["lobby","menu","story","learn","result"].includes(p.status))return false;
-  if(p.isBot&&(curStatus!=="lobby"||Date.now()-(+lsGet("pt_bot_suggest_at")||0)<21600000))return false;
+  if(p.isBot&&(curStatus!=="lobby"||p.status!=="lobby"||p.mode!==mode||Date.now()-(+lsGet("pt_bot_suggest_at")||0)<1800000))return false;
   if(suggestionTarget&&suggestionTarget.id===id)return false;
   const inc=Object.values(invitesCache||{}).some(v=>v&&v.from===id&&v.to===me&&v.status==="pending"&&inviteFresh(v,now()));
   if(inc)return false;
@@ -2444,8 +2473,8 @@ function showPlayerSuggestion(id,p){
   const sugCat=p.status==="lobby"&&p.category>=1&&p.category<=6?p.category:(category||2);
   suggestionTarget={id:id,name:name,origin:p.origin||"",mode:sugMode,category:sugCat,isBot:!!p.isBot,botId:p.botId||id};
   const box=$("suggestBox");if(!box){suggestionTarget=null;return false;}
-  box.innerHTML='<div class="suggestToast" role="status"><b>🎮 '+esc(name)+(p.isBot?' ✨':'')+' ile oynamak ister misin?</b>'
-    +'<div class="muted">Tu veux jouer avec '+esc(name)+' ? • '+flag(p.origin)+esc(notifyPlace(p))+'</div>'
+  box.innerHTML='<div class="suggestToast" role="status"><b>🎮 '+esc(name)+(p.isBot?' ✨ seni oyuna çağırıyor, oynamak ister misin?':' ile oynamak ister misin?')+'</b>'
+    +'<div class="muted">Tu veux jouer avec '+esc(name)+' ? • '+flag(p.origin)+esc(notifyPlace(p))+(p.isBot?' • ✨ Hazır rakip':'')+'</div>'
     +'<div class="muted" style="font-weight:800;color:#bbf7d0">'+esc(MODE_TITLES[sugMode]||sugMode)+' • '+esc(catLabel(sugCat))+'</div>'
     +'<div class="suggestBtns"><button class="suggestPlay" onclick="acceptSuggestion()">✅ Oyna / Jouer</button>'
     +'<button class="btn2" onclick="dismissSuggestion()">⏰ Şimdi değil / Pas maintenant</button></div></div>';
@@ -2490,7 +2519,16 @@ function trySuggestFromActive(active){
     .filter(([id,p])=>canSuggestPlayer(id,p))
     .sort((a,b)=>placeRank(a[1])-placeRank(b[1])||((a[1].isBot?1:0)-(b[1].isBot?1:0)));
   if(!candidates.length)return false;
-  return showPlayerSuggestion(candidates[0][0],candidates[0][1]);
+  const cand=candidates[0];
+  if(cand[1].isBot&&!botSuggestSessionDone){
+    if(botSuggestTimer)return false;
+    botSuggestTimer=setTimeout(()=>{botSuggestTimer=null;botSuggestSessionDone=true;
+      const fresh=activeBotPlayers().find(([id,p])=>id===cand[0]&&p.status==="lobby"&&p.mode===mode);
+      if(fresh&&canSuggestPlayer(fresh[0],fresh[1]))showPlayerSuggestion(fresh[0],fresh[1]);
+    },7000);
+    return false;
+  }
+  return showPlayerSuggestion(cand[0],cand[1]);
 }
 function checkNewPlayers(players){
   if(!myName||curStatus==="idle")return;
@@ -2567,12 +2605,13 @@ async function enterMode(m){
 }
 function renderLeaders(players){
   const num=v=>{const n=Number(v);return Number.isFinite(n)&&n>0?Math.floor(n):0;};
-  const rows=Object.entries(players||{}).filter(([id,p])=>p&&p.stats&&num(p.stats.games)>0)
-    .map(([id,p])=>({id:id,name:((String(p.name||"")+" "+String(p.surname||"")).trim()||"?"),origin:String(p.origin||""),ig:String(p.ig||""),photo:p.photo||"",cosmetics:p.cosmetics,wins:num(p.stats.wins),points:num(p.stats.points),games:num(p.stats.games)}))
-    .sort((x,y)=>y.wins-x.wins||y.points-x.points).slice(0,10);
+  const realRows=Object.entries(players||{}).filter(([id,p])=>p&&p.stats&&num(p.stats.games)>0)
+    .map(([id,p])=>({id:id,isBot:false,name:((String(p.name||"")+" "+String(p.surname||"")).trim()||"?"),origin:String(p.origin||""),ig:String(p.ig||""),photo:p.photo||"",cosmetics:p.cosmetics,wins:num(p.stats.wins),points:num(p.stats.points),games:num(p.stats.games)}));
+  const botRows=activeBotPlayers().map(([id,p])=>({id:id,botId:id,isBot:true,name:p.name+" "+p.surname,origin:p.origin,ig:"",photo:"",cosmetics:p.cosmetics,wins:p.stats.wins,points:p.stats.points,games:p.stats.games,level:p.level}));
+  const rows=realRows.concat(botRows).sort((x,y)=>y.points-x.points||y.wins-x.wins).slice(0,15);
   const medals=["🥇","🥈","🥉"];
   $("leaderList").innerHTML=rows.length?rows.map((r,i)=>
-    '<div class="player"><div class="avatar'+(r.id===me?" myAvatar":"")+(r.cosmetics&&r.cosmetics.frame?" frame-"+esc(r.cosmetics.frame):"")+'">'+avatarHtml(r.photo,medals[i]||(i+1))+'</div><div><b>'+flag(r.origin)+esc(r.name)+'</b>'+progressPlayerMeta(r)+(r.ig?'<div class="muted">📸 @'+esc(r.ig)+'</div>':"")+
+    '<div class="player"><div class="avatar'+(r.id===me?" myAvatar":"")+(r.cosmetics&&r.cosmetics.frame?" frame-"+esc(r.cosmetics.frame):"")+'">'+(r.isBot?botAvatarHtml(botById(r.id)):avatarHtml(r.photo,medals[i]||(i+1)))+'</div><div><b>'+(medals[i]||((i+1)+"."))+' '+flag(r.origin)+esc(r.name)+(r.isBot?' <span class="botBadge" title="Parle hazır rakibi">✨</span>':'')+'</b>'+(r.isBot?botMetaLine(r):progressPlayerMeta(r))+(r.ig?'<div class="muted">📸 @'+esc(r.ig)+'</div>':"")+
     '<div class="muted">'+r.wins+' victoire / galibiyet • '+r.points+' points / puan • '+r.games+' partie / maç</div></div></div>').join("")
     :'<p class="muted">Pas encore de résultat. / Henüz sonuç yok. İlk maçı bitiren listeye girer.</p>';
 }
@@ -2594,7 +2633,7 @@ async function pollLobby(){
     $("conn").textContent="🟢 Connecté / Bağlı • "+(act.length+1)+" actif / aktif";
     lastPlayerWatchFetch=Date.now();checkNewPlayers(players);
     const lobbySig=JSON.stringify([mode,myName,mySurname,myOrigin,myZodiac,myPhoto,progressSelfMeta(),
-      act.map(([id,p])=>[id,p.name,p.surname,p.origin,p.zodiac,p.status,p.mode,p.category,p.photo,p.cosmetics]),
+      act.map(([id,p])=>[id,p.name,p.surname,p.origin,p.zodiac,p.status,p.mode,p.category,p.photo,p.cosmetics,p.level,p.stats&&p.stats.points]),
       Object.entries(invitesCache).filter(([iid,v])=>v&&v.to===me&&v.status==="pending"&&inviteFresh(v,nowTs)).map(([iid,v])=>[iid,v.from]),
       Object.keys((typeof PROG!=="undefined"&&PROG.friends)||{})]);
     if(lobbySig!==lastLobbyListSig){lastLobbyListSig=lobbySig;
@@ -2603,10 +2642,11 @@ async function pollLobby(){
       const inc=Object.entries(invitesCache).find(([iid,v])=>v&&v.from===id&&v.to===me&&v.status==="pending"&&inviteFresh(v,nowTs));
       const canInvite=["lobby","menu","story","learn","result"].includes(p.status);
       const btn=inc?'<button onclick="acceptInvite(decodeURIComponent('+jsArg(inc[0])+'))">✅ Accepter<br>Kabul Et</button>'
-        :p.isBot?'<button onclick="chooseBotDifficulty(decodeURIComponent('+jsArg(id)+'))">⚔️ Oyna<br>Jouer</button>'
+        :p.isBot&&p.status==="lobby"?'<button onclick="chooseBotDifficulty(decodeURIComponent('+jsArg(id)+'))">⚔️ Oyna<br>Jouer</button>'
+        :p.isBot?'<span class="pill">'+(p.status==="match"?"🎮 Maçta / En partie":p.status==="result"?"🏆 Sonuçta / Résultat":"⏳ Meşgul / Occupée")+'</span>'
         :canInvite?'<button onclick="chooseInviteDifficulty(decodeURIComponent('+jsArg(id)+'),decodeURIComponent('+jsArg(p.name+" "+(p.surname||""))+'),decodeURIComponent('+jsArg(p.origin||"")+'))">'+(p.status==="lobby"&&p.mode===mode?'📩 Envoyer une demande<br>İstek Gönder':'🤝 Inviter à ce jeu<br>Bu oyuna davet et')+'</button>'
         :'<span class="pill">Occupé / Meşgul</span>';
-      return '<div class="player"><div class="avatar'+(p.cosmetics&&p.cosmetics.frame?" frame-"+esc(p.cosmetics.frame):"")+'">'+(p.isBot?botAvatarHtml(botById(id)):avatarHtml(p.photo,esc(((p.name||"?")[0]+((p.surname||"")[0]||"")).toUpperCase())))+'</div><div><b>'+flag(p.origin)+esc(p.name+" "+(p.surname||""))+(p.isBot?' <span class="botBadge" title="Parle hazır rakibi">✨</span>':'')+'</b>'+progressPlayerMeta(p)+'<div class="muted">'+flag(p.origin)+originLabel(p.origin)+(p.origin?' • ':'')+esc(playerPlace(p))+(p.zodiac&&zodiacInfo(p.zodiac)?' • '+zodiacInfo(p.zodiac).icon+' '+esc(zodiacName(zodiacInfo(p.zodiac))):'')+'</div></div>'+(p.isBot?"":hubFriendBtn(id,(p.name+" "+(p.surname||"")).trim(),p.origin||""))+btn+'</div>';
+      return '<div class="player"><div class="avatar'+(p.cosmetics&&p.cosmetics.frame?" frame-"+esc(p.cosmetics.frame):"")+'">'+(p.isBot?botAvatarHtml(botById(id)):avatarHtml(p.photo,esc(((p.name||"?")[0]+((p.surname||"")[0]||"")).toUpperCase())))+'</div><div><b>'+flag(p.origin)+esc(p.name+" "+(p.surname||""))+(p.isBot?' <span class="botBadge" title="Parle hazır rakibi">✨</span>':'')+'</b>'+(p.isBot?botMetaLine(p):progressPlayerMeta(p))+'<div class="muted">'+flag(p.origin)+originLabel(p.origin)+(p.origin?' • ':'')+esc(playerPlace(p))+(p.zodiac&&zodiacInfo(p.zodiac)?' • '+zodiacInfo(p.zodiac).icon+' '+esc(zodiacName(zodiacInfo(p.zodiac))):'')+'</div></div>'+(p.isBot?"":hubFriendBtn(id,(p.name+" "+(p.surname||"")).trim(),p.origin||""))+btn+'</div>';
     }).join("")
       :'<p class="muted">Aucun autre joueur actif. Dès que la deuxième personne entre dans le jeu, elle apparaîtra ici, quel que soit son salon.<br>Başka aktif oyuncu yok. İkinci kişi oyuna girince hangi salonda olursa olsun burada görünür.</p>');
     }
@@ -2932,7 +2972,7 @@ function newMatchBase(type,g,isHost){
 function startBot(profile){
   if(match||sentInvite||inviteSending||acceptingInvite||hostEntering)return;
   enterModeSeq++;pendingPlay=null;clearInterval(lobbyPoll);hidePlayerSuggestion();curStatus="match";sendPresence();match=newMatchBase("bot",null,false);match.id="bot"+Date.now();
-  if(profile){match.oppId=profile.id;match.oppName=botFullName(profile);match.oppOrigin=profile.origin;match.botProfileId=profile.id;match.botSkill=profile.skill;match.oppEmoji=profile.emoji;}
+  if(profile){match.oppId=profile.id;match.oppName=botFullName(profile);match.oppOrigin=profile.origin;match.botProfileId=profile.id;match.botSkill=profile.skill;match.botPersonality=profile.personality;match.botLevel=profile.level;match.oppEmoji=profile.emoji;}
   activateChatForMatch(match);
   markSeenQuestions(match);
   beginMatchIntro();
@@ -3404,12 +3444,15 @@ function startRound(){
   if(match.type==="bot"){
     const range=match.difficulty==="kolay"?[5000,11000]:match.difficulty==="orta"?[3000,8000]:[1500,5000];
     const skill=typeof match.botSkill==="number"?match.botSkill:.65;
-    const delay=(range[0]+Math.random()*(range[1]-range[0]))*(1.18-skill*.55);
+    const persFactor={hizli:.72,sakin:1.28,sakaci:1,azimli:.9,nazik:1.12,rekabetci:.84}[match.botPersonality]||1;
+    const delay=(range[0]+Math.random()*(range[1]-range[0]))*(1.18-skill*.55)*persFactor;
     const bm=match,br=match.round;
     const botAct=()=>{if(match!==bm||match.round!==br||match.type!=="bot"||match.revealed||match.oppChoice!==null)return;
       if(now()<match.botFrozenUntil){setTimeout(botAct,match.botFrozenUntil-now()+120);return;}
       const diff=match.scores[1]-match.scores[0];
       match.oppRisk=match.mode==="yikim"?0:diff<=-20?2:diff<0?(Math.random()<.6?1:2):diff>=20?0:[0,1,1,2][Math.floor(Math.random()*4)];
+      if(match.botPersonality==="rekabetci"&&Math.random()<.55)match.oppRisk=Math.min(2,match.oppRisk+1);
+      if(match.botPersonality==="sakin"&&Math.random()<.55)match.oppRisk=Math.max(0,match.oppRisk-1);
       match.oppShield=match.mode!=="yikim"&&match.oppRisk===2&&!match.botShieldUsed&&Math.random()<.7;
       if(match.oppShield)match.botShieldUsed=true;
       const baseAcc=match.difficulty==="kolay"?.45:match.difficulty==="orta"?.7:.9;const acc=Math.max(.25,Math.min(.97,baseAcc+((typeof match.botSkill==="number"?match.botSkill:.65)-.65)*.35));
@@ -4131,6 +4174,7 @@ function checkReveal(force){
     paintBonus();
   }
   recomputeScores();paintScores();
+  try{botMatchReaction();}catch(e){}
   let coopNew=0,coopEvent=null;
   if(isCoop()){
     const coopAfter=coopState();
@@ -4388,6 +4432,16 @@ function showBigBanner(big,text){
   const token=++tauntFloatToken;
   box.innerHTML='<div class="tauntFloat"><span class="big">'+big+'</span><span class="tauntBubble">'+esc(text)+'</span></div>';
   setTimeout(()=>{if(token===tauntFloatToken)box.innerHTML="";},2350);
+}
+function botMatchReaction(){
+  if(!match||match.type!=="bot"||match.mode==="yikim"||Math.random()<.45)return;
+  const meOk=match.myChoice===match.correct,oppOk=match.oppChoice===match.correct;
+  const lines=oppOk&&!meOk?[["🔥","Bu tur benim!","Ce tour est à moi !"],["😏","Yakaladım seni!","Touché !"],["🎯","Tam isabet!","Dans le mille !"]]
+    :meOk&&!oppOk?[["😅","Güzel yakaladın!","Bien joué !"],["👏","Helal, hızlıydın!","Bravo, tu étais rapide !"],["🙈","Bunu kaçırdım!","Je l'ai ratée !"]]
+    :meOk&&oppOk?[["👏","İkimiz de bildik!","Nous avons trouvé !"],["⚡","Aynı anda!","En même temps !"]]
+    :[["🙈","İkimiz de kaçırdık!","Nous l'avons ratée !"],["😄","Bu kelime bizi yendi!","Ce mot nous a eues !"]];
+  const t=lines[Math.floor(Math.random()*lines.length)],m=match,r=match.round;
+  setTimeout(()=>{if(match===m&&match.round===r)showBigBanner(t[0],match.oppName+" ✨: "+t[1]+" / "+t[2]);},650);
 }
 function showTaunt(idx,fromName,mine){
   const t=TAUNTS[idx];if(!t)return;
@@ -5146,7 +5200,7 @@ async function deliverChatMessage(msg){
     await fb("chats/"+st.matchId+"/messages/"+msg.id,"PUT",server);
     msg.status="sent";
     if(st.type==="global"&&(msg.phraseId==="hello"||msg.phraseId==="luck"||/merhaba|bonjour|selam|salut/.test(normalizeChat(msg.text||"")))){
-      setTimeout(()=>{if(chatState===st&&chatState.type==="global"){const bots=activeBotPlayers();if(bots.length)addLocalBotChat(botById(bots[Math.floor(Math.random()*bots.length)][0]),msg.phraseId==="luck"?"luck":"hello");}},1100+Math.random()*900);
+      setTimeout(()=>{if(chatState===st&&chatState.type==="global"){const bots=activeBotPlayers().filter(([id,p])=>p.status==="lobby"||p.status==="menu");if(bots.length)addLocalBotChat(botById(bots[Math.floor(Math.random()*bots.length)][0]),msg.phraseId==="luck"?"luck":"hello");}},1100+Math.random()*900);
     }
   }catch(e){msg.status="failed";showChatNotice(chatText("Mesaj gitmedi. Balondaki düğmeyle tekrar gönder.","Message non envoyé. Utilise le bouton dans la bulle pour renvoyer."));}
   if(chatState===st)renderChatMessages(true);
@@ -5268,7 +5322,7 @@ function scheduleGlobalBotChat(){
  botGlobalTimer=setTimeout(()=>{
   botGlobalTimer=null;
   if(chatEnabled&&chatState&&chatState.type==="global"&&myName&&!document.hidden){
-   const bots=activeBotPlayers();
+   const bots=activeBotPlayers().filter(([id,p])=>p.status==="lobby"||p.status==="menu");
    if(bots.length){addLocalBotChat(botById(bots[botGlobalCount%bots.length][0]),["hello","luck","great","wellplayed"][botGlobalCount%4]);botGlobalCount++;}
   }
   scheduleGlobalBotChat();
@@ -5286,7 +5340,7 @@ function scheduleBotReply(sent){
     if(st.open||!chatEnabled){st.lastReadAt=now();lsSet("pt_chat_read_"+st.matchId,String(st.lastReadAt));}
     else{st.unread++;showChatPreview(msg);if(!st.muted){sfx("chatRecv");try{if(navigator.vibrate)navigator.vibrate(55);}catch(e){}}}
     paintChatBadge();paintChatHeader();renderChatMessages(false);
-  },950+Math.random()*850);
+  },({hizli:550,sakin:1650,sakaci:900,azimli:800,nazik:1200,rekabetci:700}[(botById(st.oppBotId)||{}).personality]||950)+Math.random()*850);
 }
 function botChatReply(sent){
   const quick={hello:"hello",luck:"luck",wellplayed:"thanks",congrats:"thanks",rematch:"yes",where:"",learnfr:"great",learntr:"great",
@@ -5297,7 +5351,7 @@ function botChatReply(sent){
   const has=(...words)=>words.some(w=>n.includes(w));
   let tr="",fr="";
   if(sent.phraseId==="where"||has("nereli","d ou viens","tu viens d ou")){tr=botName==="Parle"?"Ben Parle! Fransızca ile Türkçe arasında yaşıyorum. 🇫🇷🇹🇷":"Ben "+botName+", Parle'nin hazır rakiplerindenim ✨ Fransızca ve Türkçe çalışıyorum.";fr=botName==="Parle"?"Je suis Parle ! Je vis entre le français et le turc. 🇫🇷🇹🇷":"Je suis "+botName+", une adversaire prête de Parle ✨ J'apprends le français et le turc.";}
-  else if(has("merhaba","bonjour","selam","salut")){tr="Merhaba! Oyuna hazır mısın? 🎮";fr="Bonjour ! Tu es prêt pour la partie ? 🎮";}
+  else if(has("merhaba","bonjour","selam","salut")){const g=[["Merhaba! Oyuna hazır mısın? 🎮","Bonjour ! Tu es prêt pour la partie ? 🎮"],["Selam! Ben de bekleme salonundaydım ✨","Salut ! J'étais aussi dans le salon d'attente ✨"],["Merhaba merhaba! Bir maç yapalım mı? ⚔️","Bonjour bonjour ! On fait un match ? ⚔️"]][hashCode(botName)%3];tr=g[0];fr=g[1];}
   else if(has("nasilsin","comment ca va","ca va")){tr="Çok iyiyim, kelimelerle doluyum! Sen nasılsın?";fr="Je vais très bien, je suis plein de mots ! Et toi ?";}
   else if(has("adin ne","ton nom","comment tu t appelles")){tr="Adım "+botName+". İki dili birbirine bağlıyorum.";fr="Je m'appelle "+botName+". Je relie les deux langues.";}
   else if(has("tesekkur","merci")){tr="Rica ederim! Bir kelime daha öğrenelim mi?";fr="Avec plaisir ! On apprend encore un mot ?";}
@@ -5461,7 +5515,7 @@ function defaultProg(){return{
 };}
 function loadProg(){
  const base=defaultProg();let saved=null;
- try{saved=JSON.parse(localStorage.getItem("pt_progress_v74")||localStorage.getItem("pt_progress_v73")||localStorage.getItem("pt_progress_v72")||localStorage.getItem("pt_progress_v71")||localStorage.getItem("pt_progress_v70")||localStorage.getItem("pt_progress_v69")||"null");}catch(e){}
+ try{saved=JSON.parse(localStorage.getItem("pt_progress_v75")||localStorage.getItem("pt_progress_v74")||localStorage.getItem("pt_progress_v73")||localStorage.getItem("pt_progress_v72")||localStorage.getItem("pt_progress_v71")||localStorage.getItem("pt_progress_v70")||localStorage.getItem("pt_progress_v69")||"null");}catch(e){}
  if(!saved||typeof saved!=="object")return base;
  base.xp=Math.max(0,+saved.xp||0);base.coins=Math.max(0,+saved.coins||0);
  ["notebook","friends","recent"].forEach(k=>{if(saved[k]&&typeof saved[k]==="object")base[k]=saved[k];});
@@ -5484,7 +5538,7 @@ function loadProg(){
 }
 let PROG=loadProg();
 let hubTab="overview",hubReturn="scrMode",notebookFilter="all",hubPlayersCache=null,hubPlayersAt=0,pendingChallenge=null,pronState=null,pronRecognition=null;
-function saveProg(){try{const txt=JSON.stringify(PROG);localStorage.setItem("pt_progress_v74",txt);localStorage.setItem("pt_progress_v73",txt);localStorage.setItem("pt_progress_v72",txt);localStorage.setItem("pt_progress_v71",txt);localStorage.setItem("pt_progress_v70",txt);localStorage.setItem("pt_progress_v69",txt);}catch(e){}paintProgressDash();}
+function saveProg(){try{const txt=JSON.stringify(PROG);localStorage.setItem("pt_progress_v75",txt);localStorage.setItem("pt_progress_v74",txt);localStorage.setItem("pt_progress_v73",txt);localStorage.setItem("pt_progress_v72",txt);localStorage.setItem("pt_progress_v71",txt);localStorage.setItem("pt_progress_v70",txt);localStorage.setItem("pt_progress_v69",txt);}catch(e){}paintProgressDash();}
 function ensureDailyWeek(){
  const today=dateKey(),wk=weekKey();let changed=false;
  if(PROG.daily.date!==today){PROG.daily={date:today,quests:{play:0,correct:0,listen:0,pron:0,win:0},claimed:{},chestClaimed:false,wordSeen:false};changed=true;}
@@ -5739,9 +5793,10 @@ function hubFriendsHTML(){
   .sort((a,b)=>placeRank(a[1])-placeRank(b[1])||((a[1].isBot?1:0)-(b[1].isBot?1:0))).slice(0,40).map(([id,p])=>{
    const name=playerDisplayName(p);
    return'<div class="friendRow"><div class="avatar">'+(p.isBot?botAvatarHtml(botById(id)):avatarHtml(p.photo,esc((name[0]||"?").toUpperCase())))+'</div><div><b>'+flag(p.origin)+esc(name)+(p.isBot?' <span class="botBadge" title="Parle hazır rakibi">✨</span>':'')+'</b>'
-   +progressPlayerMeta(p)+'<div class="wordSub">🟢 '+esc(playerPlace(p))+(p.zodiac&&zodiacInfo(p.zodiac)?' • '+zodiacInfo(p.zodiac).icon+' '+esc(zodiacName(zodiacInfo(p.zodiac))):'')+'</div></div>'
+   +(p.isBot?botMetaLine(p):progressPlayerMeta(p))+'<div class="wordSub">🟢 '+esc(playerPlace(p))+(p.zodiac&&zodiacInfo(p.zodiac)?' • '+zodiacInfo(p.zodiac).icon+' '+esc(zodiacName(zodiacInfo(p.zodiac))):'')+'</div></div>'
    +(p.isBot?"":hubFriendBtn(id,name,p.origin))
-   +(p.isBot?'<button class="miniBtn btnGold" onclick="hubBotInvite(decodeURIComponent('+jsArg(id)+'))">⚔️</button>'
+   +(p.isBot&&p.status==="lobby"?'<button class="miniBtn btnGold" onclick="hubBotInvite(decodeURIComponent('+jsArg(id)+'))">⚔️</button>'
+     :p.isBot?'<span class="pill">🎮</span>'
      :'<button class="miniBtn btnGold" onclick="hubInvite(decodeURIComponent('+jsArg(id)+'),decodeURIComponent('+jsArg(name)+'),decodeURIComponent('+jsArg(p.origin||"")+'))">📩</button>')+'</div>';
  }).join("");
  return'<div class="card hubCard"><h2>💚 '+ptText("Arkadaşlarım","Mes amis")+'</h2>'
