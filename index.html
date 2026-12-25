@@ -1213,10 +1213,10 @@ body.chatOff #chatFab,body.chatOff #chatPreview,body.chatOff #chatGameBtn{displa
 
 
 
-/* ===== v73 En az 30 aktif kadın bot ===== */
+/* ===== v74 Hazır rakipler: isim aynen, küçük ✨ işareti ===== */
 .avatar{overflow:hidden}
 .avatar svg,.chatMiniAvatar svg,#chatAvatar svg{width:100%;height:100%;display:block;border-radius:50%}
-.botBadge{display:inline-block;vertical-align:2px;margin-left:5px;padding:2px 7px;border-radius:999px;background:linear-gradient(135deg,#ec4899,#7c3aed);color:#fff;font-size:10.5px;font-weight:950;letter-spacing:.2px;box-shadow:0 4px 12px rgba(236,72,153,.35)}
+.botBadge{display:inline-block;vertical-align:1px;margin-left:4px;font-size:14px;line-height:1}
 .player{align-items:flex-start}
 .player>div:nth-child(2){flex:1;min-width:0}
 .player button{flex:0 1 118px}
@@ -1313,7 +1313,7 @@ body.chatOff #chatFab,body.chatOff #chatPreview,body.chatOff #chatGameBtn{displa
   <p class="horoscopeSourceLine">✨ <span data-tr="Günlük burç kaynağı" data-fr="Source de l'horoscope du jour">Günlük burç kaynağı</span> : <a href="https://sigastra.com" target="_blank" rel="noopener">Sigastra</a></p>
 
   <div class="menuGroup"><div class="menuGroupTitle"><span data-tr="🎮 Oyunlar" data-fr="🎮 Jeux">🎮 Oyunlar</span></div><div class="menuGrid"><button class="modeBtn" data-mode="dart" onclick="enterMode('dart')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="40" cy="52" r="31" fill="#fff"/><circle cx="40" cy="52" r="24" fill="#e5484d"/><circle cx="40" cy="52" r="17" fill="#fff"/><circle cx="40" cy="52" r="10" fill="#e5484d"/><circle cx="40" cy="52" r="4.5" fill="#ffd84d"/><path d="M82 14 L47 45" stroke="#ffd84d" stroke-width="5" stroke-linecap="round"/><path d="M82 14 L70 12 L76 24 Z" fill="#22d3ee"/><path d="M82 14 L84 26 L72 20 Z" fill="#f472b6"/></svg></span><span class="modeTxt"><b data-tr="Dart" data-fr="Fléchettes">Dart</b><small data-tr="Doğru cevaba dart at" data-fr="Lance sur la bonne réponse">Doğru cevaba dart at</small></span></button><button class="modeBtn" data-mode="kelime" onclick="enterMode('kelime')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><rect x="14" y="26" width="36" height="48" rx="7" fill="#fff" transform="rotate(-8 32 50)"/><path d="M22 42h20M22 52h20M22 62h13" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/><rect x="42" y="18" width="36" height="48" rx="7" fill="#ffd84d" transform="rotate(7 60 42)"/><path d="M51 34h18M51 44h18" stroke="#b45309" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="58" r="17" fill="#bae6fd" fill-opacity=".55" stroke="#fff" stroke-width="6"/><path d="M72 70 L86 84" stroke="#f59e0b" stroke-width="9" stroke-linecap="round"/></svg></span><span class="modeTxt"><b data-tr="Kelime Avı" data-fr="Chasse aux Mots">Kelime Avı</b><small data-tr="Doğru kartı seç" data-fr="Choisis la bonne carte">Doğru kartı seç</small></span></button><button class="modeBtn" data-mode="cumle" onclick="enterMode('cumle')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><rect x="13" y="16" width="54" height="64" rx="9" fill="#fff"/><path d="M24 32h32M24 44h32" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/><rect x="24" y="54" width="21" height="8" rx="4" fill="#ffd84d"/><path d="M50 58h7" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/><path d="M62 80 L84 36 L92 44 L70 84 L58 88 Z" fill="#fbbf24"/><path d="M84 36 L92 44 L88 32 Z" fill="#f472b6"/><path d="M62 80 L70 84 L58 88 Z" fill="#334155"/></svg></span><span class="modeTxt"><b data-tr="Cümleyi Tamamla" data-fr="Complète">Cümleyi Tamamla</b><small data-tr="Eksik kelimeyi harflerle bul" data-fr="Trouve le mot avec les lettres">Eksik kelimeyi harflerle bul</small></span></button><button class="modeBtn" data-mode="dinle" onclick="enterMode('dinle')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M20 66V50a28 28 0 0 1 56 0v16" fill="none" stroke="#ffb020" stroke-width="9" stroke-linecap="round"/><rect x="11" y="56" width="17" height="28" rx="8" fill="#f97316"/><rect x="68" y="56" width="17" height="28" rx="8" fill="#f97316"/><circle cx="76" cy="22" r="14" fill="#fff"/><path d="M70 16a8 8 0 0 1 0 12M76 13a12 12 0 0 1 0 18" fill="none" stroke="#0ea5e9" stroke-width="3.5" stroke-linecap="round"/></svg></span><span class="modeTxt"><b data-tr="Dinle ve Bul" data-fr="Écoute">Dinle ve Bul</b><small data-tr="Dinle, anlamını seç" data-fr="Écoute et choisis le sens">Dinle, anlamını seç</small></span></button><button class="modeBtn" data-mode="dinresim" onclick="enterMode('dinresim')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M26 42V34a22 22 0 0 1 44 0v8" fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/><rect x="18" y="36" width="15" height="23" rx="7" fill="#2563eb"/><rect x="63" y="36" width="15" height="23" rx="7" fill="#2563eb"/><rect x="10" y="62" width="23" height="25" rx="5" fill="#fff"/><path d="M16 70l3-5 3 4h4l3-4 3 5a8 8 0 1 1-16 0Z" fill="#fb923c"/><rect x="37" y="62" width="23" height="25" rx="5" fill="#fef3c7"/><circle cx="48" cy="76" r="7" fill="#e5484d"/><path d="M48 69c1-4 5-5 7-4-1 4-4 5-7 4Z" fill="#22c55e"/><rect x="64" y="62" width="23" height="25" rx="5" fill="#e0f2fe"/><circle cx="75" cy="72" r="5" fill="#ffd84d"/><path d="M66 87l6-8 5 5 4-4 5 7Z" fill="#14b8a6"/></svg></span><span class="modeTxt"><b data-tr="Dinle, Resim Bul" data-fr="Écoute Image">Dinle, Resim Bul</b><small data-tr="Dinle, doğru resmi bul" data-fr="Écoute et trouve l'image">Dinle, doğru resmi bul</small></span></button><button class="modeBtn" data-mode="resim" onclick="enterMode('resim')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><rect x="13" y="17" width="70" height="56" rx="9" fill="#bae6fd" stroke="#ffd84d" stroke-width="6"/><circle cx="68" cy="32" r="7" fill="#ffd84d"/><path d="M16 70l18-20 13 13 10-10 23 17Z" fill="#14b8a6"/><path d="M31 43l4-8 5 6h7l5-6 4 8a13 13 0 1 1-25 0Z" fill="#fb923c"/><circle cx="38" cy="50" r="2" fill="#1e293b"/><circle cx="48" cy="50" r="2" fill="#1e293b"/><path d="M34 84h28" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg></span><span class="modeTxt"><b data-tr="Yazıdan Resim Bul" data-fr="Image">Yazıdan Resim Bul</b><small data-tr="Oku, doğru resmi bul" data-fr="Lis et trouve l'image">Oku, doğru resmi bul</small></span></button></div></div><div class="menuGroup"><div class="menuGroupTitle"><span data-tr="⭐ Macera" data-fr="⭐ Aventure">⭐ Macera</span></div><div class="menuGrid"><button class="modeBtn bonusBtn" data-mode="bonus" onclick="enterMode('bonus')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M14 82c16-2 12-18 26-20s16-14 30-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/><path d="M48 8l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2Z" fill="#ffd84d" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/><path d="M20 58c-6-8-20-2-14 8 3 6 14 11 14 11s11-5 14-11c6-10-8-16-14-8Z" fill="#f472b6"/><path d="M76 62c-4-6-15-2-11 6 2 5 11 9 11 9s9-4 11-9c4-8-7-12-11-6Z" fill="#e5484d"/></svg></span><span class="modeTxt"><b data-tr="Bonus Yolculuk" data-fr="Bonus Voyage">Bonus Yolculuk</b><small data-tr="Can, XP, karışık sorular" data-fr="Cœurs, XP, exercices mélangés">Can, XP, karışık sorular</small></span></button><button class="modeBtn coopBtn" data-mode="yikim" onclick="enterMode('yikim')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="20" cy="18" r="10" fill="#ffd84d"/><path d="M12 58l18-16 18 16v24H34V66H26v16H12Z" fill="#fff"/><path d="M8 58l22-20 22 20" fill="none" stroke="#7f1d1d" stroke-width="7" stroke-linecap="round"/><path d="M66 82V58" stroke="#14532d" stroke-width="7" stroke-linecap="round"/><circle cx="66" cy="46" r="17" fill="#22c55e"/><path d="M78 12l3 9 9-3-6 8 8 5-10 2 2 10-8-7-6 8-1-10-10 1 7-8-8-6 10-1Z" fill="#fb923c" stroke="#fff" stroke-width="2"/></svg></span><span class="modeTxt"><b id="coopModeTitle">Ortak Yıkım</b>
-    <small id="coopModeSub">10 bölüm, cevaplar vidalarda</small></span></button></div></div><div class="menuGroup"><div class="menuGroupTitle"><span data-tr="📚 Öğrenme" data-fr="📚 Apprentissage">📚 Öğrenme</span></div><div class="menuGrid"><button class="modeBtn" data-mode="ogren" onclick="openLearn()"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M48 34C38 26 24 24 14 28v42c10-4 24-2 34 6 10-8 24-10 34-6V28c-10-4-24-2-34 6Z" fill="#fff"/><path d="M48 34v42" stroke="#cbd5e1" stroke-width="4"/><path d="M48 12l34 13-34 13L14 25Z" fill="#1e293b"/><path d="M34 32v12c0 6 28 6 28 0V32l-14 6Z" fill="#334155"/><path d="M82 25v18" stroke="#ffd84d" stroke-width="5" stroke-linecap="round"/><circle cx="82" cy="47" r="5" fill="#ffd84d"/><rect x="20" y="52" width="17" height="17" rx="4" fill="#e5484d"/><text x="28.5" y="65" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Arial">A</text><rect x="59" y="52" width="17" height="17" rx="4" fill="#0ea5e9"/><text x="67.5" y="65" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Arial">1</text></svg></span><span class="modeTxt"><b data-tr="Öğren" data-fr="Apprendre">Öğren</b><small data-tr="Harfler, sayılar, hayvanlar, renkler" data-fr="Lettres, nombres, animaux, couleurs">Harfler, sayılar, hayvanlar, renkler</small></span></button><button class="modeBtn" data-mode="hikaye" onclick="openStory()"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="78" cy="18" r="10" fill="#ffd84d"/><circle cx="83" cy="15" r="9" fill="#16294d"/><path d="M18 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff"/><rect x="39" y="34" width="18" height="30" fill="#e2e8f0"/><rect x="29" y="42" width="12" height="22" fill="#cbd5e1"/><rect x="55" y="42" width="12" height="22" fill="#cbd5e1"/><path d="M48 18l10 16H38Z" fill="#e5484d"/><path d="M35 30l8 12H27Z" fill="#f472b6"/><path d="M61 30l8 12H53Z" fill="#f472b6"/><path d="M44 64v-9a4 4 0 0 1 8 0v9Z" fill="#7c3aed"/><path d="M48 70c-9-7-22-8-32-5v20c10-3 23-2 32 5 9-7 22-8 32-5V65c-10-3-23-2-32 5Z" fill="#fff"/><path d="M48 70v20" stroke="#cbd5e1" stroke-width="4"/></svg></span><span class="modeTxt"><b data-tr="Hikayeler" data-fr="Histoires">Hikayeler</b><small data-tr="60 masal, iki dil birlikte" data-fr="60 histoires, deux langues">60 masal, iki dil birlikte</small></span></button><button class="modeBtn libraryBtn" data-mode="kitaplik" onclick="openLibrary('poems','scrMode')"><span class="modePic" aria-hidden="true">📚</span><span class="modeTxt"><b data-tr="Kitaplık: Şiir &amp; Kitap" data-fr="Bibliothèque : poèmes &amp; livres">Kitaplık: Şiir &amp; Kitap</b><small data-tr="50 şiir · 50 mini kitap · iki dil birlikte" data-fr="50 poèmes · 50 mini-livres · deux langues">50 şiir · 50 mini kitap · iki dil birlikte</small></span></button></div></div><p class="verLine">◆ Parle Türkçe · v73 ◆</p>
+    <small id="coopModeSub">10 bölüm, cevaplar vidalarda</small></span></button></div></div><div class="menuGroup"><div class="menuGroupTitle"><span data-tr="📚 Öğrenme" data-fr="📚 Apprentissage">📚 Öğrenme</span></div><div class="menuGrid"><button class="modeBtn" data-mode="ogren" onclick="openLearn()"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M48 34C38 26 24 24 14 28v42c10-4 24-2 34 6 10-8 24-10 34-6V28c-10-4-24-2-34 6Z" fill="#fff"/><path d="M48 34v42" stroke="#cbd5e1" stroke-width="4"/><path d="M48 12l34 13-34 13L14 25Z" fill="#1e293b"/><path d="M34 32v12c0 6 28 6 28 0V32l-14 6Z" fill="#334155"/><path d="M82 25v18" stroke="#ffd84d" stroke-width="5" stroke-linecap="round"/><circle cx="82" cy="47" r="5" fill="#ffd84d"/><rect x="20" y="52" width="17" height="17" rx="4" fill="#e5484d"/><text x="28.5" y="65" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Arial">A</text><rect x="59" y="52" width="17" height="17" rx="4" fill="#0ea5e9"/><text x="67.5" y="65" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Arial">1</text></svg></span><span class="modeTxt"><b data-tr="Öğren" data-fr="Apprendre">Öğren</b><small data-tr="Harfler, sayılar, hayvanlar, renkler" data-fr="Lettres, nombres, animaux, couleurs">Harfler, sayılar, hayvanlar, renkler</small></span></button><button class="modeBtn" data-mode="hikaye" onclick="openStory()"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="78" cy="18" r="10" fill="#ffd84d"/><circle cx="83" cy="15" r="9" fill="#16294d"/><path d="M18 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff"/><rect x="39" y="34" width="18" height="30" fill="#e2e8f0"/><rect x="29" y="42" width="12" height="22" fill="#cbd5e1"/><rect x="55" y="42" width="12" height="22" fill="#cbd5e1"/><path d="M48 18l10 16H38Z" fill="#e5484d"/><path d="M35 30l8 12H27Z" fill="#f472b6"/><path d="M61 30l8 12H53Z" fill="#f472b6"/><path d="M44 64v-9a4 4 0 0 1 8 0v9Z" fill="#7c3aed"/><path d="M48 70c-9-7-22-8-32-5v20c10-3 23-2 32 5 9-7 22-8 32-5V65c-10-3-23-2-32 5Z" fill="#fff"/><path d="M48 70v20" stroke="#cbd5e1" stroke-width="4"/></svg></span><span class="modeTxt"><b data-tr="Hikayeler" data-fr="Histoires">Hikayeler</b><small data-tr="60 masal, iki dil birlikte" data-fr="60 histoires, deux langues">60 masal, iki dil birlikte</small></span></button><button class="modeBtn libraryBtn" data-mode="kitaplik" onclick="openLibrary('poems','scrMode')"><span class="modePic" aria-hidden="true">📚</span><span class="modeTxt"><b data-tr="Kitaplık: Şiir &amp; Kitap" data-fr="Bibliothèque : poèmes &amp; livres">Kitaplık: Şiir &amp; Kitap</b><small data-tr="50 şiir · 50 mini kitap · iki dil birlikte" data-fr="50 poèmes · 50 mini-livres · deux langues">50 şiir · 50 mini kitap · iki dil birlikte</small></span></button></div></div><p class="verLine">◆ Parle Türkçe · v74 ◆</p>
 </section>
 
 
@@ -1450,7 +1450,7 @@ body.chatOff #chatFab,body.chatOff #chatPreview,body.chatOff #chatGameBtn{displa
   <div id="inviteBox"></div>
   <div class="card">
     <h2 data-tr="Aktif oyuncular" data-fr="Joueurs actifs">Aktif oyuncular</h2>
-    <p class="muted" style="margin:-6px 0 8px" data-tr="Herkes, bütün salonlardan" data-fr="Tout le monde, dans tous les salons">Herkes, bütün salonlardan</p>
+    <p class="muted" style="margin:-6px 0 8px" data-tr="Herkes, bütün salonlardan • ✨ Parle'nin hazır rakipleri" data-fr="Tout le monde, dans tous les salons • ✨ Adversaires prêtes de Parle">Herkes, bütün salonlardan • ✨ Parle'nin hazır rakipleri</p>
     <div id="activeList"><p class="muted" data-tr="Yükleniyor…" data-fr="Chargement…">Yükleniyor…</p></div>
   </div>
   <div class="card">
@@ -2180,7 +2180,7 @@ function difficultyLabel(d){
 }
 function difficultySeconds(d){return d==="kolay"?30:d==="zor"?12:20;}
 
-/* ===== v73 Aktif botlar: 36 kadın profili, her an 30 aktif, bot olduğu açıkça yazılı ===== */
+/* ===== v74 Hazır rakipler: 36 kadın profili, her an 30 aktif, ✨ işaretiyle belli ===== */
 const BOT_NAMES=[
  ["elif","Elif","Yılmaz"],["zeynep","Zeynep","Arslan"],["deniz","Deniz","Aksoy"],["selin","Selin","Kaya"],
  ["merve","Merve","Şahin"],["ayse","Ayşe","Demir"],["fatma","Fatma","Çelik"],["emine","Emine","Koç"],
@@ -2223,7 +2223,7 @@ function botAvatarHtml(b){
   :b.style==="bun"
   ?'<circle cx="50" cy="13" r="11" fill="'+b.hair+'"/><path d="M27 66V42c0-17 10-28 23-28s23 11 23 28v24c-7-4-14-6-23-6s-16 2-23 6z" fill="'+b.hair+'"/>'
   :'<path d="M22 92V44c0-19 12-31 28-31s28 12 28 31v48c-9-6-17-8-28-8s-19 2-28 8z" fill="'+b.hair+'"/>';
- return BOT_AVATAR_CACHE[b.id]='<svg viewBox="0 0 100 100" role="img" aria-label="'+esc(botFullName(b))+' bot avatarı">'
+ return BOT_AVATAR_CACHE[b.id]='<svg viewBox="0 0 100 100" role="img" aria-label="'+esc(botFullName(b))+' hazır rakip avatarı">'
   +'<rect width="100" height="100" fill="'+b.bg+'"/><circle cx="82" cy="18" r="17" fill="#ffffff" opacity=".16"/><circle cx="14" cy="84" r="20" fill="#ffffff" opacity=".12"/>'
   +hairBack
   +'<rect x="43" y="61" width="14" height="15" rx="6" fill="'+b.skin+'"/>'
@@ -2279,7 +2279,7 @@ function paintDifficultyPanel(){
       "Facile 30 s, Moyen 20 s, Difficile 12 s. Réponds avant la fin du temps !");
   }else if(pendingPlay.type==="bot"){
     const botName=pendingPlay.toName||"Parle";
-    title=featureText("🤖 "+botName+" ile oyna: zorluk seç","🤖 Avec "+botName+" : choisis la difficulté");
+    title=featureText("⚔️ "+botName+" ile oyna: zorluk seç","⚔️ Avec "+botName+" : choisis la difficulté");
     sub=featureText("Kolayda "+botName+" yavaş ve daha çok hata yapar. Zorda hızlı ve güçlüdür, süren de 12 sn olur.",
       "En facile, "+botName+" est lente et se trompe plus. En difficile, elle est rapide et forte, et tu as 12 s.");
   }else{
@@ -2444,7 +2444,7 @@ function showPlayerSuggestion(id,p){
   const sugCat=p.status==="lobby"&&p.category>=1&&p.category<=6?p.category:(category||2);
   suggestionTarget={id:id,name:name,origin:p.origin||"",mode:sugMode,category:sugCat,isBot:!!p.isBot,botId:p.botId||id};
   const box=$("suggestBox");if(!box){suggestionTarget=null;return false;}
-  box.innerHTML='<div class="suggestToast" role="status"><b>🎮 '+esc(name)+(p.isBot?' 🤖 Bot':'')+' ile oynamak ister misin?</b>'
+  box.innerHTML='<div class="suggestToast" role="status"><b>🎮 '+esc(name)+(p.isBot?' ✨':'')+' ile oynamak ister misin?</b>'
     +'<div class="muted">Tu veux jouer avec '+esc(name)+' ? • '+flag(p.origin)+esc(notifyPlace(p))+'</div>'
     +'<div class="muted" style="font-weight:800;color:#bbf7d0">'+esc(MODE_TITLES[sugMode]||sugMode)+' • '+esc(catLabel(sugCat))+'</div>'
     +'<div class="suggestBtns"><button class="suggestPlay" onclick="acceptSuggestion()">✅ Oyna / Jouer</button>'
@@ -2591,7 +2591,7 @@ async function pollLobby(){
     const realAct=Object.entries(players).filter(([id,p])=>id!==me&&p&&["lobby","menu","story","learn","result","invited","match"].includes(p.status)&&(nowTs-(p.lastSeen||0)<90000));
     const act=realAct.concat(activeBotPlayers())
       .sort((a,b)=>placeRank(a[1])-placeRank(b[1])||((a[1].isBot?1:0)-(b[1].isBot?1:0))||String(a[1].name||"").localeCompare(String(b[1].name||"")));
-    $("conn").textContent="🟢 Connecté / Bağlı • "+(act.length+1)+" actif / aktif • "+act.filter(x=>x[1].isBot).length+" bot";
+    $("conn").textContent="🟢 Connecté / Bağlı • "+(act.length+1)+" actif / aktif";
     lastPlayerWatchFetch=Date.now();checkNewPlayers(players);
     const lobbySig=JSON.stringify([mode,myName,mySurname,myOrigin,myZodiac,myPhoto,progressSelfMeta(),
       act.map(([id,p])=>[id,p.name,p.surname,p.origin,p.zodiac,p.status,p.mode,p.category,p.photo,p.cosmetics]),
@@ -2603,10 +2603,10 @@ async function pollLobby(){
       const inc=Object.entries(invitesCache).find(([iid,v])=>v&&v.from===id&&v.to===me&&v.status==="pending"&&inviteFresh(v,nowTs));
       const canInvite=["lobby","menu","story","learn","result"].includes(p.status);
       const btn=inc?'<button onclick="acceptInvite(decodeURIComponent('+jsArg(inc[0])+'))">✅ Accepter<br>Kabul Et</button>'
-        :p.isBot?'<button onclick="chooseBotDifficulty(decodeURIComponent('+jsArg(id)+'))">🤖 Botla Oyna<br>Jouer</button>'
+        :p.isBot?'<button onclick="chooseBotDifficulty(decodeURIComponent('+jsArg(id)+'))">⚔️ Oyna<br>Jouer</button>'
         :canInvite?'<button onclick="chooseInviteDifficulty(decodeURIComponent('+jsArg(id)+'),decodeURIComponent('+jsArg(p.name+" "+(p.surname||""))+'),decodeURIComponent('+jsArg(p.origin||"")+'))">'+(p.status==="lobby"&&p.mode===mode?'📩 Envoyer une demande<br>İstek Gönder':'🤝 Inviter à ce jeu<br>Bu oyuna davet et')+'</button>'
         :'<span class="pill">Occupé / Meşgul</span>';
-      return '<div class="player"><div class="avatar'+(p.cosmetics&&p.cosmetics.frame?" frame-"+esc(p.cosmetics.frame):"")+'">'+(p.isBot?botAvatarHtml(botById(id)):avatarHtml(p.photo,esc(((p.name||"?")[0]+((p.surname||"")[0]||"")).toUpperCase())))+'</div><div><b>'+flag(p.origin)+esc(p.name+" "+(p.surname||""))+(p.isBot?' <span class="botBadge">🤖 Bot</span>':'')+'</b>'+progressPlayerMeta(p)+'<div class="muted">'+flag(p.origin)+originLabel(p.origin)+(p.origin?' • ':'')+esc(playerPlace(p))+(p.zodiac&&zodiacInfo(p.zodiac)?' • '+zodiacInfo(p.zodiac).icon+' '+esc(zodiacName(zodiacInfo(p.zodiac))):'')+'</div></div>'+(p.isBot?"":hubFriendBtn(id,(p.name+" "+(p.surname||"")).trim(),p.origin||""))+btn+'</div>';
+      return '<div class="player"><div class="avatar'+(p.cosmetics&&p.cosmetics.frame?" frame-"+esc(p.cosmetics.frame):"")+'">'+(p.isBot?botAvatarHtml(botById(id)):avatarHtml(p.photo,esc(((p.name||"?")[0]+((p.surname||"")[0]||"")).toUpperCase())))+'</div><div><b>'+flag(p.origin)+esc(p.name+" "+(p.surname||""))+(p.isBot?' <span class="botBadge" title="Parle hazır rakibi">✨</span>':'')+'</b>'+progressPlayerMeta(p)+'<div class="muted">'+flag(p.origin)+originLabel(p.origin)+(p.origin?' • ':'')+esc(playerPlace(p))+(p.zodiac&&zodiacInfo(p.zodiac)?' • '+zodiacInfo(p.zodiac).icon+' '+esc(zodiacName(zodiacInfo(p.zodiac))):'')+'</div></div>'+(p.isBot?"":hubFriendBtn(id,(p.name+" "+(p.surname||"")).trim(),p.origin||""))+btn+'</div>';
     }).join("")
       :'<p class="muted">Aucun autre joueur actif. Dès que la deuxième personne entre dans le jeu, elle apparaîtra ici, quel que soit son salon.<br>Başka aktif oyuncu yok. İkinci kişi oyuna girince hangi salonda olursa olsun burada görünür.</p>');
     }
@@ -3430,7 +3430,7 @@ function startRound(){
       const r=match.round;
       const fm=match;
       setTimeout(()=>{if(match!==fm||match.type!=="bot"||match.round!==r||match.revealed||match.myChoice!==null||match.botFreezeUsed)return;
-        match.botFreezeUsed=true;applyFrozen("🤖 "+match.oppName);},1800+Math.random()*2200);
+        match.botFreezeUsed=true;applyFrozen("✨ "+match.oppName);},1800+Math.random()*2200);
     }
   }
 }
@@ -5009,14 +5009,14 @@ function paintChatHeader(){
   if(!chatState)return;
   const av=$("chatAvatar"),nm=$("chatHeadName"),st=$("chatHeadStatus");
   if(av)av.innerHTML=chatAvatarHtml();
-  if(nm)nm.textContent=chatState.type==="global"?chatText("🌍 Parle Sohbet","🌍 Discussion Parle"):flag(chatState.oppOrigin)+chatState.oppName+(chatState.oppBotId?" 🤖 Bot":"");
+  if(nm)nm.textContent=chatState.type==="global"?chatText("🌍 Parle Sohbet","🌍 Discussion Parle"):flag(chatState.oppOrigin)+chatState.oppName+(chatState.oppBotId?" ✨":"");
   if(st){
     const typing=chatState.botTyping||(!chatState.blocked&&now()-chatState.oppTypingAt<4200);
     st.classList.toggle("typing",typing);
     st.textContent=chatState.blocked?chatText("Engellendi","Bloqué")
       :typing?(chatState.type==="global"?chatText("birisi yazıyor…","quelqu'un écrit…"):chatText("yazıyor…","écrit…"))
-      :chatState.type==="global"?chatText("Herkese açık • her ekranda","Ouverte à tous • sur tous les écrans")
-      :chatState.type==="bot"?chatText("Parle ile sohbet","Discussion avec Parle")
+      :chatState.type==="global"?chatText("Herkese açık • ✨ hazır rakipler de burada","Ouverte à tous • ✨ adversaires prêtes aussi ici")
+      :chatState.type==="bot"?chatText("✨ Parle hazır rakibi • maç sohbeti","✨ Adversaire prête de Parle • discussion du match")
       :curScreen==="scrResult"?chatText("Sonuç sonrası sohbet","Discussion après la partie")
       :chatText("Maç sohbeti • süre devam ediyor","Discussion du match • le temps continue");
   }
@@ -5254,7 +5254,7 @@ function addLocalBotChat(bot,phraseId){
  if(!bot||!chatEnabled||!chatState||chatState.type!=="global")return;
  const phrase=chatPhrase(phraseId)||chatPhrase("hello");
  const msg={id:"botchat"+Date.now()+"-"+Math.random().toString(36).slice(2,7),from:bot.id,botId:bot.id,
-  name:botFullName(bot)+" 🤖 Bot",origin:bot.origin,kind:"quick",phraseId:phrase.id,
+  name:botFullName(bot)+" ✨",origin:bot.origin,kind:"quick",phraseId:phrase.id,
   text:bot.origin==="fr"?phrase.fr:phrase.tr,altText:bot.origin==="fr"?phrase.tr:phrase.fr,
   lang:bot.origin,at:now(),status:"sent",localBot:true};
  localBotChatMessages.push(msg);localBotChatMessages=localBotChatMessages.slice(-30);
@@ -5281,7 +5281,7 @@ function scheduleBotReply(sent){
   setTimeout(()=>{
     if(chatState!==st)return;
     st.botTyping=false;
-    const msg=Object.assign({id:makeChatId(),from:st.oppId,botId:st.oppBotId||"",name:(st.oppName||"Parle")+(st.oppBotId?" 🤖 Bot":""),origin:st.oppOrigin||"fr",at:now(),status:"sent"},reply);
+    const msg=Object.assign({id:makeChatId(),from:st.oppId,botId:st.oppBotId||"",name:(st.oppName||"Parle")+(st.oppBotId?" ✨":""),origin:st.oppOrigin||"fr",at:now(),status:"sent"},reply);
     st.messages.push(msg);st.knownIds.add(msg.id);
     if(st.open||!chatEnabled){st.lastReadAt=now();lsSet("pt_chat_read_"+st.matchId,String(st.lastReadAt));}
     else{st.unread++;showChatPreview(msg);if(!st.muted){sfx("chatRecv");try{if(navigator.vibrate)navigator.vibrate(55);}catch(e){}}}
@@ -5296,7 +5296,7 @@ function botChatReply(sent){
   const n=normalizeChat(sent.text);
   const has=(...words)=>words.some(w=>n.includes(w));
   let tr="",fr="";
-  if(sent.phraseId==="where"||has("nereli","d ou viens","tu viens d ou")){tr=botName==="Parle"?"Ben Parle! Fransızca ile Türkçe arasında yaşıyorum. 🇫🇷🇹🇷":"Ben "+botName+", oyunun bot oyuncularındanım 🤖 Fransızca ve Türkçe çalışıyorum.";fr=botName==="Parle"?"Je suis Parle ! Je vis entre le français et le turc. 🇫🇷🇹🇷":"Je suis "+botName+", une joueuse bot du jeu 🤖 J'apprends le français et le turc.";}
+  if(sent.phraseId==="where"||has("nereli","d ou viens","tu viens d ou")){tr=botName==="Parle"?"Ben Parle! Fransızca ile Türkçe arasında yaşıyorum. 🇫🇷🇹🇷":"Ben "+botName+", Parle'nin hazır rakiplerindenim ✨ Fransızca ve Türkçe çalışıyorum.";fr=botName==="Parle"?"Je suis Parle ! Je vis entre le français et le turc. 🇫🇷🇹🇷":"Je suis "+botName+", une adversaire prête de Parle ✨ J'apprends le français et le turc.";}
   else if(has("merhaba","bonjour","selam","salut")){tr="Merhaba! Oyuna hazır mısın? 🎮";fr="Bonjour ! Tu es prêt pour la partie ? 🎮";}
   else if(has("nasilsin","comment ca va","ca va")){tr="Çok iyiyim, kelimelerle doluyum! Sen nasılsın?";fr="Je vais très bien, je suis plein de mots ! Et toi ?";}
   else if(has("adin ne","ton nom","comment tu t appelles")){tr="Adım "+botName+". İki dili birbirine bağlıyorum.";fr="Je m'appelle "+botName+". Je relie les deux langues.";}
@@ -5461,7 +5461,7 @@ function defaultProg(){return{
 };}
 function loadProg(){
  const base=defaultProg();let saved=null;
- try{saved=JSON.parse(localStorage.getItem("pt_progress_v73")||localStorage.getItem("pt_progress_v72")||localStorage.getItem("pt_progress_v71")||localStorage.getItem("pt_progress_v70")||localStorage.getItem("pt_progress_v69")||"null");}catch(e){}
+ try{saved=JSON.parse(localStorage.getItem("pt_progress_v74")||localStorage.getItem("pt_progress_v73")||localStorage.getItem("pt_progress_v72")||localStorage.getItem("pt_progress_v71")||localStorage.getItem("pt_progress_v70")||localStorage.getItem("pt_progress_v69")||"null");}catch(e){}
  if(!saved||typeof saved!=="object")return base;
  base.xp=Math.max(0,+saved.xp||0);base.coins=Math.max(0,+saved.coins||0);
  ["notebook","friends","recent"].forEach(k=>{if(saved[k]&&typeof saved[k]==="object")base[k]=saved[k];});
@@ -5484,7 +5484,7 @@ function loadProg(){
 }
 let PROG=loadProg();
 let hubTab="overview",hubReturn="scrMode",notebookFilter="all",hubPlayersCache=null,hubPlayersAt=0,pendingChallenge=null,pronState=null,pronRecognition=null;
-function saveProg(){try{const txt=JSON.stringify(PROG);localStorage.setItem("pt_progress_v73",txt);localStorage.setItem("pt_progress_v72",txt);localStorage.setItem("pt_progress_v71",txt);localStorage.setItem("pt_progress_v70",txt);localStorage.setItem("pt_progress_v69",txt);}catch(e){}paintProgressDash();}
+function saveProg(){try{const txt=JSON.stringify(PROG);localStorage.setItem("pt_progress_v74",txt);localStorage.setItem("pt_progress_v73",txt);localStorage.setItem("pt_progress_v72",txt);localStorage.setItem("pt_progress_v71",txt);localStorage.setItem("pt_progress_v70",txt);localStorage.setItem("pt_progress_v69",txt);}catch(e){}paintProgressDash();}
 function ensureDailyWeek(){
  const today=dateKey(),wk=weekKey();let changed=false;
  if(PROG.daily.date!==today){PROG.daily={date:today,quests:{play:0,correct:0,listen:0,pron:0,win:0},claimed:{},chestClaimed:false,wordSeen:false};changed=true;}
@@ -5730,25 +5730,25 @@ function hubFriendsHTML(){
  }).join("");
  const recentRows=Object.entries(PROG.recent).sort((a,b)=>(b[1].last||0)-(a[1].last||0)).slice(0,12).map(([id,r])=>{
    const p=players[id],online=playerIsOnline(p);
-   return'<div class="friendRow"><div class="avatar">'+(botById(id)?botAvatarHtml(botById(id)):avatarHtml(p&&p.photo,esc((r.name[0]||"?").toUpperCase())))+'</div><div><b>'+flag(r.origin)+esc(r.name)+(botById(id)?' <span class="botBadge">🤖 Bot</span>':'')+'</b>'
+   return'<div class="friendRow"><div class="avatar">'+(botById(id)?botAvatarHtml(botById(id)):avatarHtml(p&&p.photo,esc((r.name[0]||"?").toUpperCase())))+'</div><div><b>'+flag(r.origin)+esc(r.name)+(botById(id)?' <span class="botBadge" title="Parle hazır rakibi">✨</span>':'')+'</b>'
    +'<div class="wordSub">'+r.played+" "+ptText("maç","matchs")+" • "+ptText("Sen ","Toi ")+r.wins+"-"+r.losses+(r.draws?" • "+r.draws+" 🤝":"")+(online?" • 🟢":"")+'</div></div>'
     +(botById(id)?"":hubFriendBtn(id,r.name,r.origin))
-   +(botById(id)?'<button class="miniBtn btnGold" onclick="hubBotInvite(decodeURIComponent('+jsArg(id)+'))">🤖</button>':online&&id!=="bot-parle"?'<button class="miniBtn btnGold" onclick="hubInvite(decodeURIComponent('+jsArg(id)+'),decodeURIComponent('+jsArg(r.name)+'),decodeURIComponent('+jsArg(r.origin||"")+'))">📩</button>':"")+'</div>';
+   +(botById(id)?'<button class="miniBtn btnGold" onclick="hubBotInvite(decodeURIComponent('+jsArg(id)+'))">⚔️</button>':online&&id!=="bot-parle"?'<button class="miniBtn btnGold" onclick="hubInvite(decodeURIComponent('+jsArg(id)+'),decodeURIComponent('+jsArg(r.name)+'),decodeURIComponent('+jsArg(r.origin||"")+'))">📩</button>':"")+'</div>';
  }).join("");
  const activeRows=Object.entries(players).filter(([id,p])=>id!==me&&playerIsOnline(p)).concat(activeBotPlayers())
   .sort((a,b)=>placeRank(a[1])-placeRank(b[1])||((a[1].isBot?1:0)-(b[1].isBot?1:0))).slice(0,40).map(([id,p])=>{
    const name=playerDisplayName(p);
-   return'<div class="friendRow"><div class="avatar">'+(p.isBot?botAvatarHtml(botById(id)):avatarHtml(p.photo,esc((name[0]||"?").toUpperCase())))+'</div><div><b>'+flag(p.origin)+esc(name)+(p.isBot?' <span class="botBadge">🤖 Bot</span>':'')+'</b>'
+   return'<div class="friendRow"><div class="avatar">'+(p.isBot?botAvatarHtml(botById(id)):avatarHtml(p.photo,esc((name[0]||"?").toUpperCase())))+'</div><div><b>'+flag(p.origin)+esc(name)+(p.isBot?' <span class="botBadge" title="Parle hazır rakibi">✨</span>':'')+'</b>'
    +progressPlayerMeta(p)+'<div class="wordSub">🟢 '+esc(playerPlace(p))+(p.zodiac&&zodiacInfo(p.zodiac)?' • '+zodiacInfo(p.zodiac).icon+' '+esc(zodiacName(zodiacInfo(p.zodiac))):'')+'</div></div>'
    +(p.isBot?"":hubFriendBtn(id,name,p.origin))
-   +(p.isBot?'<button class="miniBtn btnGold" onclick="hubBotInvite(decodeURIComponent('+jsArg(id)+'))">🤖</button>'
+   +(p.isBot?'<button class="miniBtn btnGold" onclick="hubBotInvite(decodeURIComponent('+jsArg(id)+'))">⚔️</button>'
      :'<button class="miniBtn btnGold" onclick="hubInvite(decodeURIComponent('+jsArg(id)+'),decodeURIComponent('+jsArg(name)+'),decodeURIComponent('+jsArg(p.origin||"")+'))">📩</button>')+'</div>';
  }).join("");
  return'<div class="card hubCard"><h2>💚 '+ptText("Arkadaşlarım","Mes amis")+'</h2>'
  +(friendRows||'<p class="muted">'+ptText("Henüz arkadaş eklemedin. Aktif oyunculardan ➕ ile ekle, sonra tek dokunuşla davet et.","Aucun ami pour le moment. Ajoute un joueur actif avec ➕, puis invite-le en un toucher.")+'</p>')+'</div>'
  +'<div class="card hubCard"><h2>⚔️ '+ptText("Son Rakipler ve Aranızdaki Skor","Derniers adversaires")+'</h2>'
  +(recentRows||'<p class="muted">'+ptText("İlk maçtan sonra rakiplerin ve aranızdaki skor burada görünür.","Après ton premier match, tes adversaires et vos scores apparaîtront ici.")+'</p>')+'</div>'
- +'<div class="card hubCard"><h2>🟢 '+ptText("Şimdi Aktif","Actifs maintenant")+'</h2>'
+ +'<div class="card hubCard"><h2>🟢 '+ptText("Şimdi Aktif","Actifs maintenant")+'</h2><p class="muted" style="margin:-6px 0 8px">✨ '+ptText("Parle'nin hazır rakipleri","Adversaires prêtes de Parle")+'</p>'
  +(activeRows||'<p class="muted">'+ptText("Şu an başka aktif oyuncu görünmüyor.","Aucun autre joueur actif pour le moment.")+'</p>')
  +'<button class="btnGhost" style="margin-top:8px" onclick="loadHubPlayers(true)">🔄 '+ptText("Yenile","Actualiser")+'</button></div>';
 }
