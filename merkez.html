@@ -54,6 +54,11 @@
   .fr{color:#665a7d}
   .lucky{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
   .lucky div{background:#fff;border-radius:18px;padding:14px;text-align:center;font-weight:1000}
+  #languageLoading{position:fixed;inset:0;z-index:9000;display:none;place-items:center;background:linear-gradient(160deg,#fff7fb,#f1eaff 55%,#ffe3f1);text-align:center;padding:24px}
+  #languageLoading.show{display:grid}
+  #languageLoading .box{font-weight:1000;font-size:24px;color:#4b2a85;line-height:1.5}
+  #languageLoading .spin{font-size:54px;display:block;animation:parleSpin 1.2s linear infinite}
+  @keyframes parleSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
   #menuFloating{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;display:none;border:0;border-radius:999px;padding:12px 16px;font:inherit;font-weight:1000;color:#fff;background:rgba(43,23,77,.90);box-shadow:0 14px 34px rgba(43,23,77,.35);cursor:pointer;backdrop-filter:blur(10px)}
   #menuFloating.show{display:block}
   @media(max-width:430px){h1{font-size:34px}.card{padding:22px 18px;border-radius:26px}.menuBtn{padding:18px}.menuBtn b{font-size:22px}.signGrid{grid-template-columns:repeat(3,1fr)}}
@@ -132,6 +137,7 @@
 </main>
 
 <iframe id="parleFrame" title="Parle Türkçe Dil Öğren"></iframe>
+<div id="languageLoading"><div class="box"><span class="spin">📚</span>Dil Öğren açılıyor...<br><span style="font-size:17px;color:#665a7d">Bilgilerin otomatik giriliyor, tekrar yazmana gerek yok.<br>Chargement, tes informations sont entrées automatiquement.</span></div></div>
 <button type="button" id="menuFloating">🏠 Menü / Menu</button>
 
 <script>
@@ -142,6 +148,11 @@ let profile={firstName:"",lastName:"",instagram:"",nationality:"",photo:""};
 let injected=false;
 let observer=null;
 let autoSubmitTried=false;
+let languageWatcher=null;
+let languageWatchStarted=0;
+let submitAttempts=0;
+let lastSubmitAt=0;
+let observedDoc=null;
 
 const SIGNS=[
   {icon:"♈",tr:"Koç",fr:"Bélier",dates:"21.03 - 19.04"},
@@ -200,6 +211,7 @@ function showScreen(name){
   $("screenMenu").classList.toggle("hidden",name!=="menu");
   $("screenHoroscope").classList.toggle("hidden",name!=="horoscope");
   frame.style.display=name==="language"?"block":"none";
+  if(name!=="language")$("languageLoading").classList.remove("show");
   $("menuFloating").classList.toggle("show",name==="language");
   window.scrollTo(0,0);
 }
@@ -263,11 +275,21 @@ function openLanguage(){
   saveProfile();
   if(!frame.getAttribute("src"))frame.src="ind"+"ex.html";
   autoSubmitTried=false;
+  submitAttempts=0;
+  lastSubmitAt=0;
+  languageWatchStarted=Date.now();
   showScreen("language");
-  setTimeout(setupFrame,80);
-  setTimeout(setupFrame,700);
-  setTimeout(setupFrame,1600);
-  setTimeout(setupFrame,3000);
+  $("languageLoading").classList.add("show");
+  setupFrame();
+  if(languageWatcher)clearInterval(languageWatcher);
+  languageWatcher=setInterval(()=>{
+    setupFrame();
+    if(Date.now()-languageWatchStarted>15000){
+      clearInterval(languageWatcher);
+      languageWatcher=null;
+      $("languageLoading").classList.remove("show");
+    }
+  },400);
 }
 
 function hashText(text){
@@ -372,16 +394,108 @@ function setInputValue(win,input,value){
   input.dispatchEvent(new win.Event("change",{bubbles:true}));
   input.blur();
 }
+function normalizeText(text){
+  return (text||"").toLocaleLowerCase("tr-TR").replace(/\s+/g," ").trim();
+}
+function inputHint(doc,input){
+  let hint=[input.placeholder||"",input.id||"",input.name||"",input.getAttribute("aria-label")||"",input.getAttribute("autocomplete")||""].join(" ");
+  if(input.id){
+    const label=doc.querySelector('label[for="'+CSS.escape(input.id)+'"]');
+    if(label)hint+=" "+(label.textContent||"");
+  }
+  const closestLabel=input.closest("label");
+  if(closestLabel)hint+=" "+(closestLabel.textContent||"");
+  let node=input;
+  for(let depth=0;depth<3&&node;depth++){
+    let prev=node.previousElementSibling;
+    while(prev){
+      const txt=(prev.textContent||"").trim();
+      if(txt&&txt.length<90){hint+=" "+txt;break}
+      prev=prev.previousElementSibling;
+    }
+    node=node.parentElement;
+  }
+  return normalizeText(hint);
+}
+function findProfileInputs(doc){
+  const textInputs=[...doc.querySelectorAll("input")].filter(input=>{
+    const type=(input.getAttribute("type")||"text").toLowerCase();
+    return ["text","","search","email","tel"].includes(type);
+  });
+  const withHint=textInputs.map(input=>({input,hint:inputHint(doc,input)}));
+  const instagram=(withHint.find(x=>/instagram|insta/.test(x.hint))||{}).input||null;
+  let first=(withHint.find(x=>x.input!==instagram&&/prénom|prenom|given-name|first.?name/.test(x.hint))||{}).input||null;
+  if(!first)first=(withHint.find(x=>x.input!==instagram&&/isim|adın|adin/.test(x.hint)&&!/soy/.test(x.hint))||{}).input||null;
+  let last=(withHint.find(x=>x.input!==instagram&&x.input!==first&&/soy|family-name|last.?name/.test(x.hint))||{}).input||null;
+  if(!last)last=(withHint.find(x=>x.input!==instagram&&x.input!==first&&/\bnom\b/.test(x.hint)&&!/prénom|prenom/.test(x.hint))||{}).input||null;
+  const rest=textInputs.filter(input=>input!==instagram&&input!==first&&input!==last);
+  if(!first&&rest.length)first=rest.shift();
+  if(!last&&rest.length)last=rest.shift();
+  return {first,last,instagram};
+}
+function setInputValue(win,input,value){
+  if(!input||!value||input.value===value)return;
+  try{
+    const setter=Object.getOwnPropertyDescriptor(win.HTMLInputElement.prototype,"value").set;
+    setter.call(input,value);
+  }catch(e){input.value=value}
+  input.dispatchEvent(new win.Event("input",{bubbles:true}));
+  input.dispatchEvent(new win.Event("change",{bubbles:true}));
+  input.dispatchEvent(new win.KeyboardEvent("keyup",{bubbles:true}));
+}
+function clickSmallest(win,candidates){
+  const sorted=candidates
+    .filter(el=>isVisible(win,el)&&el.dataset.parleAutoClicked!=="1")
+    .sort((a,b)=>(a.textContent||"").trim().length-(b.textContent||"").trim().length);
+  if(!sorted.length)return false;
+  const el=sorted[0];
+  el.dataset.parleAutoClicked="1";
+  try{el.click();return true}catch(e){return false}
+}
+function selectNationalityInGame(doc,win){
+  const wanted=profile.nationality==="fr"?/français|francais|fransız|fransiz/:/türk|turk|turc/;
+  const candidates=[...doc.querySelectorAll("button,label,div,span,a,[role='button']")].filter(el=>{
+    const text=normalizeText(el.textContent);
+    return text.length>0&&text.length<=32&&wanted.test(text)&&!/mısın|misin|musun|müsün|tu es|quel|hangi/.test(text);
+  });
+  clickSmallest(win,candidates);
+}
+function selectSignInGame(doc,win){
+  const saved=Number(localStorage.getItem("parleSign")||0);
+  const sign=SIGNS[saved]||SIGNS[0];
+  const signNames=SIGNS.flatMap(s=>[normalizeText(s.tr),normalizeText(s.fr)]);
+  [...doc.querySelectorAll("select")].forEach(select=>{
+    const options=[...select.options];
+    const isSignSelect=options.some(o=>/koç|boğa|ikizler|yengeç|aslan|başak|terazi|akrep|yay|oğlak|kova|balık|bélier|taureau|gémeaux|cancer|lion|vierge|balance|scorpion|sagittaire|capricorne|verseau|poissons/.test(normalizeText(o.textContent)));
+    if(!isSignSelect)return;
+    let idx=options.findIndex(o=>normalizeText(o.textContent).includes(normalizeText(sign.tr))||normalizeText(o.textContent).includes(normalizeText(sign.fr)));
+    if(idx<=0)idx=options.length>1?1:0;
+    if(select.selectedIndex!==idx){
+      select.selectedIndex=idx;
+      select.dispatchEvent(new win.Event("input",{bubbles:true}));
+      select.dispatchEvent(new win.Event("change",{bubbles:true}));
+    }
+  });
+  const cards=[...doc.querySelectorAll("button,label,div,span,a,[role='button']")].filter(el=>{
+    const text=normalizeText(el.textContent);
+    return text.length>0&&text.length<=42&&signNames.some(name=>text.includes(name))&&!/burcun|quel est|yorum|horoscope du jour/.test(text);
+  });
+  const preferred=cards.filter(el=>{
+    const text=normalizeText(el.textContent);
+    return text.includes(normalizeText(sign.tr))||text.includes(normalizeText(sign.fr));
+  });
+  clickSmallest(win,preferred.length?preferred:cards);
+}
 function hideHoroscopeFromEntrance(doc,win){
-  const patterns=[/Burcun ne/i,/Quel est ton signe/i,/burç yorumunu göreceksin/i,/horoscope du jour/i,/Günlük burç yorumu/i];
+  const patterns=[/burcun ne/i,/quel est ton signe/i,/burç yorumunu göreceksin/i,/horoscope du jour/i,/günlük burç yorumu/i];
   [...doc.querySelectorAll("body *")].forEach(el=>{
     const text=(el.textContent||"").trim();
     if(!patterns.some(p=>p.test(text)))return;
     let box=el;
     for(let depth=0;depth<4&&box&&box!==doc.body;depth++){
       const boxText=(box.innerText||box.textContent||"").trim();
-      const hasProfileInput=box.querySelector&&[...box.querySelectorAll("input")].some(input=>/prénom|prenom|isim|nom|soy/i.test(input.placeholder||""));
-      if(boxText.length<420&&!hasProfileInput){
+      const hasProfileInput=box.querySelector&&box.querySelectorAll("input[type='text'],input:not([type])").length>=2;
+      if(boxText.length<520&&!hasProfileInput){
         box.style.setProperty("display","none","important");
         break;
       }
@@ -389,41 +503,55 @@ function hideHoroscopeFromEntrance(doc,win){
     }
   });
   [...doc.querySelectorAll("select")].forEach(select=>{
-    const options=[...select.options].map(o=>o.textContent||"").join(" ");
-    if(/Koç|Boğa|İkizler|Bélier|Taureau|Gémeaux/i.test(options)){
-      if(select.selectedIndex<=0&&select.options.length>1)select.selectedIndex=1;
-      select.dispatchEvent(new win.Event("change",{bubbles:true}));
+    const options=[...select.options].map(o=>normalizeText(o.textContent)).join(" ");
+    if(/koç|boğa|ikizler|bélier|taureau|gémeaux/.test(options)){
       const box=select.closest("div,section,label")||select;
-      if(((box.innerText||"").length<420))box.style.setProperty("display","none","important");
+      if(((box.innerText||"").length<520))box.style.setProperty("display","none","important");
     }
   });
 }
 function fillLanguageProfile(doc,win){
-  const inputs=[...doc.querySelectorAll("input")];
-  setInputValue(win,inputs.find(i=>/prénom|prenom|isim/i.test(i.placeholder||"")),profile.firstName);
-  setInputValue(win,inputs.find(i=>/nom|soy/i.test(i.placeholder||"")&&!/prénom|prenom/i.test(i.placeholder||"")),profile.lastName);
-  setInputValue(win,inputs.find(i=>/instagram/i.test(i.placeholder||"")),profile.instagram);
-  const wanted=profile.nationality==="fr"?/français|fransız/i:/türk|turc/i;
-  const unwanted=profile.nationality==="fr"?/türk müsün|tu es turc/i:/fransız mısın|tu es.*français/i;
-  const choice=[...doc.querySelectorAll("button,label,div,span")]
-    .filter(el=>isVisible(win,el))
-    .find(el=>{
-      const text=(el.textContent||"").trim();
-      return text.length<40&&wanted.test(text)&&!unwanted.test(text);
-    });
-  if(choice&&choice.tagName==="BUTTON")choice.click();
+  const fields=findProfileInputs(doc);
+  setInputValue(win,fields.first,profile.firstName);
+  setInputValue(win,fields.last,profile.lastName);
+  if(profile.instagram)setInputValue(win,fields.instagram,profile.instagram);
+  selectNationalityInGame(doc,win);
+  selectSignInGame(doc,win);
+  return fields;
 }
-function tryAutoSubmit(doc,win){
-  if(autoSubmitTried)return;
-  const inputs=[...doc.querySelectorAll("input")];
-  const nameInput=inputs.find(i=>/prénom|prenom|isim/i.test(i.placeholder||""));
-  if(!nameInput||!isVisible(win,nameInput)||!nameInput.value)return;
-  const buttons=[...doc.querySelectorAll("button,a,input[type='submit']")].filter(el=>isVisible(win,el));
-  const start=buttons.find(el=>/^(başla|basla|oyna|tamam|commencer|jouer|entrer|gir|devam)/i.test((el.textContent||el.value||"").trim()));
-  if(start){
-    autoSubmitTried=true;
-    setTimeout(()=>{try{start.click()}catch(e){}},250);
-  }
+function findStartButton(doc,win){
+  const buttons=[...doc.querySelectorAll("button,a,input[type='submit'],[role='button']")]
+    .filter(el=>isVisible(win,el))
+    .map(el=>({el,text:normalizeText(el.textContent||el.value||"")}))
+    .filter(x=>x.text.length>0&&x.text.length<=48)
+    .filter(x=>/başla|basla|oyna|oyuna|devam|gir|tamam|commencer|jouer|entrer|continuer|valider/.test(x.text))
+    .filter(x=>!/burç|burc|horoscope|kapat|fermer|instagram|foto|photo|türk|français|fransız/.test(x.text));
+  buttons.sort((a,b)=>{
+    const score=x=>/başla|basla|oyna|commencer|jouer/.test(x.text)?0:1;
+    if(score(a)!==score(b))return score(a)-score(b);
+    const ra=a.el.getBoundingClientRect(),rb=b.el.getBoundingClientRect();
+    return (rb.width*rb.height)-(ra.width*ra.height);
+  });
+  return buttons.length?buttons[0].el:null;
+}
+function tryAutoSubmit(doc,win,fields){
+  if(submitAttempts>=8)return;
+  if(Date.now()-lastSubmitAt<1500)return;
+  if(!fields.first||!isVisible(win,fields.first)||!fields.first.value)return;
+  if(fields.last&&isVisible(win,fields.last)&&!fields.last.value)return;
+  const start=findStartButton(doc,win);
+  if(!start)return;
+  submitAttempts++;
+  lastSubmitAt=Date.now();
+  autoSubmitTried=true;
+  try{start.click()}catch(e){}
+}
+function languageEntered(doc,win){
+  const fields=findProfileInputs(doc);
+  const formVisible=fields.first&&isVisible(win,fields.first);
+  if(formVisible)return false;
+  const text=doc.body?doc.body.innerText||"":"";
+  return /Macera Merkezi|Kitaplık|Hikayeler|En çok kazananlar/.test(text);
 }
 function blockAutoHoroscope(doc,win){
   const phrase=/Günlük burç yorumu|Horoscope du jour/i;
@@ -506,19 +634,29 @@ function setupFrame(){
     const doc=frame.contentDocument;
     const win=frame.contentWindow;
     if(!doc||!doc.body||!win)return;
+    if(frame.style.display!=="block")return;
+    const fields=fillLanguageProfile(doc,win);
     hideHoroscopeFromEntrance(doc,win);
-    fillLanguageProfile(doc,win);
     blockAutoHoroscope(doc,win);
     injectGameCards(doc,win);
     bridgeCoins(doc);
-    tryAutoSubmit(doc,win);
-    if(observer)observer.disconnect();
-    observer=new MutationObserver(()=>{
-      hideHoroscopeFromEntrance(doc,win);
-      blockAutoHoroscope(doc,win);
-      if(!injected)injectGameCards(doc,win);
-    });
-    observer.observe(doc.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","style"]});
+    if(languageEntered(doc,win)){
+      $("languageLoading").classList.remove("show");
+      if(languageWatcher){clearInterval(languageWatcher);languageWatcher=null}
+      return;
+    }
+    tryAutoSubmit(doc,win,fields);
+    if(observedDoc!==doc){
+      observedDoc=doc;
+      if(observer)observer.disconnect();
+      observer=new MutationObserver(()=>{
+        if(frame.style.display!=="block")return;
+        hideHoroscopeFromEntrance(doc,win);
+        blockAutoHoroscope(doc,win);
+        if(!injected)injectGameCards(doc,win);
+      });
+      observer.observe(doc.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","style"]});
+    }
   }catch(e){}
 }
 frame.addEventListener("load",()=>{
