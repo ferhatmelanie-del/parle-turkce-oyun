@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merge Cat: Evolution Final • Parle Türkçe</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{
+    --ink:#2b2140;--muted:#756b8d;--card:rgba(255,255,255,.92);--line:rgba(91,68,150,.14);
+    --purple:#7c4dff;--pink:#ff5da2;--orange:#ff9f43;--green:#20c997;--blue:#38b6ff;
+    --shadow:0 14px 35px rgba(62,39,120,.16);--radius:22px;
+  }
+  body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);
+    background:linear-gradient(160deg,#ffe3f1 0%,#e7ddff 42%,#d8f4ff 100%);min-height:100dvh;overflow-x:hidden}
+  body[data-theme="candy"]{background:linear-gradient(160deg,#fff0f6,#ffe0ec 35%,#e0f7ff)}
+  body[data-theme="beach"]{background:linear-gradient(160deg,#fff3bf,#c5f6fa 48%,#a5d8ff)}
+  body[data-theme="galaxy"]{background:radial-gradient(circle at 20% 10%,#5f3dc4 0,transparent 35%),radial-gradient(circle at 85% 20%,#1971c2 0,transparent 32%),linear-gradient(160deg,#17112e,#2b1b52 55%,#102a43);color:#fff}
+  body[data-theme="galaxy"] .card,body[data-theme="galaxy"] .topbar,body[data-theme="galaxy"] .bottomnav{background:rgba(30,24,58,.88);color:#fff;border-color:rgba(255,255,255,.14)}
+  body[data-theme="galaxy"] .muted{color:#cfc7ec}
+  button{font:inherit;border:0;cursor:pointer}
+  .app{max-width:480px;margin:0 auto;padding:14px 14px 96px;position:relative}
+  .topbar{position:sticky;top:10px;z-index:20;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.88);
+    backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:10px 12px;box-shadow:var(--shadow)}
+  .avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:27px;background:linear-gradient(145deg,#ffd43b,#ff922b);flex:0 0 auto}
+  .profile{min-width:0;flex:1}.profile b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .xpbar{height:8px;background:rgba(124,77,255,.16);border-radius:99px;overflow:hidden;margin-top:5px}
+  .xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:99px;transition:width .4s}
+  .pill{display:inline-flex;align-items:center;gap:5px;background:#fff3bf;color:#7a4b00;border:1px solid #ffe08a;
+    padding:7px 10px;border-radius:99px;font-weight:800;font-size:14px;white-space:nowrap}
+  .iconbtn{width:40px;height:40px;border-radius:14px;background:rgba(124,77,255,.12);font-size:19px;display:grid;place-items:center}
+  .view{display:none;animation:fade .25s ease}.view.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .hero{margin-top:16px;border-radius:30px;padding:24px 20px 20px;text-align:center;color:#fff;position:relative;overflow:hidden;
+    background:radial-gradient(circle at 15% 10%,rgba(255,255,255,.38),transparent 28%),linear-gradient(145deg,#7c4dff,#ff5da2 58%,#ff9f43);
+    box-shadow:0 22px 45px rgba(124,77,255,.32)}
+  .hero:before,.hero:after{content:"🐾";position:absolute;font-size:54px;opacity:.18;transform:rotate(-18deg)}
+  .hero:before{left:12px;top:12px}.hero:after{right:12px;bottom:8px;transform:rotate(22deg)}
+  .logo{font-size:39px;line-height:.95;font-weight:1000;letter-spacing:-1.5px;text-shadow:0 4px 0 rgba(0,0,0,.12)}
+  .logo span{display:block;font-size:25px;letter-spacing:5px;margin-top:5px}
+  .hero p{margin:12px auto 16px;max-width:330px;font-weight:650;color:rgba(255,255,255,.94)}
+  .heroCats{display:flex;justify-content:center;align-items:flex-end;gap:5px;margin:4px 0 16px}
+  .heroCats span{display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid rgba(255,255,255,.45);animation:bob 1.8s ease-in-out infinite}
+  .heroCats span:nth-child(1){width:48px;height:48px;font-size:29px}.heroCats span:nth-child(2){width:64px;height:64px;font-size:39px;animation-delay:.15s}
+  .heroCats span:nth-child(3){width:82px;height:82px;font-size:51px;animation-delay:.3s}.heroCats span:nth-child(4){width:64px;height:64px;font-size:39px;animation-delay:.45s}
+  .heroCats span:nth-child(5){width:48px;height:48px;font-size:29px;animation-delay:.6s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:17px;padding:13px 18px;font-weight:900;
+    background:linear-gradient(145deg,var(--purple),#5f3dc4);color:#fff;box-shadow:0 9px 20px rgba(124,77,255,.28);transition:transform .12s,filter .12s}
+  .btn:active{transform:scale(.97)}.btn.big{font-size:21px;padding:16px 34px;border-radius:20px;background:linear-gradient(145deg,#20c997,#0ca678);box-shadow:0 12px 25px rgba(12,166,120,.35)}
+  .btn.pink{background:linear-gradient(145deg,#ff5da2,#e64980)}.btn.orange{background:linear-gradient(145deg,#ff9f43,#f76707)}
+  .btn.light{background:rgba(124,77,255,.12);color:var(--purple);box-shadow:none}.btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn.small{padding:9px 12px;border-radius:13px;font-size:14px}
+  .sectionTitle{display:flex;align-items:center;justify-content:space-between;margin:24px 2px 11px}
+  .sectionTitle h2{margin:0;font-size:21px;letter-spacing:-.4px}.sectionTitle span{color:var(--muted);font-size:13px;font-weight:700}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px;box-shadow:0 8px 24px rgba(62,39,120,.09)}
+  .modeCard{text-align:left;color:inherit;min-height:112px;position:relative;overflow:hidden}
+  .modeCard .emoji{font-size:34px;display:block;margin-bottom:7px}.modeCard b{font-size:16px}.modeCard small{display:block;color:var(--muted);margin-top:4px;line-height:1.35;font-weight:650}
+  body[data-theme="galaxy"] .modeCard small{color:#cfc7ec}
+  .badge{position:absolute;top:10px;right:10px;background:#ff4757;color:#fff;border-radius:99px;min-width:23px;height:23px;
+    display:grid;place-items:center;padding:0 6px;font-size:12px;font-weight:1000;box-shadow:0 5px 12px rgba(255,71,87,.35)}
+  .challengeCard{display:flex;gap:13px;align-items:center;width:100%;text-align:left;color:inherit;margin-bottom:10px}
+  .challengeIcon{width:54px;height:54px;flex:0 0 auto;border-radius:18px;display:grid;place-items:center;font-size:29px;background:linear-gradient(145deg,#e5dbff,#ffe3f1)}
+  .challengeCard .grow{flex:1;min-width:0}.challengeCard b{display:block}.muted{color:var(--muted);font-size:13px;line-height:1.4;font-weight:650}
+  .progress{height:9px;background:rgba(124,77,255,.14);border-radius:99px;overflow:hidden;margin-top:8px}
+  .progress i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--blue));border-radius:99px}
+  .bottomnav{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:10px;width:min(452px,calc(100% - 20px));
+    display:grid;grid-template-columns:repeat(5,1fr);gap:3px;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);
+    border:1px solid var(--line);border-radius:23px;padding:7px;box-shadow:0 18px 40px rgba(62,39,120,.22)}
+  .bottomnav button{background:transparent;color:var(--muted);border-radius:16px;padding:7px 2px;font-size:11px;font-weight:850}
+  .bottomnav button span{display:block;font-size:21px;margin-bottom:1px}.bottomnav button.active{background:linear-gradient(145deg,#7c4dff,#ff5da2);color:#fff}
+  .levelGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+  .levelBtn{aspect-ratio:1;border-radius:18px;background:linear-gradient(145deg,#fff,#f1ebff);border:2px solid rgba(124,77,255,.16);
+    font-weight:1000;font-size:18px;color:var(--ink);position:relative;box-shadow:0 6px 14px rgba(62,39,120,.08)}
+  .levelBtn small{position:absolute;left:0;right:0;bottom:5px;font-size:10px;color:#f59f00;letter-spacing:1px}
+  .levelBtn.done{background:linear-gradient(145deg,#d3f9d8,#b2f2bb);border-color:#8ce99a}
+  .levelBtn.locked{opacity:.42;filter:grayscale(.6)}
+  .chapter{margin:18px 0 10px;font-weight:1000;font-size:17px}
+  .rowItem{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .rowItem:last-child{border-bottom:0}.rowItem .grow{flex:1;min-width:0}
+  .rankNum{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(124,77,255,.12);font-weight:1000;flex:0 0 auto}
+  .me{background:linear-gradient(90deg,rgba(32,201,151,.16),transparent);border-radius:16px;padding-left:8px;padding-right:8px}
+  .collectionGrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .catCard{text-align:center;position:relative;overflow:hidden}
+  .catBall{width:86px;height:86px;margin:2px auto 9px;border-radius:50%;display:grid;place-items:center;font-size:52px;position:relative;
+    box-shadow:inset -10px -12px 22px rgba(0,0,0,.13),0 12px 22px rgba(62,39,120,.16)}
+  .catBall .acc{position:absolute;top:-13px;right:-3px;font-size:29px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.18))}
+  .lockedCat{filter:grayscale(1);opacity:.38}.rarity{font-size:11px;font-weight:1000;letter-spacing:.7px;text-transform:uppercase;color:var(--purple)}
+  .shopItem{display:flex;align-items:center;gap:12px;margin-bottom:10px}.shopIcon{font-size:36px;width:58px;height:58px;border-radius:18px;background:rgba(124,77,255,.1);display:grid;place-items:center;flex:0 0 auto}
+  .themePreview{height:58px;border-radius:16px;margin-bottom:10px;border:2px solid rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(0,0,0,.05)}
+  /* Game */
+  .gameTop{display:flex;align-items:center;gap:8px;margin-top:14px}
+  .scoreBox{flex:1;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:9px 13px;box-shadow:0 8px 20px rgba(62,39,120,.09)}
+  .scoreBox small{display:block;color:var(--muted);font-weight:850;font-size:11px;letter-spacing:.6px}
+  .scoreBox b{font-size:25px;line-height:1}
+  .objective{margin-top:10px;padding:11px 13px}
+  .objectiveTop{display:flex;justify-content:space-between;gap:10px;font-weight:900;font-size:14px}
+  .canvasWrap{width:min(100%,calc((100dvh - 315px)*.65625));min-width:min(100%,300px);margin:11px auto 0;position:relative;
+    border-radius:26px;overflow:hidden;box-shadow:0 22px 45px rgba(62,39,120,.25);border:4px solid rgba(255,255,255,.75);background:#fff}
+  .canvasWrap.fever{border-color:#ffd43b;box-shadow:0 0 0 5px rgba(255,212,59,.35),0 22px 45px rgba(255,146,43,.35)}
+  canvas{display:block;width:100%;aspect-ratio:420/640;touch-action:none;user-select:none}
+  .combo{position:absolute;top:12px;left:50%;transform:translateX(-50%) scale(.8);background:linear-gradient(145deg,#ff922b,#ff5da2);color:#fff;
+    font-weight:1000;padding:8px 15px;border-radius:99px;opacity:0;pointer-events:none;transition:.18s;box-shadow:0 10px 22px rgba(255,93,162,.35);white-space:nowrap}
+  .combo.show{opacity:1;transform:translateX(-50%) scale(1)}
+  .powerBar{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:10px}
+  .powerBtn{background:var(--card);border:2px solid var(--line);border-radius:17px;padding:8px 2px;color:inherit;font-weight:900;font-size:11px;position:relative}
+  .powerBtn span{display:block;font-size:23px}.powerBtn em{position:absolute;top:-7px;right:-4px;background:#ff4757;color:#fff;border-radius:99px;
+    min-width:21px;height:21px;display:grid;place-items:center;font-style:normal;font-size:11px;padding:0 5px}
+  .powerBtn.selected{border-color:var(--pink);background:#fff0f6;transform:translateY(-3px)}
+  .powerBtn:disabled{opacity:.42}
+  .gameHint{text-align:center;margin-top:9px}
+  .modalOverlay{position:fixed;inset:0;z-index:60;background:rgba(27,18,48,.58);backdrop-filter:blur(7px);display:none;place-items:center;padding:18px}
+  .modalOverlay.open{display:grid}
+  .modal{width:min(430px,100%);max-height:88dvh;overflow:auto;background:#fff;color:var(--ink);border-radius:28px;padding:24px 20px;text-align:center;
+    box-shadow:0 30px 70px rgba(0,0,0,.3);animation:pop .25s ease}
+  @keyframes pop{from{opacity:0;transform:scale(.9) translateY(12px)}to{opacity:1;transform:none}}
+  .modal h2{margin:6px 0 9px;font-size:29px;letter-spacing:-.6px}.modal .bigEmoji{font-size:66px;line-height:1}
+  .rewardRow{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:16px 0}
+  .reward{background:#fff8db;border:1px solid #ffe08a;border-radius:16px;padding:10px 14px;font-weight:1000}
+  .modalActions{display:grid;gap:9px;margin-top:17px}
+  .toast{position:fixed;z-index:80;left:50%;bottom:104px;transform:translate(-50%,20px);background:#2b2140;color:#fff;padding:12px 17px;
+    border-radius:99px;font-weight:850;opacity:0;pointer-events:none;transition:.25s;box-shadow:0 16px 35px rgba(0,0,0,.25);max-width:calc(100% - 30px);text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .statGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{text-align:center;padding:13px 5px}.stat b{display:block;font-size:20px}.stat small{color:var(--muted);font-weight:800}
+  @media(max-width:380px){.logo{font-size:34px}.grid2{gap:8px}.modeCard{min-height:104px;padding:12px}.pill{padding:6px 8px}.avatar{width:39px;height:39px}}
+
+  .backToParle{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 12px;padding:13px 16px;border-radius:18px;
+    background:linear-gradient(90deg,#2563eb,#ffffff 50%,#e11d48);color:#241b3a;text-decoration:none;font-weight:1000;
+    box-shadow:0 12px 28px rgba(62,39,120,.20);border:2px solid rgba(255,255,255,.85)}
+  .backToParle:active{transform:scale(.98)}
+</style>
+</head>
+<body data-theme="cafe">
+<div class="app">
+  <a class="backToParle" href="index.html">← 🇫🇷 Parle Türkçe’ye Dön / Retour au jeu 🇹🇷</a>
+  <header class="topbar">
+    <div class="avatar">😻</div>
+    <div class="profile">
+      <b id="playerTitle">Kedi Ustası • Seviye 1</b>
+      <div class="xpbar"><i id="xpFill" style="width:0%"></i></div>
+    </div>
+    <div class="pill">🪙 <span id="coinText">0</span></div>
+    <button class="iconbtn" onclick="toggleSound()" id="soundBtn" title="Ses">🔊</button>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div class="logo">MERGE CAT<span>EVOLUTION</span></div>
+        <p>🇹🇷 Aynı kedileri birleştir, Galaksi Kedisi’ni yakala!<br>🇫🇷 Fusionne les chats et attrape le Chat Galaxie !</p>
+        <div class="heroCats"><span>🐱</span><span>😺</span><span>👑</span><span>🐲</span><span>🌌</span></div>
+        <button class="btn big" onclick="continueGame()">▶ OYNA</button>
+        <div style="margin-top:12px;font-weight:850" id="continueText">Seviye 1 seni bekliyor</div>
+      </div>
+
+      <div id="homeAlerts" style="margin-top:14px"></div>
+
+      <div class="sectionTitle"><h2>🎮 Oyun Modları</h2><span>Birini seç, hemen başla</span></div>
+      <div class="grid2">
+        <button class="card modeCard" onclick="startGame('classic')"><span class="emoji">♾️</span><b>Klasik Sonsuz</b><small>Rekorunu kır, Galaksi Kedisi'ne ulaş.</small></button>
+        <button class="card modeCard" onclick="startGame('time')"><span class="emoji">⏱️</span><b>90 Saniye</b><small>Süre dolmadan en yüksek skoru yap.</small></button>
+        <button class="card modeCard" onclick="startGame('drops')"><span class="emoji">🎯</span><b>30 Düşürme</b><small>Az hamleyle büyük birleşmeler yap.</small></button>
+        <button class="card modeCard" onclick="startGame('target')"><span class="emoji">👑</span><b>Hedef Kedi</b><small>İstenen evrim formunu oluştur.</small></button>
+        <button class="card modeCard" onclick="startGame('daily')"><span class="emoji">📅</span><b>Günün Meydan Okuması</b><small>Bugün herkes aynı sırayla oynuyor.</small><span class="badge">!</span></button>
+        <button class="card modeCard" onclick="startGame('zen')"><span class="emoji">🧘</span><b>Zen Modu</b><small>Kaybetmek yok, rahat rahat birleştir.</small></button>
+      </div>
+
+      <div class="sectionTitle"><h2>🏆 Meydan Okumalar</h2><button class="btn light small" onclick="showView('challenges')">Tümünü Gör</button></div>
+      <div id="homeChallenges"></div>
+
+      <div class="sectionTitle"><h2>📊 Rekorların</h2><span id="prestigeText">⭐ 0 Prestij</span></div>
+      <div class="statGrid" id="homeStats"></div>
+    </section>
+
+    <!-- CHALLENGES -->
+    <section id="view-challenges" class="view">
+      <div class="sectionTitle"><h2>🗺️ Seviye Haritası</h2><span id="starText">⭐ 0</span></div>
+      <div class="card">
+        <b>60 seviye + sonsuz devam</b>
+        <div class="muted">Her seviyenin hedefi farklı. Yıldızları topla, yeni bölümleri aç.</div>
+        <div id="levelMap"></div>
+        <button class="btn orange" style="width:100%;margin-top:16px" id="endlessLevelBtn" onclick="startEndlessLevel()">♾️ Sonsuz Seviye</button>
+      </div>
+
+      <div class="sectionTitle"><h2>📅 Günlük Görevler</h2><span id="streakText">🔥 0 gün seri</span></div>
+      <div class="card" id="dailyMissions"></div>
+
+      <div class="sectionTitle"><h2>🏅 Başarımlar</h2><span>Ödüllerini topla</span></div>
+      <div class="card" id="achievements"></div>
+    </section>
+
+    <!-- COLLECTION -->
+    <section id="view-collection" class="view">
+      <div class="sectionTitle"><h2>🐾 Kedi Koleksiyonu</h2><span id="collectionCount">0/10</span></div>
+      <div class="card" style="margin-bottom:12px">
+        <b>💤 Idle Kazanç</b>
+        <div class="muted" id="idleText">Açtığın kediler sen yokken coin üretir.</div>
+        <button class="btn small" style="margin-top:10px" id="idleClaimBtn" onclick="claimIdle()">Coinleri Topla</button>
+      </div>
+      <div class="collectionGrid" id="collectionGrid"></div>
+    </section>
+
+    <!-- LEADERBOARD -->
+    <section id="view-leaderboard" class="view">
+      <div class="sectionTitle"><h2>🏆 Haftalık Turnuva</h2><span id="myRankText">Sıran: -</span></div>
+      <div class="card">
+        <b>30 rakibe karşı yarışıyorsun</b>
+        <div class="muted">Bütün modlardan turnuva puanı kazanırsın. Rakipler de gün içinde puan kazanmaya devam eder.</div>
+        <div id="leaderboardList" style="margin-top:8px"></div>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section id="view-shop" class="view">
+      <div class="sectionTitle"><h2>🛍️ Güçler</h2><span>Zor anda kullan</span></div>
+      <div id="powerShop"></div>
+      <div class="sectionTitle"><h2>🎨 Temalar</h2><span>Coin ile aç</span></div>
+      <div class="grid2" id="themeShop"></div>
+      <div class="sectionTitle"><h2>⚙️ Ayarlar</h2></div>
+      <div class="card">
+        <div class="rowItem"><div class="grow"><b>🔊 Ses</b><div class="muted">Birleşme ve ödül sesleri</div></div><button class="btn light small" onclick="toggleSound()" id="soundSettingBtn">Açık</button></div>
+        <div class="rowItem"><div class="grow"><b>📳 Titreşim</b><div class="muted">Telefonda birleşme hissi</div></div><button class="btn light small" onclick="toggleVibration()" id="vibrationBtn">Açık</button></div>
+        <div class="rowItem"><div class="grow"><b>❓ Nasıl Oynanır?</b><div class="muted">Kısa öğreticiyi tekrar gör</div></div><button class="btn light small" onclick="showTutorial()">Göster</button></div>
+      </div>
+    </section>
+
+    <!-- GAME -->
+    <section id="view-game" class="view">
+      <div class="gameTop">
+        <button class="iconbtn" onclick="pauseGame()">⏸️</button>
+        <div class="scoreBox"><small>SKOR</small><b id="scoreText">0</b></div>
+        <div class="scoreBox" style="flex:.72"><small id="limitLabel">EN İYİ</small><b id="limitText">0</b></div>
+        <div class="scoreBox" style="flex:.58"><small>SIRADAKİ</small><b id="nextText">🐱</b></div>
+      </div>
+      <div class="card objective">
+        <div class="objectiveTop"><span id="objectiveText">Hedef</span><span id="objectiveValue">0</span></div>
+        <div class="progress"><i id="objectiveFill" style="width:0%"></i></div>
+      </div>
+      <div class="canvasWrap" id="canvasWrap">
+        <canvas id="gameCanvas" width="840" height="1280"></canvas>
+        <div class="combo" id="comboText">🔥 KOMBO x2</div>
+      </div>
+      <div class="powerBar" id="powerBar"></div>
+      <div class="muted gameHint">Parmağını kaydırarak kediyi konumlandır, bırakınca düşer.</div>
+    </section>
+  </main>
+</div>
+
+<nav class="bottomnav">
+  <button data-nav="home" class="active" onclick="showView('home')"><span>🏠</span>Ana Sayfa</button>
+  <button data-nav="challenges" onclick="showView('challenges')"><span>🏆</span>Meydan Oku</button>
+  <button data-nav="collection" onclick="showView('collection')"><span>🐾</span>Koleksiyon</button>
+  <button data-nav="leaderboard" onclick="showView('leaderboard')"><span>👑</span>Sıralama</button>
+  <button data-nav="shop" onclick="showView('shop')"><span>🛍️</span>Mağaza</button>
+</nav>
+
+<div class="modalOverlay" id="modalOverlay"><div class="modal" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fmt=n=>Math.floor(n).toLocaleString("tr-TR");
+const todayKey=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const weekKey=()=>{const d=new Date();const one=new Date(d.getFullYear(),0,1);const week=Math.ceil((((d-one)/86400000)+one.getDay()+1)/7);return d.getFullYear()+"-W"+week};
+function hashCode(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return Math.abs(h)}
+function mulberry32(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+const CATS=[
+ {name:"Minik Kedi",emoji:"🐱",acc:"",color:"#ffd8a8",color2:"#ffa94d",r:18,score:10,coin:1,rarity:"Sıradan"},
+ {name:"Yaramaz Kedi",emoji:"😺",acc:"🎀",color:"#ffc9c9",color2:"#ff8787",r:24,score:25,coin:2,rarity:"Sıradan"},
+ {name:"Sushi Kedi",emoji:"😸",acc:"🍣",color:"#d3f9d8",color2:"#69db7c",r:31,score:55,coin:4,rarity:"Nadir"},
+ {name:"Dondurma Kedi",emoji:"😻",acc:"🍦",color:"#e5dbff",color2:"#9775fa",r:39,score:110,coin:7,rarity:"Nadir"},
+ {name:"Korsan Kedi",emoji:"🙀",acc:"🏴‍☠️",color:"#c5f6fa",color2:"#3bc9db",r:48,score:210,coin:12,rarity:"Destansı"},
+ {name:"Süper Kedi",emoji:"😽",acc:"🦸",color:"#d0ebff",color2:"#4dabf7",r:58,score:400,coin:20,rarity:"Destansı"},
+ {name:"Kral Kedi",emoji:"🐯",acc:"👑",color:"#fff3bf",color2:"#fab005",r:69,score:750,coin:34,rarity:"Efsanevi"},
+ {name:"Robot Kedi",emoji:"🤖",acc:"⚙️",color:"#e9ecef",color2:"#868e96",r:81,score:1400,coin:55,rarity:"Efsanevi"},
+ {name:"Ejderha Kedi",emoji:"🐲",acc:"🔥",color:"#ffe3e3",color2:"#fa5252",r:94,score:2600,coin:90,rarity:"Mitik"},
+ {name:"Galaksi Kedisi",emoji:"🌌",acc:"⭐",color:"#d0bfff",color2:"#7048e8",r:108,score:5000,coin:160,rarity:"Galaktik"}
+];
+const RIVAL_NAMES=["Mira","Kaan","Elif","Leo","Zeynep","Hugo","Lina","Emir","Sofia","Deniz","Mert","Chloe","Arda","Nina","Yusuf","Emma","Kerem","Lara","Ozan","Mia","Baran","Eva","Selin","Noah","İrem","Lucas","Defne","Adam","Ece","Felix"];
+const POWERS={
+ rainbow:{name:"Gökkuşağı",emoji:"🌈",price:180,desc:"Sıradaki kedi herkesle birleşir"},
+ bomb:{name:"Bomba",emoji:"💣",price:220,desc:"Seçtiğin bölgedeki kedileri temizler"},
+ hammer:{name:"Çekiç",emoji:"🔨",price:140,desc:"Seçtiğin tek kediyi kaldırır"},
+ shake:{name:"Salla",emoji:"🫨",price:120,desc:"Kutuyu sallayıp kedileri yerleştirir"},
+ undo:{name:"Geri Al",emoji:"↩️",price:100,desc:"Son bıraktığın kediyi geri alır"}
+};
+const THEMES={
+ cafe:{name:"Kedi Kafesi",price:0,bg:"linear-gradient(145deg,#ffe3f1,#e7ddff,#d8f4ff)"},
+ candy:{name:"Şeker Şehri",price:900,bg:"linear-gradient(145deg,#fff0f6,#ffc9d6,#c5f6fa)"},
+ beach:{name:"Plaj",price:1600,bg:"linear-gradient(145deg,#fff3bf,#99e9f2,#74c0fc)"},
+ galaxy:{name:"Galaksi",price:3000,bg:"linear-gradient(145deg,#17112e,#5f3dc4,#1971c2)"}
+};
+
+function defaultState(){return{
+ coins:350,xp:0,playerLevel:1,best:0,prestige:0,unlockedLevel:1,stars:{},
+ unlocked:[true,false,false,false,false,false,false,false,false,false],upgrades:Array(10).fill(0),
+ powers:{rainbow:1,bomb:1,hammer:2,shake:1,undo:2},theme:"cafe",ownedThemes:["cafe"],
+ sound:true,vibration:true,seenTutorial:false,lastSeen:Date.now(),pendingIdle:0,
+ dailyRewardDate:"",streak:0,claimedAchievements:[],
+ stats:{games:0,merges:0,totalScore:0,maxCombo:0,highestCat:0,drops:0,levelsWon:0,powerUsed:0},
+ daily:{date:todayKey(),stats:{merges:0,score:0,games:0,maxCombo:0,highestCat:0,drops:0,powerUsed:0,levelsWon:0},claimed:[]},
+ tournament:{week:weekKey(),points:0,rivals:[]}
+}}
+let S=defaultState();
+try{
+ const raw=localStorage.getItem("mergeCatEvolutionProV1");
+ if(raw){const parsed=JSON.parse(raw);S=Object.assign(defaultState(),parsed);
+   S.stats=Object.assign(defaultState().stats,parsed.stats||{});
+   S.powers=Object.assign(defaultState().powers,parsed.powers||{});
+   S.daily=Object.assign(defaultState().daily,parsed.daily||{});
+   S.tournament=Object.assign(defaultState().tournament,parsed.tournament||{});
+ }
+}catch(e){}
+if(S.daily.date!==todayKey())S.daily={date:todayKey(),stats:{merges:0,score:0,games:0,maxCombo:0,highestCat:0,drops:0,powerUsed:0,levelsWon:0},claimed:[]};
+if(S.tournament.week!==weekKey()||!S.tournament.rivals.length){
+ const rng=mulberry32(hashCode(weekKey()));
+ S.tournament={week:weekKey(),points:0,rivals:RIVAL_NAMES.map((name,i)=>({name,level:3+Math.floor(rng()*28),points:Math.floor(250+rng()*5200)}))};
+}else{
+ const mins=clamp((Date.now()-(S.lastSeen||Date.now()))/60000,0,720);
+ S.tournament.rivals.forEach(r=>{if(Math.random()<.45)r.points+=Math.floor(mins*(2+Math.random()*9))});
+}
+(function calcIdle(){
+ const mins=clamp((Date.now()-(S.lastSeen||Date.now()))/60000,0,480);
+ const perMin=idlePerMinute();
+ S.pendingIdle=Math.floor(perMin*mins);
+})();
+function save(){S.lastSeen=Date.now();try{localStorage.setItem("mergeCatEvolutionProV1",JSON.stringify(S))}catch(e){}}
+function idlePerMinute(){return CATS.reduce((sum,c,i)=>sum+(S.unlocked[i]?c.coin*(1+S.upgrades[i]*.5):0),0)}
+function totalStars(){return Object.values(S.stars).reduce((a,b)=>a+b,0)}
+function playerRank(){return 1+S.tournament.rivals.filter(r=>r.points>S.tournament.points).length}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function vibrate(ms){if(S.vibration&&navigator.vibrate)navigator.vibrate(ms)}
+let audioCtx=null;
+function beep(freq,dur=.09,type="sine",vol=.08){
+ if(!S.sound)return;
+ try{
+  audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+  const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+  o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(vol,audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);
+  o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur);
+ }catch(e){}
+}
+function successSound(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.14,"triangle",.09),i*85))}
+
+function showView(name){
+ document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+ $("view-"+name).classList.add("active");
+ document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav===name));
+ window.scrollTo({top:0,behavior:"smooth"});
+ renderAll();
+}
+function renderHeader(){
+ $("coinText").textContent=fmt(S.coins);
+ $("playerTitle").textContent="Kedi Ustası • Seviye "+S.playerLevel;
+ const need=S.playerLevel*300;
+ $("xpFill").style.width=clamp(S.xp/need*100,0,100)+"%";
+ $("soundBtn").textContent=S.sound?"🔊":"🔇";
+ $("soundSettingBtn").textContent=S.sound?"Açık":"Kapalı";
+ $("vibrationBtn").textContent=S.vibration?"Açık":"Kapalı";
+ document.body.dataset.theme=S.theme;
+}
+function dailyMissions(){
+ const pool=[
+  {icon:"🐾",title:"25 birleştirme yap",key:"merges",target:25,reward:180},
+  {icon:"⭐",title:"6.000 puan topla",key:"score",target:6000,reward:220},
+  {icon:"🎮",title:"3 oyun oyna",key:"games",target:3,reward:150},
+  {icon:"🔥",title:"x3 kombo yap",key:"maxCombo",target:3,reward:200},
+  {icon:"👑",title:"Kral Kedi veya üstüne ulaş",key:"highestCat",target:6,reward:320},
+  {icon:"🎯",title:"60 kedi bırak",key:"drops",target:60,reward:160},
+  {icon:"⚡",title:"1 güç kullan",key:"powerUsed",target:1,reward:140},
+  {icon:"🗺️",title:"1 seviye kazan",key:"levelsWon",target:1,reward:240}
+ ];
+ const start=hashCode(todayKey())%pool.length;
+ return [0,1,2].map(i=>pool[(start+i*3)%pool.length]);
+}
+const ACHIEVEMENTS=[
+ ["firstMerge","🐾","İlk Birleşme","1 birleştirme yap",()=>S.stats.merges,1,100],
+ ["merge100","🐱","Kedi Toplayıcı","100 birleştirme yap",()=>S.stats.merges,100,250],
+ ["merge500","😻","Birleştirme Ustası","500 birleştirme yap",()=>S.stats.merges,500,600],
+ ["merge1500","👑","Efsane Usta","1.500 birleştirme yap",()=>S.stats.merges,1500,1500],
+ ["games10","🎮","Isınma Turu","10 oyun oyna",()=>S.stats.games,10,180],
+ ["games50","🕹️","Oyun Bağımlısı","50 oyun oyna",()=>S.stats.games,50,500],
+ ["score5k","⭐","Puan Avcısı","Bir oyunda 5.000 puan yap",()=>S.best,5000,300],
+ ["score15k","🌟","Skor Canavarı","Bir oyunda 15.000 puan yap",()=>S.best,15000,800],
+ ["score40k","💫","Galaksi Skoru","Bir oyunda 40.000 puan yap",()=>S.best,40000,2000],
+ ["combo3","🔥","Ateş Başladı","x3 kombo yap",()=>S.stats.maxCombo,3,200],
+ ["combo5","🌋","Fever Ustası","x5 kombo yap",()=>S.stats.maxCombo,5,500],
+ ["combo8","☄️","Kombo Efsanesi","x8 kombo yap",()=>S.stats.maxCombo,8,1200],
+ ["cat4","🏴‍☠️","Korsanla Tanış","Korsan Kedi'yi aç",()=>S.unlocked[4]?1:0,1,250],
+ ["cat6","👑","Kral Geldi","Kral Kedi'yi aç",()=>S.unlocked[6]?1:0,1,500],
+ ["cat8","🐲","Ejderha Uyandı","Ejderha Kedi'yi aç",()=>S.unlocked[8]?1:0,1,1000],
+ ["cat9","🌌","Galaksi Kedisi","Galaksi Kedisi'ni aç",()=>S.unlocked[9]?1:0,1,2500],
+ ["level10","🗺️","Kafe Şampiyonu","10 seviye kazan",()=>S.stats.levelsWon,10,400],
+ ["level30","🏖️","Şehir Gezgini","30 seviye kazan",()=>S.stats.levelsWon,30,900],
+ ["stars30","⭐","Yıldız Toplayıcı","30 yıldız topla",()=>totalStars(),30,600],
+ ["stars90","🌠","Yıldız Yağmuru","90 yıldız topla",()=>totalStars(),90,1600],
+ ["streak3","🔥","3 Gün Seri","3 gün üst üste günlük ödül al",()=>S.streak,3,300],
+ ["streak7","📅","Hafta Şampiyonu","7 gün üst üste günlük ödül al",()=>S.streak,7,900],
+ ["prestige1","✨","Prestij","İki Galaksi Kedisi'ni birleştir",()=>S.prestige,1,3000],
+ ["top10","🏆","İlk 10","Turnuvada ilk 10'a gir",()=>playerRank()<=10?1:0,1,700]
+];
+function claimableCount(){
+ let n=0;
+ dailyMissions().forEach((m,i)=>{if(S.daily.stats[m.key]>=m.target&&!S.daily.claimed.includes(i))n++});
+ ACHIEVEMENTS.forEach(a=>{if(a[4]()>=a[5]&&!S.claimedAchievements.includes(a[0]))n++});
+ if(S.dailyRewardDate!==todayKey())n++;
+ if(S.pendingIdle>0)n++;
+ return n;
+}
+function renderHome(){
+ $("continueText").textContent="Seviye "+S.unlockedLevel+" seni bekliyor • En iyi skor "+fmt(S.best);
+ $("prestigeText").textContent="⭐ "+S.prestige+" Prestij";
+ const alerts=[];
+ if(S.dailyRewardDate!==todayKey())alerts.push(`<button class="card challengeCard" onclick="claimDailyReward()"><span class="challengeIcon">🎁</span><span class="grow"><b>Günlük ödülün hazır</b><span class="muted">Serini bozma, coinleri topla. Seri: ${S.streak} gün</span></span><b>Al ›</b></button>`);
+ if(S.pendingIdle>0)alerts.push(`<button class="card challengeCard" onclick="claimIdle()"><span class="challengeIcon">💤</span><span class="grow"><b>Kedilerin ${fmt(S.pendingIdle)} coin üretti</b><span class="muted">Sen yokken koleksiyonun çalıştı.</span></span><b>Topla ›</b></button>`);
+ $("homeAlerts").innerHTML=alerts.join("");
+ const missions=dailyMissions();
+ $("homeChallenges").innerHTML=`
+  <button class="card challengeCard" onclick="startGame('level',${S.unlockedLevel})"><span class="challengeIcon">🗺️</span><span class="grow"><b>Seviye ${S.unlockedLevel}</b><span class="muted">${levelConfig(S.unlockedLevel).label}</span></span><b>▶</b></button>
+  <button class="card challengeCard" onclick="showView('leaderboard')"><span class="challengeIcon">🏆</span><span class="grow"><b>Haftalık Turnuva</b><span class="muted">Şu an ${playerRank()}. sıradasın • ${fmt(S.tournament.points)} puan</span></span><b>›</b></button>
+  <button class="card challengeCard" onclick="showView('challenges')"><span class="challengeIcon">📅</span><span class="grow"><b>Günlük Görevler</b><span class="muted">${missions.map(m=>m.title).join(" • ")}</span></span>${claimableCount()?`<span class="badge" style="position:static">${claimableCount()}</span>`:"<b>›</b>"}</button>`;
+ $("homeStats").innerHTML=`
+  <div class="card stat"><b>${fmt(S.best)}</b><small>En İyi Skor</small></div>
+  <div class="card stat"><b>${fmt(S.stats.merges)}</b><small>Birleştirme</small></div>
+  <div class="card stat"><b>x${S.stats.maxCombo}</b><small>En İyi Kombo</small></div>
+  <div class="card stat"><b>${CATS[S.stats.highestCat].emoji}</b><small>En Yüksek Kedi</small></div>
+  <div class="card stat"><b>⭐ ${totalStars()}</b><small>Yıldız</small></div>
+  <div class="card stat"><b>${S.stats.games}</b><small>Oyun</small></div>`;
+}
+function levelConfig(n){
+ const type=(n-1)%5;let cfg={level:n,type:"score",target:700+n*220,timeLimit:0,dropLimit:0,startCats:n%4===0?Math.min(8,3+Math.floor(n/10)):0};
+ if(type===0){cfg.type="score";cfg.target=700+n*220;cfg.dropLimit=30+Math.min(15,Math.floor(n/4));cfg.label=fmt(cfg.target)+" puana ulaş"}
+ if(type===1){cfg.type="reach";cfg.target=Math.min(9,4+Math.floor((n-1)/7));cfg.dropLimit=38;cfg.label=CATS[cfg.target].name+" oluştur"}
+ if(type===2){cfg.type="merges";cfg.target=10+Math.ceil(n*.7);cfg.timeLimit=120;cfg.label=cfg.target+" birleştirme yap"}
+ if(type===3){cfg.type="combo";cfg.target=Math.min(6,3+Math.floor(n/18));cfg.timeLimit=90;cfg.label="x"+cfg.target+" kombo yap"}
+ if(type===4){cfg.type="score";cfg.target=1000+n*260;cfg.timeLimit=75;cfg.label=fmt(cfg.target)+" puana sürede ulaş"}
+ return cfg;
+}
+function renderChallenges(){
+ $("starText").textContent="⭐ "+totalStars()+" / 180";
+ $("streakText").textContent="🔥 "+S.streak+" gün seri";
+ const chapters=[["☕ Bölüm 1: Kedi Kafesi",1,20],["🍭 Bölüm 2: Şeker Şehri",21,40],["🌌 Bölüm 3: Galaksi",41,60]];
+ $("levelMap").innerHTML=chapters.map(ch=>{
+  let buttons="";
+  for(let n=ch[1];n<=ch[2];n++){
+   const locked=n>S.unlockedLevel,stars=S.stars[n]||0;
+   buttons+=`<button class="levelBtn ${stars?"done":""} ${locked?"locked":""}" ${locked?"disabled":""} onclick="startGame('level',${n})">${locked?"🔒":n}<small>${"★".repeat(stars)}${"☆".repeat(3-stars)}</small></button>`;
+  }
+  return `<div class="chapter">${ch[0]}</div><div class="levelGrid">${buttons}</div>`;
+ }).join("");
+ $("endlessLevelBtn").textContent="♾️ Sonsuz Seviye "+Math.max(61,S.unlockedLevel);
+ $("dailyMissions").innerHTML=dailyMissions().map((m,i)=>{
+  const val=Math.min(S.daily.stats[m.key],m.target),done=val>=m.target,claimed=S.daily.claimed.includes(i);
+  return `<div class="rowItem"><div class="challengeIcon">${m.icon}</div><div class="grow"><b>${m.title}</b>
+   <div class="muted">${fmt(val)} / ${fmt(m.target)} • Ödül ${m.reward} coin</div>
+   <div class="progress"><i style="width:${val/m.target*100}%"></i></div></div>
+   <button class="btn small ${done&&!claimed?"":"light"}" ${!done||claimed?"disabled":""} onclick="claimMission(${i})">${claimed?"Alındı":"Al"}</button></div>`;
+ }).join("");
+ $("achievements").innerHTML=ACHIEVEMENTS.map(a=>{
+  const val=Math.min(a[4](),a[5]),done=val>=a[5],claimed=S.claimedAchievements.includes(a[0]);
+  return `<div class="rowItem"><div class="challengeIcon">${a[1]}</div><div class="grow"><b>${a[2]}</b>
+   <div class="muted">${a[3]} • ${fmt(val)}/${fmt(a[5])} • ${a[6]} coin</div>
+   <div class="progress"><i style="width:${val/a[5]*100}%"></i></div></div>
+   <button class="btn small ${done&&!claimed?"":"light"}" ${!done||claimed?"disabled":""} onclick="claimAchievement('${a[0]}')">${claimed?"Alındı":"Al"}</button></div>`;
+ }).join("");
+}
+function renderCollection(){
+ const count=S.unlocked.filter(Boolean).length;
+ $("collectionCount").textContent=count+"/10";
+ $("idleText").textContent="Üretim: dakikada "+idlePerMinute().toFixed(1)+" coin. Bekleyen: "+fmt(S.pendingIdle)+" coin.";
+ $("idleClaimBtn").disabled=S.pendingIdle<=0;
+ $("collectionGrid").innerHTML=CATS.map((c,i)=>{
+  const unlocked=S.unlocked[i],up=S.upgrades[i],cost=120*(i+1)*(up+1);
+  return `<div class="card catCard">
+   <div class="rarity">${c.rarity}</div>
+   <div class="catBall ${unlocked?"":"lockedCat"}" style="background:radial-gradient(circle at 32% 28%,#fff8,transparent 35%),linear-gradient(145deg,${c.color},${c.color2})">
+     ${unlocked?c.emoji:"❓"}${unlocked&&c.acc?`<span class="acc">${c.acc}</span>`:""}
+   </div>
+   <b>${unlocked?c.name:"???"}</b>
+   <div class="muted">${unlocked?("Seviye "+(up+1)+" • Dakikada "+(c.coin*(1+up*.5)).toFixed(1)+" coin"):"Birleştirerek aç"}</div>
+   ${unlocked?`<button class="btn light small" style="margin-top:10px" ${up>=5?"disabled":""} onclick="upgradeCat(${i})">${up>=5?"MAX":"⬆️ "+fmt(cost)+" coin"}</button>`:""}
+  </div>`;
+ }).join("");
+}
+function renderLeaderboard(){
+ const rows=[...S.tournament.rivals.map(r=>({...r,me:false})),{name:"Sen",level:S.playerLevel,points:S.tournament.points,me:true}]
+  .sort((a,b)=>b.points-a.points);
+ $("myRankText").textContent="Sıran: "+playerRank()+"/31";
+ $("leaderboardList").innerHTML=rows.map((r,i)=>`
+  <div class="rowItem ${r.me?"me":""}">
+   <div class="rankNum">${i===0?"🥇":i===1?"🥈":i===2?"🥉":i+1}</div>
+   <div class="grow"><b>${r.me?"😻 ":""}${r.name}</b><div class="muted">Seviye ${r.level}</div></div>
+   <b>${fmt(r.points)} puan</b>
+  </div>`).join("");
+}
+function renderShop(){
+ $("powerShop").innerHTML=Object.entries(POWERS).map(([key,p])=>`
+  <div class="card shopItem"><div class="shopIcon">${p.emoji}</div>
+   <div class="grow"><b>${p.name} <span class="muted">x${S.powers[key]}</span></b><div class="muted">${p.desc}</div></div>
+   <button class="btn small" onclick="buyPower('${key}')">🪙 ${p.price}</button>
+  </div>`).join("");
+ $("themeShop").innerHTML=Object.entries(THEMES).map(([key,t])=>{
+  const owned=S.ownedThemes.includes(key),selected=S.theme===key;
+  return `<div class="card"><div class="themePreview" style="background:${t.bg}"></div><b>${t.name}</b>
+   <button class="btn small ${selected?"light":""}" style="width:100%;margin-top:10px" ${selected?"disabled":""} onclick="selectTheme('${key}')">
+   ${selected?"Kullanılıyor":owned?"Kullan":"🪙 "+fmt(t.price)}</button></div>`;
+ }).join("");
+}
+function renderAll(){renderHeader();renderHome();renderChallenges();renderCollection();renderLeaderboard();renderShop();renderPowerBar()}
+
+/* Rewards and progression */
+function addCoins(n){S.coins+=Math.floor(n)}
+function addXP(n){
+ S.xp+=Math.floor(n);let leveled=false;
+ while(S.xp>=S.playerLevel*300){S.xp-=S.playerLevel*300;S.playerLevel++;addCoins(250+S.playerLevel*50);leveled=true}
+ if(leveled){
+  const showLevel=()=>{
+   if($("modalOverlay").classList.contains("open")){setTimeout(showLevel,1200);return}
+   showModal(`<div class="bigEmoji">🎉</div><h2>Seviye ${S.playerLevel}!</h2><p class="muted">Kedi ustalığın artıyor. Seviye ödülü coin hesabına eklendi.</p><div class="modalActions"><button class="btn" onclick="closeModal()">Harika!</button></div>`);
+   successSound();
+  };
+  setTimeout(showLevel,450);
+ }
+}
+function claimDailyReward(){
+ if(S.dailyRewardDate===todayKey())return;
+ const yesterday=new Date(Date.now()-86400000);
+ const yKey=yesterday.getFullYear()+"-"+String(yesterday.getMonth()+1).padStart(2,"0")+"-"+String(yesterday.getDate()).padStart(2,"0");
+ S.streak=S.dailyRewardDate===yKey?S.streak+1:1;
+ S.dailyRewardDate=todayKey();
+ const reward=150+Math.min(S.streak,7)*75;
+ addCoins(reward);addXP(40);save();renderAll();successSound();
+ showModal(`<div class="bigEmoji">🎁</div><h2>Günlük Ödül</h2><p class="muted">🔥 ${S.streak} günlük seri</p><div class="rewardRow"><span class="reward">🪙 +${reward}</span><span class="reward">⭐ +40 XP</span></div><div class="modalActions"><button class="btn" onclick="closeModal()">Topla</button></div>`);
+}
+function claimIdle(){
+ if(S.pendingIdle<=0)return;
+ const amount=S.pendingIdle;S.pendingIdle=0;addCoins(amount);save();renderAll();successSound();
+ toast("💤 Kedilerin "+fmt(amount)+" coin üretti");
+}
+function claimMission(i){
+ const m=dailyMissions()[i];
+ if(S.daily.stats[m.key]<m.target||S.daily.claimed.includes(i))return;
+ S.daily.claimed.push(i);addCoins(m.reward);addXP(35);save();renderAll();successSound();toast("🎁 Görev ödülü: +"+m.reward+" coin");
+}
+function claimAchievement(id){
+ const a=ACHIEVEMENTS.find(x=>x[0]===id);
+ if(!a||a[4]()<a[5]||S.claimedAchievements.includes(id))return;
+ S.claimedAchievements.push(id);addCoins(a[6]);addXP(50);save();renderAll();successSound();toast("🏅 Başarım ödülü: +"+a[6]+" coin");
+}
+function upgradeCat(i){
+ const cost=120*(i+1)*(S.upgrades[i]+1);
+ if(S.upgrades[i]>=5)return;
+ if(S.coins<cost){toast("🪙 Yeterli coinin yok");return}
+ S.coins-=cost;S.upgrades[i]++;save();renderAll();beep(880,.12,"triangle",.09);toast(CATS[i].emoji+" "+CATS[i].name+" yükseltildi");
+}
+function buyPower(key){
+ const p=POWERS[key];
+ if(S.coins<p.price){toast("🪙 Yeterli coinin yok");return}
+ S.coins-=p.price;S.powers[key]++;save();renderAll();beep(760,.1,"triangle",.08);toast(p.emoji+" "+p.name+" alındı");
+}
+function selectTheme(key){
+ const t=THEMES[key];
+ if(!S.ownedThemes.includes(key)){
+  if(S.coins<t.price){toast("🪙 Yeterli coinin yok");return}
+  S.coins-=t.price;S.ownedThemes.push(key);
+ }
+ S.theme=key;save();renderAll();toast("🎨 Tema: "+t.name);
+}
+function toggleSound(){S.sound=!S.sound;save();renderHeader();if(S.sound)beep(660,.1)}
+function toggleVibration(){S.vibration=!S.vibration;save();renderHeader();vibrate(40)}
+
+/* Modal */
+function showModal(html){$("modalBox").innerHTML=html;$("modalOverlay").classList.add("open")}
+function closeModal(){$("modalOverlay").classList.remove("open");if(G&&G.paused&&!G.ended)G.paused=false}
+$("modalOverlay").addEventListener("click",e=>{if(e.target.id==="modalOverlay")closeModal()});
+function showTutorial(){
+ showModal(`<div class="bigEmoji">🐱</div><h2>Nasıl Oynanır?</h2>
+ <p class="muted" style="font-size:15px">1️⃣ Parmağını kaydırarak kediyi konumlandır.<br>2️⃣ Bırakınca kedi kutuya düşer.<br>3️⃣ Aynı iki kedi birleşince daha büyük forma evrimleşir.<br>4️⃣ Kediler üst çizgiyi aşarsa oyun biter.<br><br>🌈 Gökkuşağı herkesle birleşir. ✨ Altın Kedi ekstra coin verir. 🔥 Art arda birleşmeler Fever başlatır.</p>
+ <div class="modalActions"><button class="btn big" onclick="closeModal()">Anladım, Başla!</button></div>`);
+ S.seenTutorial=true;save();
+}
+
+/* Game */
+const W=420,H=640,DANGER_Y=118;
+const canvas=$("gameCanvas"),ctx=canvas.getContext("2d");ctx.scale(2,2);
+let G=null,catId=1,lastFrame=performance.now();
+function continueGame(){startGame("level",S.unlockedLevel)}
+function startEndlessLevel(){startGame("level",Math.max(61,S.unlockedLevel))}
+function modeConfig(mode,level){
+ if(mode==="level")return{...levelConfig(level),mode,title:"Seviye "+level};
+ if(mode==="classic")return{mode,type:"score",target:10000,timeLimit:0,dropLimit:0,startCats:0,label:"10.000 puana ulaş, sonra rekoru kır"};
+ if(mode==="time")return{mode,type:"score",target:5000,timeLimit:90,dropLimit:0,startCats:0,label:"90 saniyede en yüksek skoru yap"};
+ if(mode==="drops")return{mode,type:"score",target:4000,timeLimit:0,dropLimit:30,startCats:0,label:"30 düşürmede en yüksek skoru yap"};
+ if(mode==="target"){const target=Math.min(8,5+Math.floor(S.stats.levelsWon/8));return{mode,type:"reach",target,timeLimit:0,dropLimit:45,startCats:0,label:CATS[target].name+" oluştur"}}
+ if(mode==="daily"){const h=hashCode(todayKey());return{mode,type:"score",target:2800+(h%2200),timeLimit:0,dropLimit:40,startCats:0,seed:h,label:"Günün hedefi: "+fmt(2800+(h%2200))+" puan"}}
+ return{mode:"zen",type:"merges",target:50,timeLimit:0,dropLimit:0,startCats:0,label:"Rahatla ve 50 birleştirme yap"};
+}
+function startGame(mode,level){
+ const cfg=modeConfig(mode,level||1);
+ const rng=cfg.seed?mulberry32(cfg.seed):Math.random;
+ G={cfg,mode,level:level||0,cats:[],particles:[],floats:[],score:0,merges:0,combo:0,maxCombo:0,lastMergeAt:0,
+    feverUntil:0,dropX:W/2,current:null,next:null,cooldownUntil:0,timeLeft:cfg.timeLimit||0,dropsLeft:cfg.dropLimit||0,
+    dropsUsed:0,highest:0,dangerTime:0,paused:false,ended:false,pendingPower:null,lastDroppedId:null,endTimer:0,rng,startedAt:Date.now()};
+ G.current=randomDrop();G.next=randomDrop();
+ for(let i=0;i<(cfg.startCats||0);i++){
+  const lv=i%2,r=CATS[lv].r;
+  G.cats.push(makeCat(55+(i%5)*76,H-r-4-Math.floor(i/5)*48,lv));
+ }
+ S.stats.games++;S.daily.stats.games++;save();
+ showView("game");updateHUD();renderPowerBar();
+ toast("🎮 "+(cfg.title||cfg.label));
+ beep(523,.1,"triangle",.07);
+}
+function randomDrop(){
+ const roll=G.rng();
+ if(roll<.018)return{level:1,special:"rainbow",golden:false};
+ const weights=[.45,.30,.17,.08];let x=G.rng(),level=0;
+ for(let i=0;i<weights.length;i++){if(x<weights[i]){level=i;break}x-=weights[i];level=i}
+ return{level,special:null,golden:G.rng()<.045};
+}
+function makeCat(x,y,level,special=null,golden=false){
+ return{id:catId++,x,y,vx:0,vy:0,r:special==="rainbow"?CATS[1].r:CATS[level].r,level,special,golden,
+ angle:(Math.random()-.5)*.25,va:0,born:performance.now()};
+}
+function dropCat(){
+ if(!G||G.ended||G.paused||performance.now()<G.cooldownUntil)return;
+ if(G.cfg.dropLimit&&G.dropsLeft<=0)return;
+ const cur=G.current,r=cur.special==="rainbow"?CATS[1].r:CATS[cur.level].r;
+ const cat=makeCat(clamp(G.dropX,r+4,W-r-4),72,cur.level,cur.special,cur.golden);
+ cat.vy=35;G.cats.push(cat);G.lastDroppedId=cat.id;
+ G.current=G.next;G.next=randomDrop();G.cooldownUntil=performance.now()+430;
+ G.dropsUsed++;S.stats.drops++;S.daily.stats.drops++;
+ if(G.cfg.dropLimit)G.dropsLeft--;
+ beep(340,.05,"sine",.035);updateHUD();
+ if(G.cfg.dropLimit&&G.dropsLeft<=0)G.endTimer=2.2;
+}
+function objectiveProgress(){
+ if(!G)return[0,1];
+ const c=G.cfg;
+ if(c.type==="score")return[G.score,c.target];
+ if(c.type==="reach")return[G.highest,c.target];
+ if(c.type==="merges")return[G.merges,c.target];
+ if(c.type==="combo")return[G.maxCombo,c.target];
+ return[0,1];
+}
+function objectiveDone(){
+ const [v,t]=objectiveProgress();return v>=t;
+}
+function updateHUD(){
+ if(!G)return;
+ $("scoreText").textContent=fmt(G.score);
+ if(G.cfg.timeLimit){$("limitLabel").textContent="SÜRE";$("limitText").textContent=Math.ceil(G.timeLeft)+" sn"}
+ else if(G.cfg.dropLimit){$("limitLabel").textContent="DÜŞÜRME";$("limitText").textContent=G.dropsLeft}
+ else{$("limitLabel").textContent="EN İYİ";$("limitText").textContent=fmt(Math.max(S.best,G.score))}
+ $("nextText").textContent=G.next.special==="rainbow"?"🌈":CATS[G.next.level].emoji;
+ $("objectiveText").textContent=(G.cfg.title?G.cfg.title+" • ":"")+G.cfg.label;
+ const [v,t]=objectiveProgress();
+ $("objectiveValue").textContent=G.cfg.type==="reach"?CATS[Math.min(v,9)].emoji+" / "+CATS[t].emoji:fmt(v)+" / "+fmt(t);
+ $("objectiveFill").style.width=clamp(v/t*100,0,100)+"%";
+ const fever=performance.now()<G.feverUntil;
+ $("canvasWrap").classList.toggle("fever",fever);
+ const comboEl=$("comboText");
+ if(G.combo>=2&&performance.now()-G.lastMergeAt<2600){
+  comboEl.textContent=(fever?"🔥 FEVER ":"✨ KOMBO ")+"x"+G.combo;
+  comboEl.classList.add("show");
+ }else comboEl.classList.remove("show");
+}
+function renderPowerBar(){
+ const bar=$("powerBar");if(!bar)return;
+ bar.innerHTML=Object.entries(POWERS).map(([key,p])=>`
+  <button class="powerBtn ${G&&G.pendingPower===key?"selected":""}" ${S.powers[key]<=0?"disabled":""} onclick="usePower('${key}')">
+   <span>${p.emoji}</span>${p.name}<em>${S.powers[key]}</em>
+  </button>`).join("");
+}
+function consumePower(key){
+ if(S.powers[key]<=0){toast("Bu güçten kalmadı, mağazadan alabilirsin");return false}
+ S.powers[key]--;S.stats.powerUsed++;S.daily.stats.powerUsed++;save();renderPowerBar();renderHeader();return true;
+}
+function usePower(key){
+ if(!G||G.ended||G.paused){toast("Önce bir oyun başlat");return}
+ if(key==="rainbow"){
+  if(!consumePower(key))return;
+  G.current={level:1,special:"rainbow",golden:false};toast("🌈 Sıradaki kedi Gökkuşağı oldu");beep(880,.14,"triangle",.09);
+ }else if(key==="shake"){
+  if(!consumePower(key))return;
+  G.cats.forEach(c=>{c.vx+=(Math.random()-.5)*260;c.vy-=140+Math.random()*150;c.va+=(Math.random()-.5)*.08});
+  vibrate(70);beep(180,.18,"sawtooth",.05);toast("🫨 Kutu sallandı");
+ }else if(key==="undo"){
+  const idx=G.cats.findIndex(c=>c.id===G.lastDroppedId);
+  if(idx<0){toast("Geri alınacak kedi yok");return}
+  if(!consumePower(key))return;
+  const removed=G.cats.splice(idx,1)[0];
+  G.current={level:removed.level,special:removed.special,golden:removed.golden};
+  if(G.cfg.dropLimit)G.dropsLeft++;
+  G.lastDroppedId=null;toast("↩️ Son kedi geri alındı");
+ }else{
+  if(S.powers[key]<=0){toast("Bu güçten kalmadı");return}
+  G.pendingPower=G.pendingPower===key?null:key;
+  toast(G.pendingPower?(POWERS[key].emoji+" Kullanmak için bir kediye dokun"):"Güç iptal edildi");
+ }
+ renderPowerBar();updateHUD();
+}
+function applyTargetPower(x,y){
+ const key=G.pendingPower;if(!key)return false;
+ let nearest=null,best=1e9;
+ G.cats.forEach(c=>{const d=Math.hypot(c.x-x,c.y-y);if(d<best){best=d;nearest=c}});
+ if(!nearest||best>95){toast("Bir kedinin üzerine dokun");return true}
+ if(!consumePower(key))return true;
+ if(key==="hammer"){
+  burst(nearest.x,nearest.y,"#adb5bd",18);G.cats=G.cats.filter(c=>c.id!==nearest.id);toast("🔨 Kedi kaldırıldı");
+ }else if(key==="bomb"){
+  const removed=G.cats.filter(c=>Math.hypot(c.x-nearest.x,c.y-nearest.y)<105);
+  G.cats=G.cats.filter(c=>!removed.includes(c));
+  G.score+=removed.length*35;burst(nearest.x,nearest.y,"#ff922b",42);vibrate(90);beep(110,.25,"sawtooth",.1);
+  toast("💣 "+removed.length+" kedi temizlendi");
+ }
+ G.pendingPower=null;renderPowerBar();updateHUD();return true;
+}
+function burst(x,y,color,count=24){
+ if(!G)return;
+ for(let i=0;i<count;i++){
+  const a=Math.random()*Math.PI*2,sp=45+Math.random()*190;
+  G.particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-45,life:.65+Math.random()*.45,max:1.1,color,r:2.5+Math.random()*4.5});
+ }
+}
+function addFloat(x,y,text,color="#7c4dff"){G.floats.push({x,y,text,color,life:1.15})}
+function mergeCats(a,b){
+ const now=performance.now();
+ G.combo=now-G.lastMergeAt<2600?G.combo+1:1;
+ G.lastMergeAt=now;G.maxCombo=Math.max(G.maxCombo,G.combo);
+ S.stats.maxCombo=Math.max(S.stats.maxCombo,G.combo);
+ S.daily.stats.maxCombo=Math.max(S.daily.stats.maxCombo,G.combo);
+ if(G.combo>=3)G.feverUntil=now+8000;
+ const fever=now<G.feverUntil;
+ G.cats=G.cats.filter(c=>c.id!==a.id&&c.id!==b.id);
+ G.merges++;S.stats.merges++;S.daily.stats.merges++;
+ const mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+ if(a.level===9&&b.level===9&&!a.special&&!b.special){
+  S.prestige++;const pts=12000*(fever?2:1);G.score+=pts;
+  burst(mx,my,"#9775fa",90);addFloat(mx,my-30,"✨ PRESTİJ +"+fmt(pts),"#7048e8");
+  const bonus=makeCat(mx,Math.min(my,H-90),7);bonus.vy=-160;G.cats.push(bonus);
+  successSound();vibrate([60,40,90]);toast("🌌 İki Galaksi Kedisi birleşti, Prestij kazandın!");
+ }else{
+  const baseLevel=a.special==="rainbow"?b.level:b.special==="rainbow"?a.level:a.level;
+  const newLevel=Math.min(9,baseLevel+1);
+  const cat=makeCat(mx,my,newLevel,null,a.golden||b.golden);
+  cat.vx=(a.vx+b.vx)/2;cat.vy=Math.min((a.vy+b.vy)/2,-35);cat.born=now;
+  G.cats.push(cat);
+  G.highest=Math.max(G.highest,newLevel);
+  S.stats.highestCat=Math.max(S.stats.highestCat,newLevel);
+  S.daily.stats.highestCat=Math.max(S.daily.stats.highestCat,newLevel);
+  const wasLocked=!S.unlocked[newLevel];
+  S.unlocked[newLevel]=true;
+  let pts=Math.round(CATS[newLevel].score*(1+S.upgrades[newLevel]*.08)*(1+(G.combo-1)*.25)*(fever?2:1));
+  G.score+=pts;
+  if(a.golden||b.golden){const coins=25+newLevel*12;addCoins(coins);addFloat(mx,my-58,"✨ +"+coins+" coin","#e67700")}
+  burst(mx,my,CATS[newLevel].color2,20+newLevel*4);
+  addFloat(mx,my-CATS[newLevel].r-8,"+"+fmt(pts),fever?"#f76707":"#7c4dff");
+  beep(420+newLevel*65+G.combo*35,.11,"triangle",.085);vibrate(18+newLevel*3);
+  if(wasLocked){
+   setTimeout(()=>{if(!G||G.ended)return;G.paused=true;
+    showModal(`<div class="bigEmoji">${CATS[newLevel].emoji}</div><h2>Yeni Kedi Açıldı!</h2>
+     <p><b>${CATS[newLevel].name}</b></p><p class="muted">${CATS[newLevel].rarity} • Koleksiyonuna eklendi ve artık coin üretiyor.</p>
+     <div class="modalActions"><button class="btn big" onclick="closeModal()">Devam Et</button></div>`);
+    successSound();
+   },260);
+  }
+ }
+ save();updateHUD();
+ if(objectiveDone()&&(G.mode==="level"||G.mode==="target"||G.mode==="daily"))setTimeout(()=>endGame(true),450);
+}
+function physics(dt){
+ const sub=2,sdt=dt/sub;
+ for(let s=0;s<sub;s++){
+  G.cats.forEach(c=>{
+   c.vy+=1450*sdt;c.vx*=.999;c.vy*=.999;
+   c.x+=c.vx*sdt;c.y+=c.vy*sdt;c.angle+=c.va;c.va*=.92;
+   if(c.x<c.r){c.x=c.r;c.vx=Math.abs(c.vx)*.42}
+   if(c.x>W-c.r){c.x=W-c.r;c.vx=-Math.abs(c.vx)*.42}
+   if(c.y>H-c.r){c.y=H-c.r;c.vy=-Math.abs(c.vy)*.22;c.vx*=.88;if(Math.abs(c.vy)<28)c.vy=0}
+   if(c.y<c.r+18){c.y=c.r+18;c.vy=Math.abs(c.vy)*.25}
+  });
+  for(let iter=0;iter<3;iter++){
+   const merges=[];
+   for(let i=0;i<G.cats.length;i++)for(let j=i+1;j<G.cats.length;j++){
+    const a=G.cats[i],b=G.cats[j];
+    let dx=b.x-a.x,dy=b.y-a.y,dist=Math.hypot(dx,dy),min=a.r+b.r;
+    if(dist===0){dx=.1;dy=0;dist=.1}
+    if(dist<min){
+     const now=performance.now();
+     const canMerge=now-a.born>110&&now-b.born>110&&
+       ((a.level===b.level&&!a.special&&!b.special)||a.special==="rainbow"||b.special==="rainbow");
+     if(canMerge&&dist<min-2&&iter===0){merges.push([a,b]);continue}
+     const nx=dx/dist,ny=dy/dist,overlap=(min-dist)/2;
+     const ma=a.r*a.r,mb=b.r*b.r,total=ma+mb;
+     a.x-=nx*overlap*(mb/total)*2;a.y-=ny*overlap*(mb/total)*2;
+     b.x+=nx*overlap*(ma/total)*2;b.y+=ny*overlap*(ma/total)*2;
+     const rvx=b.vx-a.vx,rvy=b.vy-a.vy,vel=rvx*nx+rvy*ny;
+     if(vel<0){
+      const impulse=-(1+.18)*vel/(1/ma+1/mb);
+      a.vx-=impulse*nx/ma;a.vy-=impulse*ny/ma;
+      b.vx+=impulse*nx/mb;b.vy+=impulse*ny/mb;
+      a.va+=(Math.random()-.5)*.004;b.va+=(Math.random()-.5)*.004;
+     }
+    }
+   }
+   if(merges.length){
+    const used=new Set();
+    merges.forEach(([a,b])=>{
+     if(used.has(a.id)||used.has(b.id))return;
+     if(!G.cats.includes(a)||!G.cats.includes(b))return;
+     used.add(a.id);used.add(b.id);mergeCats(a,b);
+    });
+    break;
+   }
+  }
+ }
+}
+function updateGame(dt){
+ if(!G||G.paused||G.ended)return;
+ physics(dt);
+ if(G.cfg.timeLimit){
+  G.timeLeft-=dt;
+  if(G.timeLeft<=0){G.timeLeft=0;endGame(objectiveDone()||G.mode==="time");return}
+ }
+ if(G.endTimer>0){
+  G.endTimer-=dt;
+  if(G.endTimer<=0){endGame(objectiveDone()||G.mode==="drops");return}
+ }
+ const now=performance.now();
+ const danger=G.cats.some(c=>now-c.born>1100&&c.y-c.r<DANGER_Y&&Math.hypot(c.vx,c.vy)<95);
+ if(danger){
+  G.dangerTime+=dt;
+  if(G.dangerTime>2.5){
+   if(G.mode==="zen"){
+    const small=[...G.cats].sort((a,b)=>a.level-b.level).slice(0,6);
+    small.forEach(c=>burst(c.x,c.y,"#69db7c",12));
+    G.cats=G.cats.filter(c=>!small.includes(c));
+    G.score=Math.max(0,G.score-250);G.dangerTime=0;toast("🧘 Zen kurtarması: küçük kediler temizlendi");
+   }else{endGame(objectiveDone());return}
+  }
+ }else G.dangerTime=Math.max(0,G.dangerTime-dt*1.8);
+ G.particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=420*dt;p.life-=dt});
+ G.particles=G.particles.filter(p=>p.life>0);
+ G.floats.forEach(f=>{f.y-=42*dt;f.life-=dt});
+ G.floats=G.floats.filter(f=>f.life>0);
+ if(now-G.lastMergeAt>2600&&G.combo!==0){G.combo=0}
+ updateHUD();
+}
+function drawCat(c,isDropper=false){
+ const info=CATS[c.level];
+ ctx.save();ctx.translate(c.x,c.y);ctx.rotate(isDropper?0:c.angle);
+ ctx.shadowColor="rgba(43,33,64,.22)";ctx.shadowBlur=10;ctx.shadowOffsetY=5;
+ // ears
+ ctx.fillStyle=c.special==="rainbow"?"#ff8fab":info.color2;
+ [[-0.62,-0.68],[0.62,-0.68]].forEach(p=>{
+  ctx.beginPath();
+  ctx.moveTo(p[0]*c.r,p[1]*c.r);
+  ctx.lineTo(p[0]*c.r+(p[0]<0?-4:4),p[1]*c.r-c.r*.42);
+  ctx.lineTo(p[0]*c.r+(p[0]<0?c.r*.42:-c.r*.42),p[1]*c.r+c.r*.12);
+  ctx.closePath();ctx.fill();
+ });
+ let grad;
+ if(c.special==="rainbow"){
+  grad=ctx.createLinearGradient(-c.r,-c.r,c.r,c.r);
+  ["#ff6b6b","#ffd43b","#69db7c","#4dabf7","#9775fa"].forEach((col,i)=>grad.addColorStop(i/4,col));
+ }else{
+  grad=ctx.createRadialGradient(-c.r*.35,-c.r*.4,c.r*.1,0,0,c.r*1.15);
+  grad.addColorStop(0,"#ffffff");grad.addColorStop(.28,info.color);grad.addColorStop(1,info.color2);
+ }
+ ctx.fillStyle=grad;ctx.beginPath();ctx.arc(0,0,c.r,0,Math.PI*2);ctx.fill();
+ ctx.shadowColor="transparent";
+ ctx.lineWidth=Math.max(2,c.r*.055);ctx.strokeStyle=c.golden?"#fab005":"rgba(255,255,255,.82)";ctx.stroke();
+ // stripes
+ ctx.strokeStyle="rgba(90,55,110,.18)";ctx.lineWidth=Math.max(2,c.r*.07);ctx.lineCap="round";
+ [-.28,0,.28].forEach(x=>{ctx.beginPath();ctx.moveTo(x*c.r,-c.r*.82);ctx.lineTo(x*c.r*.8,-c.r*.58);ctx.stroke()});
+ // face
+ const blink=(performance.now()/2800+c.id)%1<.035;
+ ctx.strokeStyle="#3b2b4f";ctx.fillStyle="#3b2b4f";ctx.lineWidth=Math.max(2,c.r*.06);
+ [-.34,.34].forEach(x=>{
+  if(blink){ctx.beginPath();ctx.moveTo((x-.13)*c.r,-c.r*.08);ctx.lineTo((x+.13)*c.r,-c.r*.08);ctx.stroke()}
+  else{ctx.beginPath();ctx.arc(x*c.r,-c.r*.1,Math.max(2.2,c.r*.075),0,Math.PI*2);ctx.fill();
+       ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(x*c.r+2,-c.r*.14,Math.max(1,c.r*.025),0,Math.PI*2);ctx.fill();ctx.fillStyle="#3b2b4f"}
+ });
+ ctx.fillStyle="#ff7aa2";ctx.beginPath();
+ ctx.moveTo(-c.r*.09,c.r*.08);ctx.lineTo(c.r*.09,c.r*.08);ctx.lineTo(0,c.r*.2);ctx.closePath();ctx.fill();
+ ctx.strokeStyle="#3b2b4f";ctx.lineWidth=Math.max(1.8,c.r*.045);
+ ctx.beginPath();ctx.arc(-c.r*.11,c.r*.2,c.r*.12,0,Math.PI*.75);ctx.stroke();
+ ctx.beginPath();ctx.arc(c.r*.11,c.r*.2,c.r*.12,Math.PI*.25,Math.PI);ctx.stroke();
+ // cheeks and whiskers
+ ctx.fillStyle="rgba(255,120,160,.35)";
+ [-.55,.55].forEach(x=>{ctx.beginPath();ctx.ellipse(x*c.r,c.r*.16,c.r*.16,c.r*.09,0,0,Math.PI*2);ctx.fill()});
+ ctx.strokeStyle="rgba(59,43,79,.38)";ctx.lineWidth=1.4;
+ [-1,1].forEach(side=>[-.02,.13].forEach(y=>{ctx.beginPath();ctx.moveTo(side*c.r*.48,y*c.r);ctx.lineTo(side*c.r*.88,(y-.05)*c.r);ctx.stroke()}));
+ const acc=c.special==="rainbow"?"🌈":info.acc;
+ if(acc){ctx.font=Math.max(15,c.r*.62)+"px serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(acc,c.r*.48,-c.r*.78)}
+ if(c.golden){ctx.font=Math.max(14,c.r*.5)+"px serif";ctx.fillText("✨",-c.r*.58,-c.r*.58)}
+ ctx.restore();
+}
+function drawGame(){
+ const theme=S.theme;
+ const grad=ctx.createLinearGradient(0,0,0,H);
+ if(theme==="galaxy"){grad.addColorStop(0,"#241547");grad.addColorStop(1,"#102a43")}
+ else if(theme==="beach"){grad.addColorStop(0,"#fff9db");grad.addColorStop(.55,"#c5f6fa");grad.addColorStop(1,"#ffe8cc")}
+ else if(theme==="candy"){grad.addColorStop(0,"#fff0f6");grad.addColorStop(1,"#e0f7ff")}
+ else{grad.addColorStop(0,"#fff7ed");grad.addColorStop(.55,"#f3e8ff");grad.addColorStop(1,"#e0f2fe")}
+ ctx.fillStyle=grad;ctx.fillRect(0,0,W,H);
+ ctx.font="28px serif";ctx.globalAlpha=.13;
+ for(let i=0;i<9;i++)ctx.fillText(i%2?"🐾":"⭐",28+(i*53)%370,150+((i*97)%430));
+ ctx.globalAlpha=1;
+ // danger line
+ const danger=G&&G.dangerTime>0;
+ ctx.strokeStyle=danger?"#fa5252":"rgba(250,82,82,.48)";
+ ctx.lineWidth=danger?4:2;ctx.setLineDash([9,8]);
+ ctx.beginPath();ctx.moveTo(8,DANGER_Y);ctx.lineTo(W-8,DANGER_Y);ctx.stroke();ctx.setLineDash([]);
+ if(danger){ctx.fillStyle="#fa5252";ctx.font="900 15px system-ui";ctx.textAlign="center";
+  ctx.fillText("⚠️ TEHLİKE "+Math.max(0,2.5-G.dangerTime).toFixed(1),W/2,DANGER_Y-10)}
+ if(!G){
+  ctx.font="72px serif";ctx.textAlign="center";ctx.fillText("🐱",W/2,H/2);return;
+ }
+ // guide and dropper
+ if(!G.ended&&!G.paused){
+  const cur=G.current,r=cur.special==="rainbow"?CATS[1].r:CATS[cur.level].r;
+  const x=clamp(G.dropX,r+4,W-r-4);
+  ctx.strokeStyle="rgba(124,77,255,.28)";ctx.lineWidth=2;ctx.setLineDash([5,8]);
+  ctx.beginPath();ctx.moveTo(x,72+r);ctx.lineTo(x,H-8);ctx.stroke();ctx.setLineDash([]);
+  drawCat({id:999,x,y:72,r,level:cur.level,special:cur.special,golden:cur.golden,angle:0},true);
+ }
+ [...G.cats].sort((a,b)=>a.level-b.level).forEach(c=>drawCat(c));
+ G.particles.forEach(p=>{ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.color;
+  ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()});
+ ctx.globalAlpha=1;
+ G.floats.forEach(f=>{ctx.globalAlpha=clamp(f.life,0,1);ctx.fillStyle=f.color;
+  ctx.font="1000 19px system-ui";ctx.textAlign="center";ctx.strokeStyle="#fff";ctx.lineWidth=4;
+  ctx.strokeText(f.text,f.x,f.y);ctx.fillText(f.text,f.x,f.y)});
+ ctx.globalAlpha=1;
+}
+function loop(now){
+ const dt=Math.min(.033,(now-lastFrame)/1000);lastFrame=now;
+ if($("view-game").classList.contains("active")){updateGame(dt);drawGame()}
+ requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+function pointerPos(e){
+ const rect=canvas.getBoundingClientRect();
+ return{x:(e.clientX-rect.left)/rect.width*W,y:(e.clientY-rect.top)/rect.height*H};
+}
+canvas.addEventListener("pointermove",e=>{if(G)G.dropX=pointerPos(e).x});
+canvas.addEventListener("pointerdown",e=>{
+ const p=pointerPos(e);if(!G)return;G.dropX=p.x;
+ if(G.pendingPower)applyTargetPower(p.x,p.y);
+});
+canvas.addEventListener("pointerup",e=>{
+ if(!G||G.pendingPower)return;G.dropX=pointerPos(e).x;dropCat();
+});
+function pauseGame(){
+ if(!G||G.ended){showView("home");return}
+ G.paused=true;
+ showModal(`<div class="bigEmoji">⏸️</div><h2>Oyun Duraklatıldı</h2>
+ <p class="muted">Skor: <b>${fmt(G.score)}</b> • Birleştirme: <b>${G.merges}</b></p>
+ <div class="modalActions">
+  <button class="btn big" onclick="closeModal()">▶ Devam Et</button>
+  <button class="btn orange" onclick="closeModal();startGame(G.mode,G.level)">🔄 Yeniden Başlat</button>
+  <button class="btn light" onclick="closeModal();showView('home')">🏠 Ana Sayfa</button>
+ </div>`);
+}
+function endGame(success){
+ if(!G||G.ended)return;
+ G.ended=true;
+ const score=G.score,merges=G.merges;
+ const isBest=score>S.best;S.best=Math.max(S.best,score);
+ S.stats.totalScore+=score;S.daily.stats.score+=score;
+ let bonus=0,stars=0;
+ if(G.mode==="level"&&success){
+  bonus=180+G.level*18;
+  stars=score>=650+G.level*190?3:score>=360+G.level*115?2:1;
+  S.stars[G.level]=Math.max(S.stars[G.level]||0,stars);
+  S.unlockedLevel=Math.max(S.unlockedLevel,G.level+1);
+  S.stats.levelsWon++;S.daily.stats.levelsWon++;
+ }
+ if(G.mode==="daily"&&success)bonus=450;
+ if(G.mode==="target"&&success)bonus=300;
+ const coins=Math.floor(score/90)+merges*3+bonus;
+ const xp=25+merges*2+(success?45:0);
+ const tournament=Math.floor(score/12)+(success?120:0);
+ addCoins(coins);S.tournament.points+=tournament;
+ save();renderAll();addXP(xp);save();renderAll();
+ if(success)successSound();else beep(220,.25,"sine",.07);
+ vibrate(success?[50,40,80]:90);
+ const title=success?"🎉 Başardın!":G.mode==="classic"?"🐾 Oyun Bitti":"💪 Bir Daha Dene";
+ const nextBtn=G.mode==="level"&&success?`<button class="btn big" onclick="closeModal();startGame('level',${G.level+1})">Sonraki Seviye ▶</button>`:"";
+ showModal(`<div class="bigEmoji">${success?"🏆":CATS[G.highest].emoji}</div><h2>${title}</h2>
+  ${stars?`<div style="font-size:34px;color:#fab005;letter-spacing:4px">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div>`:""}
+  <p class="muted">${G.cfg.label}<br>En yüksek kedin: <b>${CATS[G.highest].name}</b> • En iyi kombo: <b>x${G.maxCombo}</b>${isBest?"<br>🏅 Yeni rekor!":""}</p>
+  <div style="font-size:42px;font-weight:1000">${fmt(score)}</div><div class="muted">PUAN</div>
+  <div class="rewardRow"><span class="reward">🪙 +${fmt(coins)}</span><span class="reward">⭐ +${xp} XP</span><span class="reward">🏆 +${fmt(tournament)}</span></div>
+  <div class="modalActions">${nextBtn}
+   <button class="btn ${nextBtn?"orange":"big"}" onclick="closeModal();startGame(G.mode,G.level)">🔄 Tekrar Oyna</button>
+   <button class="btn light" onclick="closeModal();showView('home')">🏠 Ana Sayfa</button>
+  </div>`);
+}
+/* Rivals keep playing */
+setInterval(()=>{
+ const active=[...S.tournament.rivals].sort(()=>Math.random()-.5).slice(0,5);
+ active.forEach(r=>r.points+=Math.floor(4+Math.random()*28));
+ save();
+ if($("view-leaderboard").classList.contains("active"))renderLeaderboard();
+ if($("view-home").classList.contains("active"))renderHome();
+},30000);
+
+renderAll();drawGame();
+if(!S.seenTutorial)setTimeout(showTutorial,450);
+else if(claimableCount()>0)setTimeout(()=>toast("🎁 Alınmamış "+claimableCount()+" ödülün var"),600);
+</script>
+
+<script>
+/* MERGE CAT FINAL ENHANCEMENTS */
+(function(){
+"use strict";
+const $id=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const WORDS=[
+ ["chat","kedi"],["chien","köpek"],["maison","ev"],["école","okul"],["livre","kitap"],["eau","su"],["pain","ekmek"],["fromage","peynir"],
+ ["pomme","elma"],["soleil","güneş"],["lune","ay"],["mer","deniz"],["fleur","çiçek"],["arbre","ağaç"],["ami","arkadaş"],["famille","aile"],
+ ["bonjour","merhaba"],["merci","teşekkürler"],["oui","evet"],["non","hayır"],["grand","büyük"],["petit","küçük"],["beau","güzel"],["rapide","hızlı"],
+ ["rouge","kırmızı"],["bleu","mavi"],["vert","yeşil"],["jaune","sarı"],["un","bir"],["deux","iki"],["trois","üç"],["quatre","dört"],
+ ["manger","yemek"],["boire","içmek"],["jouer","oynamak"],["aimer","sevmek"],["aller","gitmek"],["venir","gelmek"],["voir","görmek"],["parler","konuşmak"]
+];
+const SPECIAL_CATS={
+ istanbul:{name:"İstanbul Kedisi",fr:"Chat d'Istanbul",emoji:"🕌",reward:220,color:"#38b6ff"},
+ eyfel:{name:"Eyfel Kedisi",fr:"Chat de la Tour Eiffel",emoji:"🗼",reward:220,color:"#9775fa"},
+ simit:{name:"Simit Kedisi",fr:"Chat Simit",emoji:"🥯",reward:160,color:"#ff9f43"},
+ kruvasan:{name:"Kruvasan Kedisi",fr:"Chat Croissant",emoji:"🥐",reward:160,color:"#fab005"},
+ nazar:{name:"Nazar Kedisi",fr:"Chat Nazar",emoji:"🧿",reward:300,color:"#4dabf7"}
+};
+const BOSSES={
+ mouse:{name:"Fare Kralı",fr:"Roi Souris",emoji:"🐭👑"},
+ vacuum:{name:"Vakum Canavarı",fr:"Monstre Aspirateur",emoji:"🌪️"},
+ dog:{name:"Köpek Boss",fr:"Chien Boss",emoji:"🐶"},
+ galaxy:{name:"Galaksi Muhafızı",fr:"Gardien Galactique",emoji:"🌌🛡️"}
+};
+const PERKS={
+ coin:{name:"Coin Ustası",fr:"Maître des pièces",emoji:"🪙",desc:"Her seviyede oyun coinleri +%5"},
+ score:{name:"Skor Ustası",fr:"Maître du score",emoji:"⭐",desc:"Her seviyede birleşme puanı +%3"},
+ danger:{name:"Sakin Kutu",fr:"Boîte calme",emoji:"🧘",desc:"Tehlike süresi daha yavaş dolar"},
+ idle:{name:"Çalışkan Kediler",fr:"Chats travailleurs",emoji:"💤",desc:"Her seviyede idle üretim +%15"},
+ power:{name:"Güç İndirimi",fr:"Réduction de pouvoirs",emoji:"⚡",desc:"Güçler daha ucuz, 3. seviyede oyuna Gökkuşağı ile başla"}
+};
+const CALENDAR_REWARDS=[100,150,200,300,400,600,1000];
+const SEASON_TIERS=[{points:100,reward:250},{points:300,reward:500},{points:700,reward:1000},{points:1500,reward:2200}];
+
+S.calendar=S.calendar||{claimed:[]};
+S.season=S.season||{month:"",points:0,claimed:[]};
+const monthKey=new Date().getFullYear()+"-"+String(new Date().getMonth()+1).padStart(2,"0");
+if(S.season.month!==monthKey)S.season={month:monthKey,points:0,claimed:[]};
+S.specialCats=S.specialCats||{};
+S.prestigePoints=S.prestigePoints||0;
+S.perks=Object.assign({coin:0,score:0,danger:0,idle:0,power:0},S.perks||{});
+S.accessibility=Object.assign({largeText:false,reducedMotion:false},S.accessibility||{});
+S.wordStats=S.wordStats||{correct:0,wrong:0};
+S.firstGameDone=!!S.firstGameDone;
+
+let bridgeProfile=null;
+try{bridgeProfile=JSON.parse(localStorage.getItem("parleMergeProfile")||"null")}catch(e){}
+if(params.get("name")||params.get("photo")){
+ bridgeProfile={name:params.get("name")||"Parle Oyuncusu",photo:params.get("photo")||""};
+ try{localStorage.setItem("parleMergeProfile",JSON.stringify(bridgeProfile))}catch(e){}
+}
+try{
+ const sharedCoins=Number(localStorage.getItem("parleMergeCoins")||0);
+ if(sharedCoins>S.coins)S.coins=sharedCoins;
+ if(params.get("coins"))S.coins=Math.max(S.coins,Number(params.get("coins"))||0);
+}catch(e){}
+const challengeSeed=params.get("challenge")?Number(params.get("challenge")):null;
+const challengeTarget=params.get("target")?Number(params.get("target")):0;
+const challengeFrom=params.get("from")||"Bir arkadaşın";
+let lastResult=null,liveMode=false,wordOptions=[],wordAnswer="",wordBusy=false;
+
+function isWeekend(){const d=new Date().getDay();return d===0||d===6}
+function weekendMultiplier(){return isWeekend()?2:1}
+function applyAccessibility(){
+ document.body.classList.toggle("largeText",!!S.accessibility.largeText);
+ document.body.classList.toggle("reducedMotion",!!S.accessibility.reducedMotion);
+}
+const style=document.createElement("style");
+style.textContent=`
+ .evoStrip{display:flex;align-items:center;justify-content:space-between;gap:3px;margin-top:10px;padding:9px 10px}
+ .evoCat{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:rgba(124,77,255,.10);filter:grayscale(1);opacity:.38;position:relative}
+ .evoCat.unlocked{filter:none;opacity:1}.evoCat.highest{outline:3px solid #ffd43b;transform:scale(1.14);box-shadow:0 0 0 5px rgba(255,212,59,.25)}
+ .evoArrow{color:var(--muted);font-size:11px;font-weight:1000}
+ .bossBanner{display:none;margin-top:10px;padding:12px 14px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#e03131,#7c4dff);box-shadow:0 14px 30px rgba(224,49,49,.28)}
+ .bossBanner.show{display:block}.bossHp{height:11px;background:rgba(255,255,255,.28);border-radius:99px;overflow:hidden;margin-top:8px}.bossHp i{display:block;height:100%;background:#ffd43b;border-radius:99px;transition:width .3s}
+ .calendarGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+ .calDay{border-radius:14px;padding:9px 2px;text-align:center;background:rgba(124,77,255,.09);font-size:11px;font-weight:900}
+ .calDay.done{background:#d3f9d8}.calDay.today{outline:3px solid #ffd43b}
+ .specialGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:11px}
+ .specialCat{text-align:center;border-radius:16px;padding:10px 3px;background:rgba(124,77,255,.08);font-size:11px;font-weight:850}
+ .specialCat .em{font-size:30px;display:block}.specialCat.locked{filter:grayscale(1);opacity:.42}
+ .perkRow{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.perkRow:last-child{border-bottom:0}
+ .livePrompt{display:none;position:absolute;left:12px;right:12px;bottom:12px;z-index:5;background:rgba(27,18,48,.88);color:#fff;border-radius:18px;padding:13px;text-align:center;font-weight:1000;font-size:19px;pointer-events:none}
+ body.liveMode .livePrompt{display:block}body.liveMode .bottomnav{display:none}body.liveMode .app{padding-bottom:24px}
+ body.liveMode .scoreBox b{font-size:38px}body.liveMode .objective{font-size:18px}body.liveMode .powerBtn span{font-size:31px}
+ body.largeText{font-size:18px}body.largeText .muted{font-size:15px}
+ body.reducedMotion *,body.reducedMotion *:before,body.reducedMotion *:after{animation:none!important;transition:none!important}
+ .frSub{display:block;font-size:12px;color:var(--muted);font-weight:750;margin-top:2px}
+ textarea.saveBox{width:100%;min-height:130px;border:2px solid var(--line);border-radius:16px;padding:12px;font:inherit}
+`;
+document.head.appendChild(style);
+
+function injectUI(){
+ const alerts=$id("homeAlerts");
+ if(alerts){
+  alerts.insertAdjacentHTML("afterend",`
+   <div id="eventBanner" style="margin-top:12px"></div>
+   <div class="card" id="calendarCard" style="margin-top:12px"></div>
+   <div class="card" id="seasonCard" style="margin-top:12px"></div>`);
+ }
+ const objective=document.querySelector(".objective");
+ if(objective)objective.insertAdjacentHTML("afterend",`<div class="card evoStrip" id="evoStrip" title="Evrim zinciri / Chaîne d'évolution"></div><div class="bossBanner" id="bossBanner"></div>`);
+ const wrap=$id("canvasWrap");
+ if(wrap)wrap.insertAdjacentHTML("beforeend",`<div class="livePrompt" id="livePrompt">👀 Sizce sıradaki evrim ne olacak?</div>`);
+ const gameTop=document.querySelector(".gameTop");
+ if(gameTop)gameTop.insertAdjacentHTML("beforeend",`<button class="iconbtn" onclick="toggleLiveMode()" title="Yayın modu / Mode live">📺</button>`);
+ const collection=$id("collectionGrid");
+ if(collection)collection.insertAdjacentHTML("beforebegin",`<div class="card" id="specialAlbum" style="margin-bottom:12px"></div>`);
+ const shop=$id("view-shop");
+ if(shop)shop.insertAdjacentHTML("beforeend",`
+  <div class="sectionTitle"><h2>✨ Prestij Ağacı</h2><span id="prestigePointText">0 puan</span></div>
+  <div class="card" id="perkCard"></div>
+  <div class="sectionTitle"><h2>🔗 Entegrasyon ve Yedek</h2><span>Parle Türkçe</span></div>
+  <div class="card">
+   <div class="rowItem"><div class="grow"><b>👤 Parle Profili</b><div class="muted" id="bridgeProfileText">Misafir olarak oynuyorsun</div></div><span style="font-size:28px">🇫🇷🇹🇷</span></div>
+   <div class="rowItem"><div class="grow"><b>⚔️ Arkadaş Meydan Okuması</b><div class="muted">Aynı kedi sırasıyla skor yarışı bağlantısı oluştur</div></div><button class="btn light small" onclick="shareChallenge()">Oluştur</button></div>
+   <div class="rowItem"><div class="grow"><b>💾 Kaydı Yedekle</b><div class="muted">İlerlemeni kod olarak kopyala veya geri yükle</div></div><button class="btn light small" onclick="exportSave()">Yedek</button></div>
+   <div class="rowItem"><div class="grow"><b>♿ Erişilebilirlik</b><div class="muted">Büyük yazı ve azaltılmış hareket</div></div><button class="btn light small" onclick="toggleAccessibility('largeText')">Büyük Yazı</button><button class="btn light small" onclick="toggleAccessibility('reducedMotion')">Sakin Mod</button></div>
+   <div class="rowItem"><div class="grow"><b>💬 Geri Bildirim</b><div class="muted">Sorunu veya fikrini yaz, metni kopyala</div></div><button class="btn light small" onclick="showFeedback()">Yaz</button></div>
+  </div>`);
+ const frModes=["Mode classique infini","90 secondes","30 lancers","Chat cible","Défi du jour","Mode zen"];
+ document.querySelectorAll(".modeCard small").forEach((el,i)=>{if(frModes[i])el.insertAdjacentHTML("beforeend",`<span class="frSub">🇫🇷 ${frModes[i]}</span>`)});
+ document.querySelectorAll(".sectionTitle h2").forEach(h=>{
+  const map={"Oyun Modları":"Modes de jeu","Meydan Okumalar":"Défis","Rekorların":"Tes records","Seviye Haritası":"Carte des niveaux","Günlük Görevler":"Missions du jour","Başarımlar":"Succès","Kedi Koleksiyonu":"Collection de chats","Haftalık Turnuva":"Tournoi hebdomadaire","Güçler":"Pouvoirs","Temalar":"Thèmes","Ayarlar":"Réglages"};
+  Object.keys(map).forEach(k=>{if(h.textContent.includes(k)&&!h.dataset.fr){h.dataset.fr="1";h.insertAdjacentHTML("beforeend",`<span class="frSub">🇫🇷 ${map[k]}</span>`)}});
+ });
+ const nextBox=$id("nextText");
+ if(nextBox&&nextBox.parentElement){
+  nextBox.parentElement.style.cursor="pointer";
+  nextBox.parentElement.title="Robot hakkı varsa sıradaki kediyi değiştir";
+  nextBox.parentElement.addEventListener("click",swapNextWithRobot);
+ }
+}
+function renderEventBanner(){
+ const el=$id("eventBanner");if(!el)return;
+ const special=Object.values(SPECIAL_CATS)[new Date().getDate()%5];
+ el.innerHTML=`<div class="card challengeCard" style="margin:0;background:linear-gradient(135deg,#fff3bf,#ffe3f1)">
+  <span class="challengeIcon">${isWeekend()?"🎉":special.emoji}</span>
+  <span class="grow"><b>${isWeekend()?"Hafta Sonu: Çift Coin!":"Haftanın Özel Kedisi: "+special.name}</b>
+  <span class="muted">${isWeekend()?"🇫🇷 Week-end : pièces doublées":"🇫🇷 "+special.fr+" • Nadir özel kedi oyunda çıkabilir"}</span></span>
+  <b>${isWeekend()?"x2":"✨"}</b></div>`;
+ if(challengeSeed){
+  el.insertAdjacentHTML("beforeend",`<button class="card challengeCard" style="margin-top:10px" onclick="startGame('challenge')">
+   <span class="challengeIcon">⚔️</span><span class="grow"><b>${challengeFrom} sana meydan okudu</b>
+   <span class="muted">Aynı kedi sırası • Hedef ${fmt(challengeTarget)} puan • 🇫🇷 Défi d'ami</span></span><b>▶</b></button>`);
+ }
+}
+function renderCalendar(){
+ const el=$id("calendarCard");if(!el)return;
+ const today=todayKey(),claimedToday=S.calendar.claimed.includes(today);
+ const progress=S.calendar.claimed.length%7;
+ el.innerHTML=`<b>📅 7 Günlük Ödül Takvimi</b><div class="muted">🇫🇷 Calendrier de récompenses • Her gün gel, 7. gün büyük ödülü al.</div>
+  <div class="calendarGrid">${CALENDAR_REWARDS.map((r,i)=>`<div class="calDay ${i<progress||claimedToday&&i===progress?"done":""} ${i===progress&&!claimedToday?"today":""}">
+   <div style="font-size:20px">${i===6?"🎁":"🪙"}</div>${r}<br>${i+1}. gün</div>`).join("")}</div>
+  <button class="btn small" style="width:100%;margin-top:12px" ${claimedToday?"disabled":""} onclick="claimCalendar()">${claimedToday?"Bugünün ödülü alındı ✓":"Bugünün Ödülünü Al"}</button>`;
+}
+window.claimCalendar=function(){
+ const today=todayKey();if(S.calendar.claimed.includes(today))return;
+ const idx=S.calendar.claimed.length%7,reward=CALENDAR_REWARDS[idx]*weekendMultiplier();
+ S.calendar.claimed.push(today);addCoins(reward);addXP(30);save();renderAll();successSound();
+ showModal(`<div class="bigEmoji">${idx===6?"🎁":"🪙"}</div><h2>${idx+1}. Gün Ödülü</h2><p class="muted">🇫🇷 Récompense du jour ${idx+1}</p><div class="rewardRow"><span class="reward">🪙 +${fmt(reward)}</span></div><div class="modalActions"><button class="btn" onclick="closeModal()">Topla / Récupérer</button></div>`);
+};
+function renderSeason(){
+ const el=$id("seasonCard");if(!el)return;
+ el.innerHTML=`<b>🏆 Sezon Albümü</b><div class="muted">🇫🇷 Album de saison • ${fmt(S.season.points)} sezon puanı</div>
+  ${SEASON_TIERS.map((t,i)=>{
+   const done=S.season.points>=t.points,claimed=S.season.claimed.includes(i);
+   return `<div class="rowItem"><div class="rankNum">${i+1}</div><div class="grow"><b>${fmt(t.points)} puan</b><div class="progress"><i style="width:${clamp(S.season.points/t.points*100,0,100)}%"></i></div></div>
+   <button class="btn small ${done&&!claimed?"":"light"}" ${!done||claimed?"disabled":""} onclick="claimSeason(${i})">${claimed?"Alındı":"🪙 "+t.reward}</button></div>`;
+  }).join("")}`;
+}
+window.claimSeason=function(i){
+ const t=SEASON_TIERS[i];if(S.season.points<t.points||S.season.claimed.includes(i))return;
+ S.season.claimed.push(i);addCoins(t.reward*weekendMultiplier());save();renderAll();successSound();toast("🏆 Sezon ödülü alındı");
+};
+function renderSpecialAlbum(){
+ const el=$id("specialAlbum");if(!el)return;
+ el.innerHTML=`<b>✨ Kültürel Özel Kediler</b><div class="muted">🇫🇷 Chats spéciaux • Oyunda nadir çıkar, yakalarsan albüme eklenir ve coin verir.</div>
+  <div class="specialGrid">${Object.entries(SPECIAL_CATS).map(([key,c])=>{
+   const count=S.specialCats[key]||0;
+   return `<div class="specialCat ${count?"":"locked"}"><span class="em">${count?c.emoji:"❓"}</span>${count?c.name:"??"}<br><span class="muted">x${count}</span></div>`;
+  }).join("")}</div>`;
+}
+function renderPerks(){
+ const el=$id("perkCard");if(!el)return;
+ const pt=$id("prestigePointText");if(pt)pt.textContent=S.prestigePoints+" Prestij puanı";
+ const bp=$id("bridgeProfileText");if(bp)bp.textContent=bridgeProfile?("Bağlı profil: "+bridgeProfile.name):"Misafir olarak oynuyorsun, entegrasyonda Parle profilin bağlanacak";
+ el.innerHTML=Object.entries(PERKS).map(([key,p])=>{
+  const lv=S.perks[key],cost=lv+1;
+  return `<div class="perkRow"><div class="shopIcon">${p.emoji}</div><div class="grow"><b>${p.name} <span class="muted">Seviye ${lv}/3</span></b>
+   <div class="muted">🇫🇷 ${p.fr} • ${p.desc}</div></div>
+   <button class="btn small ${lv>=3?"light":""}" ${lv>=3||S.prestigePoints<cost?"disabled":""} onclick="buyPerk('${key}')">${lv>=3?"MAX":"✨ "+cost}</button></div>`;
+ }).join("");
+}
+window.buyPerk=function(key){
+ const lv=S.perks[key],cost=lv+1;
+ if(lv>=3||S.prestigePoints<cost)return;
+ S.prestigePoints-=cost;S.perks[key]++;save();renderAll();successSound();toast(PERKS[key].emoji+" "+PERKS[key].name+" yükseltildi");
+};
+function renderEvolution(){
+ const el=$id("evoStrip");if(!el)return;
+ const highest=G?G.highest:S.stats.highestCat;
+ el.innerHTML=CATS.map((c,i)=>`${i?'<span class="evoArrow">›</span>':""}<span class="evoCat ${S.unlocked[i]?"unlocked":""} ${i===highest?"highest":""}" title="${S.unlocked[i]?c.name:"??"}">${S.unlocked[i]?c.emoji:"❓"}</span>`).join("");
+}
+function renderBoss(){
+ const el=$id("bossBanner");if(!el)return;
+ if(!G||!G.boss||G.ended){el.className="bossBanner";el.innerHTML="";return}
+ const b=G.boss,info=BOSSES[b.type];
+ el.className="bossBanner show";
+ el.innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px"><b style="font-size:19px">${info.emoji} ${info.name}</b><b>${Math.max(0,b.hp)} / ${b.maxHp} ❤️</b></div>
+  <div style="opacity:.92;font-weight:750">🇫🇷 ${info.fr} • Birleştirdikçe boss zarar görür</div>
+  <div class="bossHp"><i style="width:${clamp(b.hp/b.maxHp*100,0,100)}%"></i></div>`;
+}
+function renderExtra(){renderEventBanner();renderCalendar();renderSeason();renderSpecialAlbum();renderPerks();renderEvolution();renderBoss();applyAccessibility()}
+
+window.toggleLiveMode=function(){
+ liveMode=!liveMode;document.body.classList.toggle("liveMode",liveMode);
+ toast(liveMode?"📺 Yayın modu açık":"📺 Yayın modu kapalı");
+};
+const livePrompts=["👀 Sizce sıradaki evrim ne olacak?","🔥 Kombo kaç olacak, tahmin edin!","🐱 Galaksi Kedisi gelecek mi?","⚡ Hangi güç kullanılsın?","🇫🇷🇹🇷 Kelime bonusunu kim bilecek?"];
+setInterval(()=>{const el=$id("livePrompt");if(el&&liveMode)el.textContent=livePrompts[Math.floor(Math.random()*livePrompts.length)]},6000);
+window.toggleAccessibility=function(key){
+ S.accessibility[key]=!S.accessibility[key];save();applyAccessibility();toast(key==="largeText"?"🔠 Büyük yazı "+(S.accessibility[key]?"açık":"kapalı"):"🧘 Sakin mod "+(S.accessibility[key]?"açık":"kapalı"));
+};
+function copyText(text,msg){
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(()=>toast(msg)).catch(()=>toast(text));
+ else toast(msg);
+}
+window.exportSave=function(){
+ const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+ showModal(`<div class="bigEmoji">💾</div><h2>Kaydın</h2><p class="muted">Bu kodu sakla. Başka telefonda geri yükleyebilirsin.</p>
+ <textarea class="saveBox" id="saveCodeBox">${code}</textarea>
+ <div class="modalActions"><button class="btn" onclick="copySaveCode()">Kodu Kopyala</button>
+ <button class="btn orange" onclick="importSave()">Bu Kodu Geri Yükle</button>
+ <button class="btn light" onclick="closeModal()">Kapat</button></div>`);
+};
+window.copySaveCode=function(){copyText($id("saveCodeBox").value,"💾 Kayıt kodu kopyalandı")};
+window.importSave=function(){
+ try{
+  const parsed=JSON.parse(decodeURIComponent(escape(atob($id("saveCodeBox").value.trim()))));
+  S=Object.assign(S,parsed);save();closeModal();renderAll();toast("✅ Kayıt geri yüklendi");
+ }catch(e){toast("❌ Kod okunamadı")}
+};
+window.showFeedback=function(){
+ showModal(`<div class="bigEmoji">💬</div><h2>Geri Bildirim</h2><p class="muted">Sorunu veya fikrini yaz.</p>
+ <textarea class="saveBox" id="feedbackBox" placeholder="Örneğin: 20. seviyede kediler sıkışıyor..."></textarea>
+ <div class="modalActions"><button class="btn" onclick="copyFeedback()">Metni Kopyala</button><button class="btn light" onclick="closeModal()">Kapat</button></div>`);
+};
+window.copyFeedback=function(){copyText("Merge Cat geri bildirim: "+$id("feedbackBox").value,"💬 Geri bildirim kopyalandı")};
+function challengeURL(score){
+ const url=new URL(location.href);
+ url.search="";
+ url.searchParams.set("challenge",String(Math.floor(Math.random()*1000000000)));
+ url.searchParams.set("target",String(Math.floor(score||lastResult?.score||S.best||1000)));
+ url.searchParams.set("from",bridgeProfile?.name||"Parle Oyuncusu");
+ return url.toString();
+}
+window.shareChallenge=async function(){
+ const url=challengeURL(lastResult?.score||S.best||1000);
+ const text="🐱 Merge Cat meydan okuması! Aynı kedi sırasıyla skorumu geçebilir misin? "+url;
+ if(navigator.share){try{await navigator.share({title:"Merge Cat Meydan Okuması",text,url});return}catch(e){}}
+ copyText(text,"⚔️ Meydan okuma bağlantısı kopyalandı");
+};
+window.shareScoreCard=async function(){
+ if(!lastResult)return;
+ const c=document.createElement("canvas");c.width=1080;c.height=1350;
+ const x=c.getContext("2d"),g=x.createLinearGradient(0,0,1080,1350);
+ g.addColorStop(0,"#7c4dff");g.addColorStop(.55,"#ff5da2");g.addColorStop(1,"#ff9f43");
+ x.fillStyle=g;x.fillRect(0,0,1080,1350);
+ x.textAlign="center";x.fillStyle="#fff";
+ x.font="900 76px system-ui";x.fillText("MERGE CAT",540,150);
+ x.font="800 42px system-ui";x.fillText("EVOLUTION",540,210);
+ x.font="260px serif";x.fillText(CATS[lastResult.highest].emoji,540,520);
+ x.font="900 58px system-ui";x.fillText(CATS[lastResult.highest].name,540,650);
+ x.font="1000 150px system-ui";x.fillText(fmt(lastResult.score),540,850);
+ x.font="800 44px system-ui";x.fillText("PUAN • SCORE",540,920);
+ x.font="700 40px system-ui";
+ x.fillText("🔥 Kombo x"+lastResult.maxCombo+"   🐾 "+lastResult.merges+" birleştirme",540,1030);
+ x.fillText("🇫🇷 Parle Türkçe 🇹🇷",540,1160);
+ x.font="650 34px system-ui";x.fillText("Sen de Galaksi Kedisi'ni yakalayabilir misin?",540,1240);
+ c.toBlob(async blob=>{
+  if(!blob)return;
+  const file=new File([blob],"merge-cat-skor.png",{type:"image/png"});
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({title:"Merge Cat Skorum",text:"🐱 Merge Cat skorumu geçebilir misin?",files:[file]});return}catch(e){}
+  }
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="merge-cat-skor.png";a.click();
+  toast("🖼️ Skor kartı indirildi");
+ },"image/png");
+};
+
+function meow(level,combo){
+ if(!S.sound)return;
+ try{
+  audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();
+  const scale=[523,587,659,784,880,1047,1175,1318,1568,1760];
+  const base=scale[clamp(level+combo-1,0,scale.length-1)];
+  const o=audioCtx.createOscillator(),o2=audioCtx.createOscillator(),g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();
+  o.type="sawtooth";o2.type="sine";f.type="bandpass";f.frequency.value=900+level*90;f.Q.value=4;
+  const t=audioCtx.currentTime;
+  o.frequency.setValueAtTime(base*.72,t);o.frequency.exponentialRampToValueAtTime(base,t+.07);o.frequency.exponentialRampToValueAtTime(base*.62,t+.22);
+  o2.frequency.setValueAtTime(base,t);o2.frequency.exponentialRampToValueAtTime(base*.8,t+.22);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.11,t+.04);g.gain.exponentialRampToValueAtTime(.0001,t+.26);
+  o.connect(f);o2.connect(f);f.connect(g);g.connect(audioCtx.destination);o.start(t);o2.start(t);o.stop(t+.28);o2.stop(t+.28);
+ }catch(e){}
+}
+function showWordBonus(){
+ if(!G||G.ended||wordBusy)return;
+ if($id("modalOverlay").classList.contains("open")){setTimeout(showWordBonus,900);return}
+ wordBusy=true;G.paused=true;
+ const item=WORDS[Math.floor(Math.random()*WORDS.length)];
+ const frToTr=Math.random()<.5;
+ wordAnswer=frToTr?item[1]:item[0];
+ const wrong=WORDS.filter(w=>w!==item).sort(()=>Math.random()-.5).slice(0,2).map(w=>frToTr?w[1]:w[0]);
+ wordOptions=[wordAnswer,...wrong].sort(()=>Math.random()-.5);
+ showModal(`<div class="bigEmoji">✨🐱</div><h2>Kelime Bonusu</h2>
+  <p class="muted">🇫🇷 Bonus de mot • Doğru bilirsen Gökkuşağı Kedi kazanırsın, yanlışta ceza yok.</p>
+  <div style="font-size:38px;font-weight:1000;margin:18px 0">${frToTr?"🇫🇷 "+item[0]:"🇹🇷 "+item[1]}</div>
+  <p class="muted">${frToTr?"Türkçesi hangisi?":"Quel est le mot en français ?"}</p>
+  <div class="modalActions">${wordOptions.map((o,i)=>`<button class="btn ${i===1?"orange":""}" onclick="answerWord(${i})">${o}</button>`).join("")}</div>`);
+}
+window.answerWord=function(i){
+ const correct=wordOptions[i]===wordAnswer;
+ wordBusy=false;
+ if(correct){
+  S.wordStats.correct++;addCoins(80*weekendMultiplier());
+  if(G&&!G.ended)G.current={level:1,special:"rainbow",golden:false};
+  successSound();toast("✅ Bravo! 🌈 Gökkuşağı Kedi hazır");
+ }else{
+  S.wordStats.wrong++;beep(240,.16,"sine",.06);toast("🐱 Doğru cevap: "+wordAnswer);
+ }
+ save();closeModal();renderAll();if(G)updateHUD();
+};
+function swapNextWithRobot(){
+ if(!G||G.ended||!G.robotTokens)return;
+ const tmp=G.current;G.current=G.next;G.next=tmp;G.robotTokens--;
+ toast("🤖 Robot Kedi sıradaki kediyi değiştirdi");beep(980,.1,"square",.05);updateHUD();
+}
+
+/* Wrap original systems */
+const _save=save;
+save=function(){
+ _save();
+ try{
+  localStorage.setItem("parleMergeCoins",String(S.coins));
+  if(bridgeProfile)localStorage.setItem("parleMergeProfile",JSON.stringify(bridgeProfile));
+ }catch(e){}
+};
+const _renderHeader=renderHeader;
+renderHeader=function(){
+ _renderHeader();
+ if(bridgeProfile)$id("playerTitle").textContent=bridgeProfile.name+" • Seviye "+S.playerLevel;
+};
+const _renderAll=renderAll;
+renderAll=function(){_renderAll();renderExtra()};
+const _updateHUD=updateHUD;
+updateHUD=function(){_updateHUD();renderEvolution();renderBoss()};
+const _idlePerMinute=idlePerMinute;
+idlePerMinute=function(){return _idlePerMinute()*(1+S.perks.idle*.15)};
+const _buyPower=buyPower;
+buyPower=function(key){
+ const p=POWERS[key],price=Math.round(p.price*(1-S.perks.power*.1));
+ if(S.coins<price){toast("🪙 Yeterli coinin yok");return}
+ S.coins-=price;S.powers[key]++;save();renderAll();beep(760,.1,"triangle",.08);toast(p.emoji+" "+p.name+" alındı");
+};
+const _levelConfig=levelConfig;
+levelConfig=function(n){
+ const cfg=_levelConfig(n);
+ if(n%10!==0)return cfg;
+ const types=["mouse","vacuum","dog","mouse","vacuum","galaxy"];
+ const type=types[(n/10-1)%types.length],hp=12+Math.floor(n/2);
+ return{...cfg,type:"boss",target:hp,timeLimit:130,dropLimit:0,bossType:type,
+  label:BOSSES[type].emoji+" "+BOSSES[type].name+" bossunu yen"};
+};
+const _modeConfig=modeConfig;
+modeConfig=function(mode,level){
+ if(mode==="challenge")return{mode,type:"score",target:challengeTarget||3000,timeLimit:0,dropLimit:40,startCats:0,
+  seed:challengeSeed||12345,label:"⚔️ "+challengeFrom+" skorunu geç: "+fmt(challengeTarget||3000)};
+ return _modeConfig(mode,level);
+};
+const _objectiveProgress=objectiveProgress;
+objectiveProgress=function(){
+ if(G&&G.cfg.type==="boss"&&G.boss)return[G.boss.maxHp-Math.max(0,G.boss.hp),G.boss.maxHp];
+ return _objectiveProgress();
+};
+const _objectiveDone=objectiveDone;
+objectiveDone=function(){
+ if(G&&G.cfg.type==="boss")return!!(G.boss&&G.boss.hp<=0);
+ return _objectiveDone();
+};
+const _randomDrop=randomDrop;
+randomDrop=function(){
+ if(G&&!S.firstGameDone){
+  G.scriptedIndex=G.scriptedIndex||0;
+  const seq=[{level:0},{level:0},{level:1},{level:1},{level:2},{level:2},{level:1,special:"rainbow"},{level:1}];
+  if(G.scriptedIndex<seq.length){
+   const item=seq[G.scriptedIndex++];
+   return{level:item.level,special:item.special||null,golden:G.scriptedIndex===5};
+  }
+ }
+ if(G&&(G.dropsSinceMerge||0)>=16){
+  G.dropsSinceMerge=0;setTimeout(()=>toast("🌈 Şans kedisi geldi, Gökkuşağı hazır"),50);
+  return{level:1,special:"rainbow",golden:false};
+ }
+ if(G&&Math.random()<.018){
+  const keys=Object.keys(SPECIAL_CATS),key=keys[Math.floor(Math.random()*keys.length)];
+  return{level:2,special:"culture:"+key,golden:false};
+ }
+ return _randomDrop();
+};
+const _makeCat=makeCat;
+makeCat=function(x,y,level,special=null,golden=false){
+ const cat=_makeCat(x,y,level,special,golden);
+ if(special&&special.startsWith("culture:"))cat.r=31;
+ if(special==="obstacle")cat.r=26;
+ return cat;
+};
+const _startGame=startGame;
+startGame=function(mode,level){
+ _startGame(mode,level);
+ if(!G)return;
+ G.dropsSinceMerge=0;G.robotTokens=0;G.boss=null;G.vacuumUntil=0;G.gravityUntil=0;G.vacuumSide=1;
+ if(G.cfg.type==="boss"){
+  G.boss={type:G.cfg.bossType,hp:G.cfg.target,maxHp:G.cfg.target,nextAction:performance.now()+9000};
+  setTimeout(()=>toast(BOSSES[G.boss.type].emoji+" Boss geldi: "+BOSSES[G.boss.type].name),350);
+ }
+ if(S.perks.power>=3)G.current={level:1,special:"rainbow",golden:false};
+ updateHUD();renderBoss();
+};
+const _dropCat=dropCat;
+dropCat=function(){
+ if(!G)return;
+ const before=G.dropsUsed;_dropCat();
+ if(G.dropsUsed>before){
+  G.dropsSinceMerge=(G.dropsSinceMerge||0)+1;
+  if(!S.firstGameDone&&G.dropsUsed>=8){S.firstGameDone=true;save()}
+ }
+};
+const _mergeCats=mergeCats;
+mergeCats=function(a,b){
+ if(!G)return _mergeCats(a,b);
+ const beforeScore=G.score,beforePrestige=S.prestige,beforeIds=new Set(G.cats.map(c=>c.id));
+ const hadKing=G.cats.some(c=>c.level>=6&&!c.special);
+ _mergeCats(a,b);
+ if(!G||G.ended)return;
+ G.dropsSinceMerge=0;
+ const delta=Math.max(0,G.score-beforeScore);
+ let bonus=Math.floor(delta*(hadKing?.15:0)+delta*S.perks.score*.03);
+ if(bonus>0){G.score+=bonus;addFloat(W/2,150,"👑 +"+fmt(bonus),"#e67700")}
+ const created=G.cats.filter(c=>!beforeIds.has(c.id)).sort((x,y)=>y.level-x.level)[0];
+ const level=created?created.level:G.highest;
+ meow(level,G.combo);
+ if(Math.random()<.24){
+  const phrases=["Miaou ! 🐱","Miyav! 🐱","Bravo ! 🎉","Encore ! / Bir daha!","Super ! / Süper!"];
+  addFloat(W/2+(Math.random()-.5)*120,190,phrases[Math.floor(Math.random()*phrases.length)],"#e64980");
+ }
+ if(created&&!created.abilityDone){
+  created.abilityDone=true;
+  if(created.level===2&&Math.random()<.4){const coins=35*weekendMultiplier();addCoins(coins);addFloat(created.x,created.y-55,"🍣 +"+coins+" coin","#e67700")}
+  if(created.level===3){if(G.cfg.timeLimit)G.timeLeft+=3;else G.dangerTime=0;addFloat(created.x,created.y-60,"🍦 Serinletti!","#9775fa")}
+  if(created.level===4)addFloat(created.x,created.y-65,"🏴‍☠️ Korsan çekimi aktif","#0b7285");
+  if(created.level===5){
+   G.cats.forEach(c=>{if(c.id!==created.id){const dx=c.x-created.x,dy=c.y-created.y,d=Math.hypot(dx,dy)||1;if(d<165){c.vx+=dx/d*130;c.vy+=dy/d*80-45}}});
+   burst(created.x,created.y,"#4dabf7",26);
+  }
+  if(created.level===6)addFloat(created.x,created.y-75,"👑 Kral bonusu aktif","#e67700");
+  if(created.level===7){G.robotTokens=(G.robotTokens||0)+1;toast("🤖 Robot hakkı kazandın, Sıradaki kutusuna dokunarak değiştir")}
+  if(created.level===8&&G.cats.length>11){
+   const small=[...G.cats].filter(c=>!c.special&&c.id!==created.id).sort((x,y)=>x.level-y.level)[0];
+   if(small){burst(small.x,small.y,"#fa5252",30);G.cats=G.cats.filter(c=>c.id!==small.id);addFloat(small.x,small.y,"🔥 Ejderha alanı açtı","#e03131")}
+  }
+  if(created.level===9)addFloat(created.x,created.y-95,"🌌 Galaksi çekimi aktif","#7048e8");
+ }
+ if(S.prestige>beforePrestige){
+  S.prestigePoints++;toast("✨ Prestij puanı kazandın, Prestij Ağacı'ndan harcayabilirsin");
+ }
+ if(G.boss&&G.boss.hp>0){
+  G.boss.hp--;
+  if(G.boss.hp<=0){burst(W/2,180,"#ffd43b",80);successSound();setTimeout(()=>endGame(true),500)}
+ }
+ save();updateHUD();
+ if(G.merges>0&&G.merges%12===0)setTimeout(showWordBonus,750);
+};
+const _physics=physics;
+physics=function(dt){
+ if(G&&!G.paused&&!G.ended){
+  const now=performance.now();
+  G.cats.forEach(c=>{
+   if(c.special==="obstacle")return;
+   G.cats.forEach(source=>{
+    if(source.id===c.id||source.special)return;
+    const dx=source.x-c.x,dy=source.y-c.y,d=Math.hypot(dx,dy)||1;
+    if(source.level===4&&c.level<=1&&d<185){c.vx+=dx/d*58*dt;c.vy+=dy/d*34*dt}
+    if(source.level===9&&d<230){c.vx+=dx/d*34*dt;c.vy+=dy/d*22*dt}
+   });
+   if(now<(G.vacuumUntil||0)){
+    const tx=G.vacuumSide<0?35:W-35,dx=tx-c.x,dy=330-c.y,d=Math.hypot(dx,dy)||1;
+    c.vx+=dx/d*520*dt;c.vy+=dy/d*260*dt;
+   }
+   if(now<(G.gravityUntil||0)){
+    const dx=W/2-c.x,dy=360-c.y,d=Math.hypot(dx,dy)||1;
+    c.vx+=dx/d*300*dt;c.vy+=dy/d*180*dt;
+   }
+  });
+  const rainbow=G.cats.find(c=>c.special==="rainbow");
+  if(rainbow)G.cats.filter(c=>c.special==="obstacle").forEach(o=>{
+   const dx=rainbow.x-o.x,dy=rainbow.y-o.y,d=Math.hypot(dx,dy)||1;
+   if(d<rainbow.r+o.r+4){rainbow.vx+=dx/d*90;rainbow.vy+=dy/d*60}
+  });
+ }
+ _physics(dt);
+ if(!G||G.ended)return;
+ const now=performance.now();
+ G.cats.filter(c=>c.special==="obstacle"&&now>c.expiresAt).forEach(o=>burst(o.x,o.y,"#fab005",14));
+ G.cats=G.cats.filter(c=>!(c.special==="obstacle"&&now>c.expiresAt));
+ const cultures=G.cats.filter(c=>c.special&&c.special.startsWith("culture:")&&now-c.born>1250);
+ cultures.forEach(c=>{
+  const key=c.special.split(":")[1],info=SPECIAL_CATS[key];
+  S.specialCats[key]=(S.specialCats[key]||0)+1;
+  const reward=info.reward*weekendMultiplier();addCoins(reward);addXP(25);
+  burst(c.x,c.y,info.color,42);addFloat(c.x,c.y-45,info.emoji+" +"+fmt(reward)+" coin",info.color);
+  toast(info.emoji+" "+info.name+" albüme eklendi");
+  G.cats=G.cats.filter(x=>x.id!==c.id);successSound();
+ });
+ if(cultures.length){save();renderHeader();renderSpecialAlbum()}
+};
+const _updateGame=updateGame;
+updateGame=function(dt){
+ _updateGame(dt);
+ if(!G||G.paused||G.ended)return;
+ if(G.dangerTime>0&&S.perks.danger)G.dangerTime=Math.max(0,G.dangerTime-dt*S.perks.danger*.13);
+ if(G.boss&&performance.now()>=G.boss.nextAction){
+  const type=G.boss.type,now=performance.now();
+  if(type==="mouse"){
+   const cheese=makeCat(60+Math.random()*(W-120),90,0,"obstacle");cheese.expiresAt=now+15000;cheese.vy=30;G.cats.push(cheese);
+   toast("🐭 Fare Kralı peynir bıraktı");
+  }else if(type==="vacuum"){
+   G.vacuumSide*=-1;G.vacuumUntil=now+1250;toast("🌪️ Vakum kedileri çekiyor");vibrate(70);
+  }else if(type==="dog"){
+   G.cats.forEach(c=>{c.vx+=(Math.random()-.5)*230;c.vy-=90+Math.random()*110});
+   toast("🐶 Köpek havladı, kutu sallandı");beep(150,.22,"sawtooth",.09);vibrate(80);
+  }else if(type==="galaxy"){
+   G.gravityUntil=now+1550;toast("🌌 Galaksi Muhafızı çekim alanı açtı");vibrate(60);
+  }
+  G.boss.nextAction=now+11000+Math.random()*3500;
+ }
+};
+const _drawCat=drawCat;
+drawCat=function(c,isDropper=false){
+ if(c.special&&c.special.startsWith("culture:")){
+  const info=SPECIAL_CATS[c.special.split(":")[1]];
+  ctx.save();ctx.translate(c.x,c.y);
+  const g=ctx.createRadialGradient(-10,-12,4,0,0,c.r*1.15);g.addColorStop(0,"#fff");g.addColorStop(1,info.color);
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,c.r,0,Math.PI*2);ctx.fill();
+  ctx.lineWidth=4;ctx.strokeStyle="#ffd43b";ctx.stroke();
+  ctx.font="34px serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(info.emoji,0,2);
+  ctx.font="17px serif";ctx.fillText("✨",c.r*.55,-c.r*.62);
+  ctx.restore();return;
+ }
+ if(c.special==="obstacle"){
+  ctx.save();ctx.translate(c.x,c.y);ctx.fillStyle="#ffe066";ctx.beginPath();ctx.arc(0,0,c.r,0,Math.PI*2);ctx.fill();
+  ctx.lineWidth=3;ctx.strokeStyle="#f08c00";ctx.stroke();ctx.font="31px serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText("🧀",0,2);ctx.restore();return;
+ }
+ _drawCat(c,isDropper);
+};
+const _endGame=endGame;
+endGame=function(success){
+ if(!G||G.ended)return;
+ const result={score:G.score,merges:G.merges,maxCombo:G.maxCombo,highest:G.highest,mode:G.mode,level:G.level,success};
+ _endGame(success);
+ lastResult=result;S.firstGameDone=true;
+ S.season.points+=Math.floor(result.score/100)+result.merges;
+ let extra=0;
+ const baseCoins=Math.floor(result.score/90)+result.merges*3;
+ if(isWeekend())extra+=baseCoins;
+ extra+=Math.floor(baseCoins*S.perks.coin*.05);
+ if(extra>0)addCoins(extra);
+ if(success&&result.mode==="level"&&result.level%10===0){
+  S.prestigePoints++;setTimeout(()=>toast("✨ Boss ödülü: +1 Prestij puanı"),600);
+ }
+ save();renderAll();
+ const actions=document.querySelector(".modalActions");
+ if(actions){
+  if(extra>0){
+   const row=document.querySelector(".rewardRow");
+   if(row)row.insertAdjacentHTML("beforeend",`<span class="reward">${isWeekend()?"🎉 Hafta sonu":"✨ Bonus"} +${fmt(extra)} coin</span>`);
+  }
+  actions.insertAdjacentHTML("beforeend",`
+   <button class="btn pink" onclick="shareScoreCard()">🖼️ Skor Kartını Paylaş / Partager</button>
+   <button class="btn orange" onclick="shareChallenge()">⚔️ Arkadaşına Meydan Oku</button>`);
+ }
+};
+
+injectUI();
+applyAccessibility();
+renderAll();
+drawGame();
+if(challengeSeed)setTimeout(()=>toast("⚔️ "+challengeFrom+" meydan okuması hazır"),700);
+})();
+
+</script>
+
+<script>
+/* MERGE CAT 1V1 DUEL */
+(function(){
+"use strict";
+const $id=id=>document.getElementById(id);
+S.duelStats=S.duelStats||{wins:0,losses:0,draws:0,streak:0,bestStreak:0};
+let Duel=null;
+const style=document.createElement("style");
+style.textContent=`
+ .duelCard{margin-top:12px;background:linear-gradient(135deg,#7c4dff,#ff5da2);color:#fff;border:0}
+ .duelCard .muted{color:rgba(255,255,255,.88)}
+ .duelPanel{display:none;margin-top:10px;padding:12px 14px}
+ .duelPanel.show{display:block}
+ .duelTop{display:flex;align-items:center;justify-content:space-between;gap:10px}
+ .duelSide{flex:1}.duelSide.right{text-align:right}
+ .duelName{font-weight:1000}.duelScore{font-size:28px;font-weight:1000;line-height:1}
+ .duelBar{height:12px;border-radius:99px;background:#ffd6e7;overflow:hidden;margin-top:10px}
+ .duelBar i{display:block;height:100%;background:linear-gradient(90deg,#51cf66,#94d82d);border-radius:99px;transition:width .35s}
+ .duelMeta{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:12px;font-weight:850;color:var(--muted)}
+`;
+document.head.appendChild(style);
+function duelStatsText(){
+ const d=S.duelStats;
+ return `🏆 ${d.wins} galibiyet • 💔 ${d.losses} mağlubiyet • 🔥 Seri ${d.streak}`;
+}
+function injectDuelUI(){
+ const alerts=$id("homeAlerts");
+ if(alerts&&!$id("duelHomeCard")){
+  alerts.insertAdjacentHTML("afterend",`
+   <div class="card duelCard" id="duelHomeCard">
+    <div style="display:flex;gap:12px;align-items:center">
+     <div style="font-size:44px">⚔️🐱</div>
+     <div class="grow"><b style="font-size:21px">1'E 1 DÜELLO</b>
+      <div class="muted">🇫🇷 Duel 1 contre 1 • 90 saniye, aynı kedi sırası, kombo yap rakibe saldır.</div>
+      <div class="muted" id="duelStatsText" style="margin-top:5px;font-weight:900">${duelStatsText()}</div>
+     </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px">
+     <button class="btn orange" onclick="startDuel()">⚡ Hızlı Maç</button>
+     <button class="btn light" onclick="shareChallenge()">👥 Arkadaşa Meydan Oku</button>
+    </div>
+   </div>`);
+ }
+ const objective=document.querySelector(".objective");
+ if(objective&&!$id("duelPanel")){
+  objective.insertAdjacentHTML("beforebegin",`
+   <div class="card duelPanel" id="duelPanel">
+    <div class="duelTop">
+     <div class="duelSide"><div class="duelName">🟢 Sen</div><div class="duelScore" id="duelMyScore">0</div></div>
+     <div style="text-align:center"><b style="font-size:20px">VS</b><div class="muted" id="duelTimer">90 sn</div></div>
+     <div class="duelSide right"><div class="duelName" id="duelRivalName">🔴 Rakip</div><div class="duelScore" id="duelRivalScore">0</div></div>
+    </div>
+    <div class="duelBar"><i id="duelBarFill" style="width:50%"></i></div>
+    <div class="duelMeta"><span id="duelMyMeta">🐱 Kombo x0</span><span id="duelDiff">Berabere</span><span id="duelRivalMeta">🐱 Kombo x0</span></div>
+   </div>`);
+ }
+}
+function pickRival(){
+ const rivals=(S.tournament&&S.tournament.rivals)||[];
+ const base=rivals.length?rivals[Math.floor(Math.random()*rivals.length)]:{name:"Parle Kedisi",avatar:"🐱",level:5};
+ const level=Math.max(1,(base.level||S.playerLevel||1)+Math.floor(Math.random()*5)-2);
+ return{name:base.name||"Rakip",avatar:base.avatar||"🐱",level,
+  skill:clamp(.82+level*.035+Math.random()*.22,.82,1.35)};
+}
+window.startDuel=function(){
+ const rival=pickRival();
+ Duel={rival,score:0,merges:0,highest:0,combo:0,maxCombo:0,
+  nextDrop:performance.now()+900,stunUntil:0,attackCooldown:0,finished:false};
+ startGame("duel");
+ toast("⚔️ Rakibin: "+rival.avatar+" "+rival.name+" • Seviye "+rival.level);
+};
+function renderDuelPanel(){
+ const panel=$id("duelPanel");if(!panel)return;
+ const show=!!(G&&G.mode==="duel"&&Duel);
+ panel.classList.toggle("show",show);
+ if(!show)return;
+ $id("duelMyScore").textContent=fmt(G.score);
+ $id("duelRivalScore").textContent=fmt(Duel.score);
+ $id("duelRivalName").textContent="🔴 "+Duel.rival.avatar+" "+Duel.rival.name;
+ $id("duelTimer").textContent=Math.max(0,Math.ceil(G.timeLeft))+" sn";
+ const total=Math.max(1,G.score+Duel.score);
+ $id("duelBarFill").style.width=clamp(G.score/total*100,4,96)+"%";
+ $id("duelMyMeta").textContent=CATS[G.highest].emoji+" Kombo x"+G.combo;
+ $id("duelRivalMeta").textContent=CATS[Duel.highest].emoji+" Kombo x"+Duel.combo;
+ const diff=G.score-Duel.score;
+ $id("duelDiff").textContent=diff===0?"Berabere":diff>0?"🟢 "+fmt(diff)+" öndesin":"🔴 "+fmt(-diff)+" geridesin";
+ const st=$id("duelStatsText");if(st)st.textContent=duelStatsText();
+}
+function rivalAttack(){
+ if(!G||G.ended||performance.now()<Duel.attackCooldown)return;
+ Duel.attackCooldown=performance.now()+9000;
+ toast("⚠️ Rakip saldırı gönderiyor!");
+ beep(220,.18,"sawtooth",.07);vibrate(70);
+ setTimeout(()=>{
+  if(!G||G.ended||G.mode!=="duel")return;
+  if(Math.random()<.55){
+   const cheese=makeCat(60+Math.random()*(W-120),86,0,"obstacle");
+   cheese.expiresAt=performance.now()+15000;cheese.vy=35;G.cats.push(cheese);
+   addFloat(W/2,150,"🧀 Rakip peynir gönderdi","#e03131");
+  }else{
+   const junk=makeCat(60+Math.random()*(W-120),86,Math.floor(Math.random()*2));
+   junk.vy=45;G.cats.push(junk);
+   addFloat(W/2,150,"🐾 Yaramaz kedi geldi","#e03131");
+  }
+ },850);
+}
+function updateRival(dt){
+ if(!G||G.mode!=="duel"||!Duel||G.paused||G.ended)return;
+ const now=performance.now();
+ if(now<Duel.nextDrop||now<Duel.stunUntil)return;
+ Duel.nextDrop=now+(1050+Math.random()*750)/Duel.rival.skill;
+ const mergeChance=clamp(.48+Duel.rival.skill*.18,0,.78);
+ if(Math.random()<mergeChance){
+  Duel.merges++;
+  Duel.combo=Math.random()<.42?Duel.combo+1:1;
+  Duel.maxCombo=Math.max(Duel.maxCombo,Duel.combo);
+  const level=clamp(Math.floor(Math.random()*4)+Math.floor(Duel.merges/9),0,8);
+  Duel.highest=Math.max(Duel.highest,Math.min(9,level+1));
+  Duel.score+=Math.floor((25+level*level*18)*(1+Duel.combo*.18)*Duel.rival.skill);
+  if(Duel.combo>=3||level>=5)rivalAttack();
+ }else{
+  Duel.combo=0;
+  Duel.score+=Math.floor(4*Math.random()*Duel.rival.skill);
+ }
+ renderDuelPanel();
+}
+const _modeConfig2=modeConfig;
+modeConfig=function(mode,level){
+ if(mode==="duel")return{mode,type:"score",target:999999,timeLimit:90,dropLimit:0,startCats:0,
+  seed:Math.floor(Math.random()*1000000000),label:"⚔️ 1'e 1: 90 saniyede rakipten yüksek skor yap"};
+ return _modeConfig2(mode,level);
+};
+const _startGame2=startGame;
+startGame=function(mode,level){
+ if(mode!=="duel")Duel=null;
+ _startGame2(mode,level);
+ renderDuelPanel();
+};
+const _updateGame2=updateGame;
+updateGame=function(dt){
+ _updateGame2(dt);
+ updateRival(dt);
+ if(G&&G.mode==="duel")renderDuelPanel();
+};
+const _updateHUD2=updateHUD;
+updateHUD=function(){_updateHUD2();renderDuelPanel()};
+const _mergeCats2=mergeCats;
+mergeCats=function(a,b){
+ const beforeHighest=G?G.highest:0;
+ _mergeCats2(a,b);
+ if(G&&G.mode==="duel"&&Duel&&!G.ended&&(G.combo>=3||G.highest>=6&&G.highest>beforeHighest)){
+  Duel.stunUntil=performance.now()+2600;
+  Duel.score=Math.max(0,Duel.score-120);
+  addFloat(W/2,150,"⚔️ Saldırın rakibi sersemletti","#2b8a3e");
+  toast("⚔️ Rakibe saldırı gönderdin");
+  renderDuelPanel();
+ }
+};
+function duelWinner(){
+ if(G.score!==Duel.score)return G.score>Duel.score?"win":"loss";
+ if(G.highest!==Duel.highest)return G.highest>Duel.highest?"win":"loss";
+ if(G.maxCombo!==Duel.maxCombo)return G.maxCombo>Duel.maxCombo?"win":"loss";
+ return "draw";
+}
+const _endGame2=endGame;
+endGame=function(success){
+ if(!G||G.mode!=="duel"||!Duel||Duel.finished)return _endGame2(success);
+ Duel.finished=true;
+ const timeUp=G.timeLeft<=.15;
+ const result=timeUp?duelWinner():"loss";
+ _endGame2(result==="win");
+ const d=S.duelStats;
+ if(result==="win"){d.wins++;d.streak++;d.bestStreak=Math.max(d.bestStreak,d.streak)}
+ else if(result==="loss"){d.losses++;d.streak=0}
+ else{d.draws++;d.streak=0}
+ save();renderDuelPanel();
+ const title=document.querySelector("#modalBox h2");
+ if(title)title.textContent=result==="win"?"🏆 Düelloyu Kazandın!":result==="draw"?"🤝 Berabere!":"💔 Düelloyu Kaybettin";
+ const actions=document.querySelector(".modalActions");
+ if(actions){
+  actions.insertAdjacentHTML("afterbegin",`
+   <div class="card" style="margin:0 0 4px;text-align:left">
+    <b>⚔️ Sen ${fmt(G.score)} — ${fmt(Duel.score)} ${Duel.rival.avatar} ${Duel.rival.name}</b>
+    <div class="muted">En yüksek kediler: ${CATS[G.highest].emoji} / ${CATS[Duel.highest].emoji} • En iyi kombolar: x${G.maxCombo} / x${Duel.maxCombo}</div>
+    <div class="muted">${duelStatsText()}</div>
+   </div>
+   <button class="btn big" onclick="closeModal();startDuel()">🔁 Rövanş</button>`);
+ }
+};
+injectDuelUI();
+renderDuelPanel();
+})();
+
+</script>
+</body>
+</html>
