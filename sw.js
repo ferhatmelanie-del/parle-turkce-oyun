@@ -1,5 +1,5 @@
 /* Parle Türkçe - APK / PWA hazırlığı */
-const CACHE = "parle-turkce-v71";
+const CACHE = "parle-turkce-v73";
 const CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (event) => {

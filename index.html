@@ -1212,6 +1212,14 @@ body.chatOff #chatFab,body.chatOff #chatPreview,body.chatOff #chatGameBtn{displa
 }
 
 
+
+/* ===== v73 En az 30 aktif kadın bot ===== */
+.avatar{overflow:hidden}
+.avatar svg,.chatMiniAvatar svg,#chatAvatar svg{width:100%;height:100%;display:block;border-radius:50%}
+.botBadge{display:inline-block;vertical-align:2px;margin-left:5px;padding:2px 7px;border-radius:999px;background:linear-gradient(135deg,#ec4899,#7c3aed);color:#fff;font-size:10.5px;font-weight:950;letter-spacing:.2px;box-shadow:0 4px 12px rgba(236,72,153,.35)}
+.player{align-items:flex-start}
+.player>div:nth-child(2){flex:1;min-width:0}
+.player button{flex:0 1 118px}
 /* ===== v71 Burç seçimi + güncel günlük burç yorumu ===== */
 .zodiacGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
 .zodiacBtn{min-height:76px;padding:9px 4px;border-radius:17px;background:linear-gradient(160deg,#2b3d63,#1a2947);border:2px solid rgba(255,255,255,.10);box-shadow:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15}
@@ -1305,7 +1313,7 @@ body.chatOff #chatFab,body.chatOff #chatPreview,body.chatOff #chatGameBtn{displa
   <p class="horoscopeSourceLine">✨ <span data-tr="Günlük burç kaynağı" data-fr="Source de l'horoscope du jour">Günlük burç kaynağı</span> : <a href="https://sigastra.com" target="_blank" rel="noopener">Sigastra</a></p>
 
   <div class="menuGroup"><div class="menuGroupTitle"><span data-tr="🎮 Oyunlar" data-fr="🎮 Jeux">🎮 Oyunlar</span></div><div class="menuGrid"><button class="modeBtn" data-mode="dart" onclick="enterMode('dart')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="40" cy="52" r="31" fill="#fff"/><circle cx="40" cy="52" r="24" fill="#e5484d"/><circle cx="40" cy="52" r="17" fill="#fff"/><circle cx="40" cy="52" r="10" fill="#e5484d"/><circle cx="40" cy="52" r="4.5" fill="#ffd84d"/><path d="M82 14 L47 45" stroke="#ffd84d" stroke-width="5" stroke-linecap="round"/><path d="M82 14 L70 12 L76 24 Z" fill="#22d3ee"/><path d="M82 14 L84 26 L72 20 Z" fill="#f472b6"/></svg></span><span class="modeTxt"><b data-tr="Dart" data-fr="Fléchettes">Dart</b><small data-tr="Doğru cevaba dart at" data-fr="Lance sur la bonne réponse">Doğru cevaba dart at</small></span></button><button class="modeBtn" data-mode="kelime" onclick="enterMode('kelime')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><rect x="14" y="26" width="36" height="48" rx="7" fill="#fff" transform="rotate(-8 32 50)"/><path d="M22 42h20M22 52h20M22 62h13" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/><rect x="42" y="18" width="36" height="48" rx="7" fill="#ffd84d" transform="rotate(7 60 42)"/><path d="M51 34h18M51 44h18" stroke="#b45309" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="58" r="17" fill="#bae6fd" fill-opacity=".55" stroke="#fff" stroke-width="6"/><path d="M72 70 L86 84" stroke="#f59e0b" stroke-width="9" stroke-linecap="round"/></svg></span><span class="modeTxt"><b data-tr="Kelime Avı" data-fr="Chasse aux Mots">Kelime Avı</b><small data-tr="Doğru kartı seç" data-fr="Choisis la bonne carte">Doğru kartı seç</small></span></button><button class="modeBtn" data-mode="cumle" onclick="enterMode('cumle')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><rect x="13" y="16" width="54" height="64" rx="9" fill="#fff"/><path d="M24 32h32M24 44h32" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/><rect x="24" y="54" width="21" height="8" rx="4" fill="#ffd84d"/><path d="M50 58h7" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/><path d="M62 80 L84 36 L92 44 L70 84 L58 88 Z" fill="#fbbf24"/><path d="M84 36 L92 44 L88 32 Z" fill="#f472b6"/><path d="M62 80 L70 84 L58 88 Z" fill="#334155"/></svg></span><span class="modeTxt"><b data-tr="Cümleyi Tamamla" data-fr="Complète">Cümleyi Tamamla</b><small data-tr="Eksik kelimeyi harflerle bul" data-fr="Trouve le mot avec les lettres">Eksik kelimeyi harflerle bul</small></span></button><button class="modeBtn" data-mode="dinle" onclick="enterMode('dinle')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M20 66V50a28 28 0 0 1 56 0v16" fill="none" stroke="#ffb020" stroke-width="9" stroke-linecap="round"/><rect x="11" y="56" width="17" height="28" rx="8" fill="#f97316"/><rect x="68" y="56" width="17" height="28" rx="8" fill="#f97316"/><circle cx="76" cy="22" r="14" fill="#fff"/><path d="M70 16a8 8 0 0 1 0 12M76 13a12 12 0 0 1 0 18" fill="none" stroke="#0ea5e9" stroke-width="3.5" stroke-linecap="round"/></svg></span><span class="modeTxt"><b data-tr="Dinle ve Bul" data-fr="Écoute">Dinle ve Bul</b><small data-tr="Dinle, anlamını seç" data-fr="Écoute et choisis le sens">Dinle, anlamını seç</small></span></button><button class="modeBtn" data-mode="dinresim" onclick="enterMode('dinresim')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M26 42V34a22 22 0 0 1 44 0v8" fill="none" stroke="#38bdf8" stroke-width="8" stroke-linecap="round"/><rect x="18" y="36" width="15" height="23" rx="7" fill="#2563eb"/><rect x="63" y="36" width="15" height="23" rx="7" fill="#2563eb"/><rect x="10" y="62" width="23" height="25" rx="5" fill="#fff"/><path d="M16 70l3-5 3 4h4l3-4 3 5a8 8 0 1 1-16 0Z" fill="#fb923c"/><rect x="37" y="62" width="23" height="25" rx="5" fill="#fef3c7"/><circle cx="48" cy="76" r="7" fill="#e5484d"/><path d="M48 69c1-4 5-5 7-4-1 4-4 5-7 4Z" fill="#22c55e"/><rect x="64" y="62" width="23" height="25" rx="5" fill="#e0f2fe"/><circle cx="75" cy="72" r="5" fill="#ffd84d"/><path d="M66 87l6-8 5 5 4-4 5 7Z" fill="#14b8a6"/></svg></span><span class="modeTxt"><b data-tr="Dinle, Resim Bul" data-fr="Écoute Image">Dinle, Resim Bul</b><small data-tr="Dinle, doğru resmi bul" data-fr="Écoute et trouve l'image">Dinle, doğru resmi bul</small></span></button><button class="modeBtn" data-mode="resim" onclick="enterMode('resim')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><rect x="13" y="17" width="70" height="56" rx="9" fill="#bae6fd" stroke="#ffd84d" stroke-width="6"/><circle cx="68" cy="32" r="7" fill="#ffd84d"/><path d="M16 70l18-20 13 13 10-10 23 17Z" fill="#14b8a6"/><path d="M31 43l4-8 5 6h7l5-6 4 8a13 13 0 1 1-25 0Z" fill="#fb923c"/><circle cx="38" cy="50" r="2" fill="#1e293b"/><circle cx="48" cy="50" r="2" fill="#1e293b"/><path d="M34 84h28" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg></span><span class="modeTxt"><b data-tr="Yazıdan Resim Bul" data-fr="Image">Yazıdan Resim Bul</b><small data-tr="Oku, doğru resmi bul" data-fr="Lis et trouve l'image">Oku, doğru resmi bul</small></span></button></div></div><div class="menuGroup"><div class="menuGroupTitle"><span data-tr="⭐ Macera" data-fr="⭐ Aventure">⭐ Macera</span></div><div class="menuGrid"><button class="modeBtn bonusBtn" data-mode="bonus" onclick="enterMode('bonus')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M14 82c16-2 12-18 26-20s16-14 30-15" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11"/><path d="M48 8l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2Z" fill="#ffd84d" stroke="#f59e0b" stroke-width="3" stroke-linejoin="round"/><path d="M20 58c-6-8-20-2-14 8 3 6 14 11 14 11s11-5 14-11c6-10-8-16-14-8Z" fill="#f472b6"/><path d="M76 62c-4-6-15-2-11 6 2 5 11 9 11 9s9-4 11-9c4-8-7-12-11-6Z" fill="#e5484d"/></svg></span><span class="modeTxt"><b data-tr="Bonus Yolculuk" data-fr="Bonus Voyage">Bonus Yolculuk</b><small data-tr="Can, XP, karışık sorular" data-fr="Cœurs, XP, exercices mélangés">Can, XP, karışık sorular</small></span></button><button class="modeBtn coopBtn" data-mode="yikim" onclick="enterMode('yikim')"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="20" cy="18" r="10" fill="#ffd84d"/><path d="M12 58l18-16 18 16v24H34V66H26v16H12Z" fill="#fff"/><path d="M8 58l22-20 22 20" fill="none" stroke="#7f1d1d" stroke-width="7" stroke-linecap="round"/><path d="M66 82V58" stroke="#14532d" stroke-width="7" stroke-linecap="round"/><circle cx="66" cy="46" r="17" fill="#22c55e"/><path d="M78 12l3 9 9-3-6 8 8 5-10 2 2 10-8-7-6 8-1-10-10 1 7-8-8-6 10-1Z" fill="#fb923c" stroke="#fff" stroke-width="2"/></svg></span><span class="modeTxt"><b id="coopModeTitle">Ortak Yıkım</b>
-    <small id="coopModeSub">10 bölüm, cevaplar vidalarda</small></span></button></div></div><div class="menuGroup"><div class="menuGroupTitle"><span data-tr="📚 Öğrenme" data-fr="📚 Apprentissage">📚 Öğrenme</span></div><div class="menuGrid"><button class="modeBtn" data-mode="ogren" onclick="openLearn()"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M48 34C38 26 24 24 14 28v42c10-4 24-2 34 6 10-8 24-10 34-6V28c-10-4-24-2-34 6Z" fill="#fff"/><path d="M48 34v42" stroke="#cbd5e1" stroke-width="4"/><path d="M48 12l34 13-34 13L14 25Z" fill="#1e293b"/><path d="M34 32v12c0 6 28 6 28 0V32l-14 6Z" fill="#334155"/><path d="M82 25v18" stroke="#ffd84d" stroke-width="5" stroke-linecap="round"/><circle cx="82" cy="47" r="5" fill="#ffd84d"/><rect x="20" y="52" width="17" height="17" rx="4" fill="#e5484d"/><text x="28.5" y="65" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Arial">A</text><rect x="59" y="52" width="17" height="17" rx="4" fill="#0ea5e9"/><text x="67.5" y="65" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Arial">1</text></svg></span><span class="modeTxt"><b data-tr="Öğren" data-fr="Apprendre">Öğren</b><small data-tr="Harfler, sayılar, hayvanlar, renkler" data-fr="Lettres, nombres, animaux, couleurs">Harfler, sayılar, hayvanlar, renkler</small></span></button><button class="modeBtn" data-mode="hikaye" onclick="openStory()"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="78" cy="18" r="10" fill="#ffd84d"/><circle cx="83" cy="15" r="9" fill="#16294d"/><path d="M18 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff"/><rect x="39" y="34" width="18" height="30" fill="#e2e8f0"/><rect x="29" y="42" width="12" height="22" fill="#cbd5e1"/><rect x="55" y="42" width="12" height="22" fill="#cbd5e1"/><path d="M48 18l10 16H38Z" fill="#e5484d"/><path d="M35 30l8 12H27Z" fill="#f472b6"/><path d="M61 30l8 12H53Z" fill="#f472b6"/><path d="M44 64v-9a4 4 0 0 1 8 0v9Z" fill="#7c3aed"/><path d="M48 70c-9-7-22-8-32-5v20c10-3 23-2 32 5 9-7 22-8 32-5V65c-10-3-23-2-32 5Z" fill="#fff"/><path d="M48 70v20" stroke="#cbd5e1" stroke-width="4"/></svg></span><span class="modeTxt"><b data-tr="Hikayeler" data-fr="Histoires">Hikayeler</b><small data-tr="60 masal, iki dil birlikte" data-fr="60 histoires, deux langues">60 masal, iki dil birlikte</small></span></button><button class="modeBtn libraryBtn" data-mode="kitaplik" onclick="openLibrary('poems','scrMode')"><span class="modePic" aria-hidden="true">📚</span><span class="modeTxt"><b data-tr="Kitaplık: Şiir &amp; Kitap" data-fr="Bibliothèque : poèmes &amp; livres">Kitaplık: Şiir &amp; Kitap</b><small data-tr="50 şiir · 50 mini kitap · iki dil birlikte" data-fr="50 poèmes · 50 mini-livres · deux langues">50 şiir · 50 mini kitap · iki dil birlikte</small></span></button></div></div><p class="verLine">◆ Parle Türkçe · v71 ◆</p>
+    <small id="coopModeSub">10 bölüm, cevaplar vidalarda</small></span></button></div></div><div class="menuGroup"><div class="menuGroupTitle"><span data-tr="📚 Öğrenme" data-fr="📚 Apprentissage">📚 Öğrenme</span></div><div class="menuGrid"><button class="modeBtn" data-mode="ogren" onclick="openLearn()"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><path d="M48 34C38 26 24 24 14 28v42c10-4 24-2 34 6 10-8 24-10 34-6V28c-10-4-24-2-34 6Z" fill="#fff"/><path d="M48 34v42" stroke="#cbd5e1" stroke-width="4"/><path d="M48 12l34 13-34 13L14 25Z" fill="#1e293b"/><path d="M34 32v12c0 6 28 6 28 0V32l-14 6Z" fill="#334155"/><path d="M82 25v18" stroke="#ffd84d" stroke-width="5" stroke-linecap="round"/><circle cx="82" cy="47" r="5" fill="#ffd84d"/><rect x="20" y="52" width="17" height="17" rx="4" fill="#e5484d"/><text x="28.5" y="65" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Arial">A</text><rect x="59" y="52" width="17" height="17" rx="4" fill="#0ea5e9"/><text x="67.5" y="65" text-anchor="middle" font-size="13" font-weight="900" fill="#fff" font-family="Arial">1</text></svg></span><span class="modeTxt"><b data-tr="Öğren" data-fr="Apprendre">Öğren</b><small data-tr="Harfler, sayılar, hayvanlar, renkler" data-fr="Lettres, nombres, animaux, couleurs">Harfler, sayılar, hayvanlar, renkler</small></span></button><button class="modeBtn" data-mode="hikaye" onclick="openStory()"><span class="modePic" aria-hidden="true"><svg viewBox="0 0 96 96"><circle cx="78" cy="18" r="10" fill="#ffd84d"/><circle cx="83" cy="15" r="9" fill="#16294d"/><path d="M18 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff"/><rect x="39" y="34" width="18" height="30" fill="#e2e8f0"/><rect x="29" y="42" width="12" height="22" fill="#cbd5e1"/><rect x="55" y="42" width="12" height="22" fill="#cbd5e1"/><path d="M48 18l10 16H38Z" fill="#e5484d"/><path d="M35 30l8 12H27Z" fill="#f472b6"/><path d="M61 30l8 12H53Z" fill="#f472b6"/><path d="M44 64v-9a4 4 0 0 1 8 0v9Z" fill="#7c3aed"/><path d="M48 70c-9-7-22-8-32-5v20c10-3 23-2 32 5 9-7 22-8 32-5V65c-10-3-23-2-32 5Z" fill="#fff"/><path d="M48 70v20" stroke="#cbd5e1" stroke-width="4"/></svg></span><span class="modeTxt"><b data-tr="Hikayeler" data-fr="Histoires">Hikayeler</b><small data-tr="60 masal, iki dil birlikte" data-fr="60 histoires, deux langues">60 masal, iki dil birlikte</small></span></button><button class="modeBtn libraryBtn" data-mode="kitaplik" onclick="openLibrary('poems','scrMode')"><span class="modePic" aria-hidden="true">📚</span><span class="modeTxt"><b data-tr="Kitaplık: Şiir &amp; Kitap" data-fr="Bibliothèque : poèmes &amp; livres">Kitaplık: Şiir &amp; Kitap</b><small data-tr="50 şiir · 50 mini kitap · iki dil birlikte" data-fr="50 poèmes · 50 mini-livres · deux langues">50 şiir · 50 mini kitap · iki dil birlikte</small></span></button></div></div><p class="verLine">◆ Parle Türkçe · v73 ◆</p>
 </section>
 
 
@@ -2171,6 +2179,88 @@ function difficultyLabel(d){
     :featureText("🟠 Orta","🟠 Moyen");
 }
 function difficultySeconds(d){return d==="kolay"?30:d==="zor"?12:20;}
+
+/* ===== v73 Aktif botlar: 36 kadın profili, her an 30 aktif, bot olduğu açıkça yazılı ===== */
+const BOT_NAMES=[
+ ["elif","Elif","Yılmaz"],["zeynep","Zeynep","Arslan"],["deniz","Deniz","Aksoy"],["selin","Selin","Kaya"],
+ ["merve","Merve","Şahin"],["ayse","Ayşe","Demir"],["fatma","Fatma","Çelik"],["emine","Emine","Koç"],
+ ["hatice","Hatice","Aydın"],["zeliha","Zeliha","Öztürk"],["esra","Esra","Kurt"],["busra","Büşra","Erdoğan"],
+ ["kubra","Kübra","Şimşek"],["gamze","Gamze","Aslan"],["pinar","Pınar","Güneş"],["seda","Seda","Kılıç"],
+ ["tugba","Tuğba","Avcı"],["yasemin","Yasemin","Polat"],
+ ["lea","Léa","Martin"],["chloe","Chloé","Dubois"],["emma","Emma","Leroy"],["camille","Camille","Petit"],
+ ["manon","Manon","Bernard"],["jade","Jade","Moreau"],["louise","Louise","Laurent"],["alice","Alice","Simon"],
+ ["anna","Anna","Michel"],["lina","Lina","Lefèvre"],["mia","Mia","Leroux"],["rose","Rose","David"],
+ ["ambre","Ambre","Bertrand"],["julia","Julia","Morel"],["sophie","Sophie","Fournier"],["claire","Claire","Girard"],
+ ["julie","Julie","Bonnet"],["sarah","Sarah","Dupont"]
+];
+const BOT_PROFILES=BOT_NAMES.map(function(n,i){
+ const zodiacs=["aries","taurus","gemini","cancer","leo","virgo","libra","scorpio","sagittarius","capricorn","aquarius","pisces"];
+ const emojis=["🌸","🦁","🐬","🦋","🌙","🌻","🦉","🐰","🦄","🐼","⭐","🍀","🌈","🦊","🐱","🌺","💎","🎀"];
+ const hairs=["#3b2314","#171717","#6b3a1f","#8a4b16","#241016","#a16207","#4a2c14","#d6a419","#7c2d12","#2f1b12","#5b21b6","#9a3412"];
+ const skins=["#f2c29b","#e8b08a","#ffd7b3","#f6c79b","#eab892","#ffe0bd","#f3c6a5","#ffdcb8","#eec39f","#f7cfb0"];
+ const bgs=["#7c3aed","#dc2626","#0284c7","#db2777","#334155","#16a34a","#7c2d12","#9333ea","#ca8a04","#0f766e","#be123c","#1d4ed8"];
+ const tops=["#ec4899","#f59e0b","#14b8a6","#8b5cf6","#ef4444","#f97316","#eab308","#06b6d4","#22c55e","#f43f5e","#3b82f6","#a855f7"];
+ const styles=["long","curly","bob","bun"];
+ const titles=[["Kelime Yıldızı","Étoile des mots"],["Cesur Oyuncu","Joueuse courageuse"],["Hızlı Düşünür","Esprit rapide"],
+  ["Cümle Ustası","Maîtresse des phrases"],["Yeni Gezgin","Nouvelle voyageuse"],["Kelime Dostu","Amie des mots"],
+  ["Bilge Oyuncu","Joueuse sage"],["Şampiyon Adayı","Future championne"],["Neşeli Oyuncu","Joueuse joyeuse"],
+  ["Sakin Güç","Force tranquille"],["Dil Gezgini","Voyageuse des langues"],["Parlak Zihin","Esprit brillant"]];
+ return {id:"bot-"+n[0],name:n[1],surname:n[2],origin:i<18?"tr":"fr",zodiac:zodiacs[i%12],
+  skill:.42+((i*13)%55)/100,emoji:emojis[i%emojis.length],hair:hairs[i%hairs.length],skin:skins[i%skins.length],
+  bg:bgs[i%bgs.length],top:tops[(i+5)%tops.length],style:styles[i%styles.length],
+  titleTr:titles[i%titles.length][0],titleFr:titles[i%titles.length][1]};
+});
+function botById(id){return BOT_PROFILES.find(b=>b.id===id)||null;}
+function botFullName(b){return b?(b.name+" "+b.surname).trim():"Parle";}
+const BOT_AVATAR_CACHE={};
+function botAvatarHtml(b){
+ if(!b)return "🤖";
+ if(BOT_AVATAR_CACHE[b.id])return BOT_AVATAR_CACHE[b.id];
+ const hairBack=b.style==="curly"
+  ?'<circle cx="28" cy="38" r="17" fill="'+b.hair+'"/><circle cx="72" cy="38" r="17" fill="'+b.hair+'"/><circle cx="24" cy="58" r="14" fill="'+b.hair+'"/><circle cx="76" cy="58" r="14" fill="'+b.hair+'"/><circle cx="50" cy="24" r="20" fill="'+b.hair+'"/>'
+  :b.style==="bob"
+  ?'<path d="M24 78V42c0-18 11-29 26-29s26 11 26 29v36c-8-5-14-7-26-7s-18 2-26 7z" fill="'+b.hair+'"/>'
+  :b.style==="bun"
+  ?'<circle cx="50" cy="13" r="11" fill="'+b.hair+'"/><path d="M27 66V42c0-17 10-28 23-28s23 11 23 28v24c-7-4-14-6-23-6s-16 2-23 6z" fill="'+b.hair+'"/>'
+  :'<path d="M22 92V44c0-19 12-31 28-31s28 12 28 31v48c-9-6-17-8-28-8s-19 2-28 8z" fill="'+b.hair+'"/>';
+ return BOT_AVATAR_CACHE[b.id]='<svg viewBox="0 0 100 100" role="img" aria-label="'+esc(botFullName(b))+' bot avatarı">'
+  +'<rect width="100" height="100" fill="'+b.bg+'"/><circle cx="82" cy="18" r="17" fill="#ffffff" opacity=".16"/><circle cx="14" cy="84" r="20" fill="#ffffff" opacity=".12"/>'
+  +hairBack
+  +'<rect x="43" y="61" width="14" height="15" rx="6" fill="'+b.skin+'"/>'
+  +'<path d="M20 100c3-17 14-25 30-25s27 8 30 25z" fill="'+b.top+'"/><path d="M38 78c4 5 8 7 12 7s8-2 12-7l-4 12H42z" fill="#ffffff" opacity=".22"/>'
+  +'<ellipse cx="50" cy="45" rx="19" ry="23" fill="'+b.skin+'"/>'
+  +'<path d="M31 43c1-16 8-25 19-25s18 9 19 25c-6-9-12-13-19-13s-13 4-19 13z" fill="'+b.hair+'"/>'
+  +'<circle cx="30" cy="55" r="3" fill="#ffd84d"/><circle cx="70" cy="55" r="3" fill="#ffd84d"/>'
+  +'<path d="M38 43q4-3 8 0M54 43q4-3 8 0" stroke="#4a2c14" stroke-width="2" fill="none" stroke-linecap="round"/>'
+  +'<circle cx="42" cy="49" r="2.4" fill="#231815"/><circle cx="58" cy="49" r="2.4" fill="#231815"/>'
+  +'<path d="M50 50v6q-2 2-4 1" stroke="#c98a63" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+  +'<ellipse cx="37" cy="58" rx="5" ry="3" fill="#fb7185" opacity=".45"/><ellipse cx="63" cy="58" rx="5" ry="3" fill="#fb7185" opacity=".45"/>'
+  +'<path d="M42 62q8 7 16 0q-3 7-8 7t-8-7z" fill="#be3455"/>'
+  +'<circle cx="50" cy="84" r="3.2" fill="#ffd84d"/></svg>';
+}
+function activeBotPlayers(){
+ const bucket=Math.floor(Date.now()/240000);
+ const rnd=seeded(hashCode("aktif-botlar-"+bucket));
+ const list=BOT_PROFILES.slice();
+ for(let i=list.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[list[i],list[j]]=[list[j],list[i]];}
+ const modes=["dart","kelime","cumle","dinle","dinresim","resim","bonus","yikim"];
+ return list.slice(0,30).map((b,i)=>{
+  const otherMode=modes[(bucket+i*3)%modes.length];
+  const status=i<20?"lobby":i<24?"menu":i<27?"learn":"story";
+  const botMode=i<12?(mode||"dart"):otherMode;
+  return [b.id,{name:b.name,surname:b.surname,origin:b.origin,zodiac:b.zodiac,mode:botMode,status:status,
+   category:1+((bucket+i)%6),lastSeen:now(),isBot:true,botId:b.id,skill:b.skill,photo:"",
+   cosmetics:{frame:"gold",emoji:b.emoji,titleTr:b.titleTr,titleFr:b.titleFr}}];
+ });
+}
+function chooseBotDifficulty(botId){
+ const b=botById(botId);
+ if(!b||match||sentInvite||inviteSending||acceptingInvite||hostEntering)return;
+ pendingPlay={type:"bot",source:"lobby",botId:b.id,toName:botFullName(b)};
+ sfx("tap");paintDifficultyPanel();
+ const panel=$("diffPanel");
+ if(panel&&panel.scrollIntoView)panel.scrollIntoView({behavior:"smooth",block:"center"});
+}
 function paintDifficultyPanel(){
   const panel=$("diffPanel"),rpanel=$("rematchDiffPanel");
   const showLobby=!!pendingPlay&&pendingPlay.source!=="result";
@@ -2188,9 +2278,10 @@ function paintDifficultyPanel(){
     sub=featureText("Kolay 30 sn, Orta 20 sn, Zor 12 sn. Süre bitmeden cevapla!",
       "Facile 30 s, Moyen 20 s, Difficile 12 s. Réponds avant la fin du temps !");
   }else if(pendingPlay.type==="bot"){
-    title=featureText("🤖 Parle ile oyna: zorluk seç","🤖 Avec Parle : choisis la difficulté");
-    sub=featureText("Kolayda Parle yavaş ve daha çok hata yapar. Zorda hızlı ve güçlüdür, süren de 12 sn olur.",
-      "En facile, Parle est lent et se trompe plus. En difficile, il est rapide et fort, et tu as 12 s.");
+    const botName=pendingPlay.toName||"Parle";
+    title=featureText("🤖 "+botName+" ile oyna: zorluk seç","🤖 Avec "+botName+" : choisis la difficulté");
+    sub=featureText("Kolayda "+botName+" yavaş ve daha çok hata yapar. Zorda hızlı ve güçlüdür, süren de 12 sn olur.",
+      "En facile, "+botName+" est lente et se trompe plus. En difficile, elle est rapide et forte, et tu as 12 s.");
   }else{
     title=featureText("🤝 Eşleşme: zorluğu sen seç","🤝 Match : c'est toi qui choisis la difficulté");
     sub=featureText(pendingPlay.toName+" daveti kabul ederse ikiniz de bu zorlukla oynarsınız. Kolay 30 sn, Orta 20 sn, Zor 12 sn.",
@@ -2225,7 +2316,7 @@ async function chooseDifficulty(d){
   if(!p)return;
   sfx("tap");
   if(p.type==="solo"){startSolo();return;}
-  if(p.type==="bot"){startBot();return;}
+  if(p.type==="bot"){startBot(botById(p.botId));return;}
   if(p.type==="online"){
     const ok=await sendInvite(p.toId,p.toName,p.toOrigin,!!p.isRematch);
     if(p.fromSuggestion&&ok&&sentInvite)showNotifyToast("🎮 İstek gönderildi / Demande envoyée",p.toName+" bekleniyor…");
@@ -2339,6 +2430,7 @@ function canSuggestPlayer(id,p){
   if(!myName||match||sentInvite||pendingPlay||inviteSending||acceptingInvite||hostEntering||document.hidden)return false;
   if(!["lobby","menu","story","learn","result"].includes(curStatus))return false;
   if(!p||!["lobby","menu","story","learn","result"].includes(p.status))return false;
+  if(p.isBot&&(curStatus!=="lobby"||Date.now()-(+lsGet("pt_bot_suggest_at")||0)<21600000))return false;
   if(suggestionTarget&&suggestionTarget.id===id)return false;
   const inc=Object.values(invitesCache||{}).some(v=>v&&v.from===id&&v.to===me&&v.status==="pending"&&inviteFresh(v,now()));
   if(inc)return false;
@@ -2350,14 +2442,15 @@ function showPlayerSuggestion(id,p){
   const name=((p.name||"")+" "+(p.surname||"")).trim()||"Yeni oyuncu";
   const sugMode=p.status==="lobby"&&MODE_TITLES[p.mode]?p.mode:(mode||"dart");
   const sugCat=p.status==="lobby"&&p.category>=1&&p.category<=6?p.category:(category||2);
-  suggestionTarget={id:id,name:name,origin:p.origin||"",mode:sugMode,category:sugCat};
+  suggestionTarget={id:id,name:name,origin:p.origin||"",mode:sugMode,category:sugCat,isBot:!!p.isBot,botId:p.botId||id};
   const box=$("suggestBox");if(!box){suggestionTarget=null;return false;}
-  box.innerHTML='<div class="suggestToast" role="status"><b>🎮 '+esc(name)+' ile oynamak ister misin?</b>'
+  box.innerHTML='<div class="suggestToast" role="status"><b>🎮 '+esc(name)+(p.isBot?' 🤖 Bot':'')+' ile oynamak ister misin?</b>'
     +'<div class="muted">Tu veux jouer avec '+esc(name)+' ? • '+flag(p.origin)+esc(notifyPlace(p))+'</div>'
     +'<div class="muted" style="font-weight:800;color:#bbf7d0">'+esc(MODE_TITLES[sugMode]||sugMode)+' • '+esc(catLabel(sugCat))+'</div>'
     +'<div class="suggestBtns"><button class="suggestPlay" onclick="acceptSuggestion()">✅ Oyna / Jouer</button>'
     +'<button class="btn2" onclick="dismissSuggestion()">⏰ Şimdi değil / Pas maintenant</button></div></div>';
   setSuggestCooldown(id,20*60000);
+  if(p.isBot)lsSet("pt_bot_suggest_at",String(Date.now()));
   sfx("newPlayer");
   try{if(navigator.vibrate)navigator.vibrate([100,50,100]);}catch(e){}
   clearTimeout(suggestionTimer);
@@ -2382,23 +2475,27 @@ async function acceptSuggestion(){
   $("lobbyTitle").textContent=modeTitle(mode);
   if(!wasLobby||prevMode!==mode)await enterMode(mode);
   if(match||sentInvite||pendingPlay||inviteSending||acceptingInvite||hostEntering||!$("scrLobby").classList.contains("on"))return;
-  pendingPlay={type:"online",source:"lobby",toId:t.id,toName:t.name,toOrigin:t.origin,fromSuggestion:true};
+  pendingPlay=t.isBot?{type:"bot",source:"lobby",botId:t.botId,toName:t.name,fromSuggestion:true}
+    :{type:"online",source:"lobby",toId:t.id,toName:t.name,toOrigin:t.origin,fromSuggestion:true};
   paintDifficultyPanel();
   const panel=$("diffPanel");
   if(panel&&panel.scrollIntoView)panel.scrollIntoView({behavior:"smooth",block:"center"});
   showNotifyToast(featureText("🤝 Eşleşme","🤝 Match"),
-    featureText("Zorluğu seç, istek "+t.name+" kişisine gönderilsin","Choisis la difficulté pour envoyer la demande à "+t.name));
+    t.isBot?featureText("Zorluğu seç, "+t.name+" ile maç başlasın","Choisis la difficulté pour jouer avec "+t.name)
+    :featureText("Zorluğu seç, istek "+t.name+" kişisine gönderilsin","Choisis la difficulté pour envoyer la demande à "+t.name));
 }
 function trySuggestFromActive(active){
   if(suggestionTarget||match||sentInvite||pendingPlay||inviteSending||acceptingInvite||hostEntering)return false;
   const candidates=[...active.entries()]
     .filter(([id,p])=>canSuggestPlayer(id,p))
-    .sort((a,b)=>placeRank(a[1])-placeRank(b[1]));
+    .sort((a,b)=>placeRank(a[1])-placeRank(b[1])||((a[1].isBot?1:0)-(b[1].isBot?1:0)));
   if(!candidates.length)return false;
   return showPlayerSuggestion(candidates[0][0],candidates[0][1]);
 }
 function checkNewPlayers(players){
   if(!myName||curStatus==="idle")return;
+  players=Object.assign({},players||{});
+  activeBotPlayers().forEach(([id,p])=>{players[id]=p;});
   const nowTs=now(),active=new Map();
   Object.entries(players||{}).forEach(([id,p])=>{
     if(id!==me&&p&&["lobby","menu","story","learn","result","invited","match"].includes(p.status)&&(nowTs-(p.lastSeen||0)<90000))active.set(id,p);
@@ -2412,14 +2509,14 @@ function checkNewPlayers(players){
   const fresh=[];
   active.forEach((p,id)=>{
     const seen=knownActivePlayers.get(id);
-    if(!seen||nowTs-seen>180000)fresh.push([id,p]);
+    if((!seen||nowTs-seen>180000)&&!p.isBot)fresh.push([id,p]);
     knownActivePlayers.set(id,nowTs);
   });
   knownActivePlayers.forEach((seen,id)=>{if(nowTs-seen>600000)knownActivePlayers.delete(id);});
   if(pendingPlay||inviteSending||acceptingInvite||hostEntering)return;
   let alertList=fresh.slice(0,5);
   if(fresh.length&&!suggestionTarget){
-    const cand=fresh.filter(([id,p])=>canSuggestPlayer(id,p)).sort((a,b)=>placeRank(a[1])-placeRank(b[1]))[0];
+    const cand=fresh.filter(([id,p])=>canSuggestPlayer(id,p)).sort((a,b)=>placeRank(a[1])-placeRank(b[1])||((a[1].isBot?1:0)-(b[1].isBot?1:0)))[0];
     if(cand&&showPlayerSuggestion(cand[0],cand[1]))alertList=alertList.filter(x=>x[0]!==cand[0]);
   }
   alertNewPlayers(alertList);
@@ -2481,6 +2578,7 @@ function renderLeaders(players){
 }
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&myName&&curStatus!=="idle")sendPresence();});
 let lobbyBusy=false;
+let lastLobbyListSig="";
 async function pollLobby(){
   if(!$("scrLobby").classList.contains("on")||lobbyBusy)return;
   lobbyBusy=true;
@@ -2490,20 +2588,28 @@ async function pollLobby(){
     const players=res[0]||{};
     invitesCache=res[1]||{};
     const nowTs=now();
-    const act=Object.entries(players).filter(([id,p])=>id!==me&&p&&["lobby","menu","story","learn","result","invited","match"].includes(p.status)&&(nowTs-(p.lastSeen||0)<90000))
-      .sort((a,b)=>placeRank(a[1])-placeRank(b[1])||String(a[1].name||"").localeCompare(String(b[1].name||"")));
-    $("conn").textContent="🟢 Connecté / Bağlı • "+(act.length+1)+" actif / aktif";
+    const realAct=Object.entries(players).filter(([id,p])=>id!==me&&p&&["lobby","menu","story","learn","result","invited","match"].includes(p.status)&&(nowTs-(p.lastSeen||0)<90000));
+    const act=realAct.concat(activeBotPlayers())
+      .sort((a,b)=>placeRank(a[1])-placeRank(b[1])||((a[1].isBot?1:0)-(b[1].isBot?1:0))||String(a[1].name||"").localeCompare(String(b[1].name||"")));
+    $("conn").textContent="🟢 Connecté / Bağlı • "+(act.length+1)+" actif / aktif • "+act.filter(x=>x[1].isBot).length+" bot";
     lastPlayerWatchFetch=Date.now();checkNewPlayers(players);
+    const lobbySig=JSON.stringify([mode,myName,mySurname,myOrigin,myZodiac,myPhoto,progressSelfMeta(),
+      act.map(([id,p])=>[id,p.name,p.surname,p.origin,p.zodiac,p.status,p.mode,p.category,p.photo,p.cosmetics]),
+      Object.entries(invitesCache).filter(([iid,v])=>v&&v.to===me&&v.status==="pending"&&inviteFresh(v,nowTs)).map(([iid,v])=>[iid,v.from]),
+      Object.keys((typeof PROG!=="undefined"&&PROG.friends)||{})]);
+    if(lobbySig!==lastLobbyListSig){lastLobbyListSig=lobbySig;
     const selfRow='<div class="player"><div class="avatar myAvatar">'+avatarHtml(myPhoto,esc(((myName||"?")[0]+((mySurname||"")[0]||"")).toUpperCase()))+'</div><div><b>'+flag(myOrigin)+esc(fullName())+'</b>'+progressSelfMeta()+'<div class="muted">'+flag(myOrigin)+originLabel(myOrigin)+(zodiacInfo()?' • '+zodiacInfo().icon+' '+esc(zodiacName(zodiacInfo())):'')+' • Toi / Sen • '+esc(MODE_TITLES[mode]||mode)+'</div></div></div>';
     $("activeList").innerHTML=selfRow+(act.length?act.map(([id,p])=>{
       const inc=Object.entries(invitesCache).find(([iid,v])=>v&&v.from===id&&v.to===me&&v.status==="pending"&&inviteFresh(v,nowTs));
       const canInvite=["lobby","menu","story","learn","result"].includes(p.status);
       const btn=inc?'<button onclick="acceptInvite(decodeURIComponent('+jsArg(inc[0])+'))">✅ Accepter<br>Kabul Et</button>'
+        :p.isBot?'<button onclick="chooseBotDifficulty(decodeURIComponent('+jsArg(id)+'))">🤖 Botla Oyna<br>Jouer</button>'
         :canInvite?'<button onclick="chooseInviteDifficulty(decodeURIComponent('+jsArg(id)+'),decodeURIComponent('+jsArg(p.name+" "+(p.surname||""))+'),decodeURIComponent('+jsArg(p.origin||"")+'))">'+(p.status==="lobby"&&p.mode===mode?'📩 Envoyer une demande<br>İstek Gönder':'🤝 Inviter à ce jeu<br>Bu oyuna davet et')+'</button>'
         :'<span class="pill">Occupé / Meşgul</span>';
-      return '<div class="player"><div class="avatar'+(p.cosmetics&&p.cosmetics.frame?" frame-"+esc(p.cosmetics.frame):"")+'">'+avatarHtml(p.photo,esc(((p.name||"?")[0]+((p.surname||"")[0]||"")).toUpperCase()))+'</div><div><b>'+flag(p.origin)+esc(p.name+" "+(p.surname||""))+'</b>'+progressPlayerMeta(p)+'<div class="muted">'+flag(p.origin)+originLabel(p.origin)+(p.origin?' • ':'')+esc(playerPlace(p))+(p.zodiac&&zodiacInfo(p.zodiac)?' • '+zodiacInfo(p.zodiac).icon+' '+esc(zodiacName(zodiacInfo(p.zodiac))):'')+'</div></div>'+hubFriendBtn(id,(p.name+" "+(p.surname||"")).trim(),p.origin||"")+btn+'</div>';
+      return '<div class="player"><div class="avatar'+(p.cosmetics&&p.cosmetics.frame?" frame-"+esc(p.cosmetics.frame):"")+'">'+(p.isBot?botAvatarHtml(botById(id)):avatarHtml(p.photo,esc(((p.name||"?")[0]+((p.surname||"")[0]||"")).toUpperCase())))+'</div><div><b>'+flag(p.origin)+esc(p.name+" "+(p.surname||""))+(p.isBot?' <span class="botBadge">🤖 Bot</span>':'')+'</b>'+progressPlayerMeta(p)+'<div class="muted">'+flag(p.origin)+originLabel(p.origin)+(p.origin?' • ':'')+esc(playerPlace(p))+(p.zodiac&&zodiacInfo(p.zodiac)?' • '+zodiacInfo(p.zodiac).icon+' '+esc(zodiacName(zodiacInfo(p.zodiac))):'')+'</div></div>'+(p.isBot?"":hubFriendBtn(id,(p.name+" "+(p.surname||"")).trim(),p.origin||""))+btn+'</div>';
     }).join("")
       :'<p class="muted">Aucun autre joueur actif. Dès que la deuxième personne entre dans le jeu, elle apparaîtra ici, quel que soit son salon.<br>Başka aktif oyuncu yok. İkinci kişi oyuna girince hangi salonda olursa olsun burada görünür.</p>');
+    }
     renderLeaders(players);
     renderInvites();
   }catch(e){}
@@ -2511,7 +2617,7 @@ async function pollLobby(){
 }
 function rememberOpponent(){
   if(!match)return;
-  lastOpponent={type:match.type,oppId:match.oppId,oppName:match.oppName,oppOrigin:match.oppOrigin||"",mode:match.mode,category:match.category,difficulty:match.difficulty||difficulty,coopChapter:typeof match.coopChapter==="number"?match.coopChapter:coopChapter};
+  lastOpponent={type:match.type,oppId:match.oppId,oppName:match.oppName,oppOrigin:match.oppOrigin||"",botId:match.botProfileId||"",mode:match.mode,category:match.category,difficulty:match.difficulty||difficulty,coopChapter:typeof match.coopChapter==="number"?match.coopChapter:coopChapter};
 }
 function paintRematch(msg){
   const btn=$("rematchBtn"),box=$("rematchBox"),cancel=$("rematchCancelBtn"),m=$("rematchMsg");
@@ -2530,7 +2636,7 @@ function paintRematch(msg){
         :featureText("🔁 Bölümleri baştan oyna","🔁 Recommencer les chapitres");
   }
   else if(lastOpponent.type==="solo")btn.textContent=featureText("🔁 Tek kişi tekrar oyna","🔁 Rejouer en solo");
-  else if(lastOpponent.type==="bot")btn.textContent="🔁 Rejouer avec Parle / Parle ile tekrar oyna";
+  else if(lastOpponent.type==="bot")btn.textContent="🔁 Rejouer avec "+lastOpponent.oppName+" / "+lastOpponent.oppName+" ile tekrar oyna";
   else btn.textContent=waiting?"⏳ Revanche envoyée / Rövanş isteği gönderildi":"🔁 Demander une revanche / Rövanş isteği gönder";
   cancel.classList.toggle("hidden",!waiting);
   m.textContent=msg||(lastOpponent.mode==="yikim"
@@ -2552,7 +2658,7 @@ async function requestRematch(){
   }
   if(lastOpponent.type==="solo"||lastOpponent.type==="bot"){
     mode=lastOpponent.mode;category=lastOpponent.category;paintChips();paintCoopChapters();
-    pendingPlay={type:lastOpponent.type,source:"result"};
+    pendingPlay={type:lastOpponent.type,source:"result",botId:lastOpponent.botId||"",toName:lastOpponent.oppName};
     paintRematch(featureText("Zorluğu seç, oyun başlasın","Choisis la difficulté pour commencer"));
     paintDifficultyPanel();
     const panel=$("rematchDiffPanel");
@@ -2823,9 +2929,11 @@ function newMatchBase(type,g,isHost){
   introStartAt:g?g.introStartAt||0:0,introBothAt:0,introWriting:false,introTimers:[],
   coopLastScrew:null};
 }
-function startBot(){
+function startBot(profile){
   if(match||sentInvite||inviteSending||acceptingInvite||hostEntering)return;
-  enterModeSeq++;pendingPlay=null;clearInterval(lobbyPoll);hidePlayerSuggestion();curStatus="match";sendPresence();match=newMatchBase("bot",null,false);match.id="bot"+Date.now();activateChatForMatch(match);
+  enterModeSeq++;pendingPlay=null;clearInterval(lobbyPoll);hidePlayerSuggestion();curStatus="match";sendPresence();match=newMatchBase("bot",null,false);match.id="bot"+Date.now();
+  if(profile){match.oppId=profile.id;match.oppName=botFullName(profile);match.oppOrigin=profile.origin;match.botProfileId=profile.id;match.botSkill=profile.skill;match.oppEmoji=profile.emoji;}
+  activateChatForMatch(match);
   markSeenQuestions(match);
   beginMatchIntro();
 }
@@ -3196,7 +3304,7 @@ async function pickIntroEmoji(e){
   try{localStorage.setItem("pt_fav_avatar",e);}catch(err){}
   sfx("ready");paintIntro();
   if(match.type==="bot"){
-    const botChoices=INTRO_AVATARS.filter(x=>x!==e);match.oppEmoji=botChoices[Math.floor(Math.random()*botChoices.length)];
+    const botChoices=INTRO_AVATARS.filter(x=>x!==e);if(!(match.botProfileId&&INTRO_AVATARS.includes(match.oppEmoji)&&match.oppEmoji!==e))match.oppEmoji=botChoices[Math.floor(Math.random()*botChoices.length)];
     paintIntro();
     introLater(()=>scheduleIntroStart(now()+4250),500);
     return;
@@ -3295,7 +3403,8 @@ function startRound(){
   clearInterval(timerInt);timerInt=setInterval(tick,200);tick();
   if(match.type==="bot"){
     const range=match.difficulty==="kolay"?[5000,11000]:match.difficulty==="orta"?[3000,8000]:[1500,5000];
-    const delay=range[0]+Math.random()*(range[1]-range[0]);
+    const skill=typeof match.botSkill==="number"?match.botSkill:.65;
+    const delay=(range[0]+Math.random()*(range[1]-range[0]))*(1.18-skill*.55);
     const bm=match,br=match.round;
     const botAct=()=>{if(match!==bm||match.round!==br||match.type!=="bot"||match.revealed||match.oppChoice!==null)return;
       if(now()<match.botFrozenUntil){setTimeout(botAct,match.botFrozenUntil-now()+120);return;}
@@ -3303,7 +3412,7 @@ function startRound(){
       match.oppRisk=match.mode==="yikim"?0:diff<=-20?2:diff<0?(Math.random()<.6?1:2):diff>=20?0:[0,1,1,2][Math.floor(Math.random()*4)];
       match.oppShield=match.mode!=="yikim"&&match.oppRisk===2&&!match.botShieldUsed&&Math.random()<.7;
       if(match.oppShield)match.botShieldUsed=true;
-      const acc=match.difficulty==="kolay"?.45:match.difficulty==="orta"?.7:.9;
+      const baseAcc=match.difficulty==="kolay"?.45:match.difficulty==="orta"?.7:.9;const acc=Math.max(.25,Math.min(.97,baseAcc+((typeof match.botSkill==="number"?match.botSkill:.65)-.65)*.35));
       match.oppAnswerAt=now();
       if(Math.random()<acc)match.oppChoice=match.correct;
       else if(match.mode==="yikim"){
@@ -3313,7 +3422,7 @@ function startRound(){
       }
       else{const wrong=[0,1,2,3].filter(i=>i!==match.correct);match.oppChoice=wrong[Math.floor(Math.random()*3)];}
       if(match.mode==="cumle")match.oppText=match.oppChoice===match.correct?match.targetWord:targetFor(promptText(itemAt(match.opts[match.oppChoice]))).word;
-      $("gameStatus").textContent=match.mode==="yikim"?featureText("Parle cevap verdi","Parle a répondu"):"Parle a répondu / Parle cevap verdi";sfx("opp");
+      $("gameStatus").textContent=match.mode==="yikim"?featureText(match.oppName+" cevap verdi",match.oppName+" a répondu"):match.oppName+" a répondu / "+match.oppName+" cevap verdi";sfx("opp");
       checkReveal(false);
     };
     setTimeout(botAct,delay);
@@ -3321,7 +3430,7 @@ function startRound(){
       const r=match.round;
       const fm=match;
       setTimeout(()=>{if(match!==fm||match.type!=="bot"||match.round!==r||match.revealed||match.myChoice!==null||match.botFreezeUsed)return;
-        match.botFreezeUsed=true;applyFrozen("🤖 Parle");},1800+Math.random()*2200);
+        match.botFreezeUsed=true;applyFrozen("🤖 "+match.oppName);},1800+Math.random()*2200);
     }
   }
 }
@@ -4789,7 +4898,7 @@ function toggleChatEnabled(){setChatEnabled(!chatEnabled);}
 function activateGlobalChat(force){
   if(!force&&chatState&&chatState.type!=="global")return;
   if(chatState&&chatState.type==="global"){
-    paintChatAll();updateChatVisibility();
+    paintChatAll();updateChatVisibility();scheduleGlobalBotChat();
     if(chatEnabled&&!chatPollTimer)startChatPolling();
     return;
   }
@@ -4797,20 +4906,20 @@ function activateGlobalChat(force){
   let lastRead=+(lsGet("pt_chat_read_global")||0)||0;
   if(!lastRead){lastRead=now();lsSet("pt_chat_read_global",String(lastRead));}
   chatState={matchId:"global",oppId:"__global__",oppName:chatText("Parle Sohbet","Discussion Parle"),oppOrigin:"",oppEmoji:"🌍",oppPhoto:"",
-    type:"global",mode:"global",messages:[],knownIds:new Set(),unread:0,open:false,initialLoaded:false,
+    type:"global",mode:"global",messages:(typeof localBotChatMessages!=="undefined"?localBotChatMessages.slice():[]),knownIds:new Set(),unread:0,open:false,initialLoaded:false,
     activatedAt:now(),lastReadAt:lastRead,oppReadAt:0,oppTypingAt:0,botTyping:false,
     blocked:false,muted:lsGet("pt_chat_muted")==="1",pollBusy:false};
   const inp=$("chatInput");if(inp)inp.value="";
-  paintChatAll();updateChatVisibility();startChatPolling();
+  paintChatAll();updateChatVisibility();startChatPolling();scheduleGlobalBotChat();
 }
 function activateChatForMatch(m){
   if(!m||m.type==="solo"||!m.id){deactivateChat();return;}
   if(chatState&&chatState.matchId===m.id&&chatState.oppId===m.oppId){
     chatState.oppName=m.oppName||chatState.oppName;chatState.oppOrigin=m.oppOrigin||chatState.oppOrigin;
-    chatState.oppEmoji=m.oppEmoji||chatState.oppEmoji;paintChatAll();updateChatVisibility();if(chatState.type==="online"&&chatEnabled&&!chatPollTimer)startChatPolling();return;
+    chatState.oppEmoji=m.oppEmoji||chatState.oppEmoji;chatState.oppBotId=m.botProfileId||chatState.oppBotId||"";paintChatAll();updateChatVisibility();if(chatState.type==="online"&&chatEnabled&&!chatPollTimer)startChatPolling();return;
   }
   clearInterval(chatPollTimer);chatPollTimer=null;hideChatPreview();hideChatPanelOnly();
-  chatState={matchId:m.id,oppId:m.oppId,oppName:m.oppName||"Parle",oppOrigin:m.oppOrigin||"",oppEmoji:m.oppEmoji||"",oppPhoto:"",
+  chatState={matchId:m.id,oppId:m.oppId,oppName:m.oppName||"Parle",oppOrigin:m.oppOrigin||"",oppEmoji:m.oppEmoji||"",oppPhoto:"",oppBotId:m.botProfileId||"",
     type:m.type,mode:m.mode,messages:[],knownIds:new Set(),unread:0,open:false,initialLoaded:m.type!=="online",
     activatedAt:now(),lastReadAt:+(lsGet("pt_chat_read_"+m.id)||0)||0,oppReadAt:0,oppTypingAt:0,botTyping:false,
     blocked:isChatBlocked(m.oppId),muted:lsGet("pt_chat_muted")==="1",pollBusy:false};
@@ -4881,6 +4990,7 @@ async function fetchChatOpponentProfile(){
   }catch(e){}
 }
 function chatAvatarHtml(msg){
+  if(msg&&msg.botId&&botById(msg.botId))return botAvatarHtml(botById(msg.botId));
   if(msg&&chatState&&chatState.type==="global"){
     if(msg.origin==="fr")return "🇫🇷";
     if(msg.origin==="tr")return "🇹🇷";
@@ -4888,6 +4998,7 @@ function chatAvatarHtml(msg){
   }
   if(!chatState)return "💬";
   if(chatState.type==="global")return "🌍";
+  if(chatState.oppBotId&&botById(chatState.oppBotId))return botAvatarHtml(botById(chatState.oppBotId));
   if(validPhoto(chatState.oppPhoto))return '<img src="'+chatState.oppPhoto+'" alt="">';
   const emoji=(match&&match.id===chatState.matchId&&match.oppEmoji)||chatState.oppEmoji;
   if(emoji)return esc(emoji);
@@ -4898,7 +5009,7 @@ function paintChatHeader(){
   if(!chatState)return;
   const av=$("chatAvatar"),nm=$("chatHeadName"),st=$("chatHeadStatus");
   if(av)av.innerHTML=chatAvatarHtml();
-  if(nm)nm.textContent=chatState.type==="global"?chatText("🌍 Parle Sohbet","🌍 Discussion Parle"):flag(chatState.oppOrigin)+chatState.oppName;
+  if(nm)nm.textContent=chatState.type==="global"?chatText("🌍 Parle Sohbet","🌍 Discussion Parle"):flag(chatState.oppOrigin)+chatState.oppName+(chatState.oppBotId?" 🤖 Bot":"");
   if(st){
     const typing=chatState.botTyping||(!chatState.blocked&&now()-chatState.oppTypingAt<4200);
     st.classList.toggle("typing",typing);
@@ -4936,7 +5047,7 @@ function renderChatMessages(keepScroll){
   if(!msgs.length&&!chatState.botTyping){
     box.innerHTML='<div class="chatEmpty"><span class="chatEmptyIcon">💬</span><b>'+esc(chatText("Merhaba de!","Dis bonjour !"))+'</b><span>'+
       esc(chatState.type==="global"?chatText("Herkese merhaba de! Hazır cümleler iki dilde görünür.","Dis bonjour à tout le monde ! Les phrases rapides s'affichent dans les deux langues.")
-        :chatState.type==="bot"?chatText("Parle sana cevap verir. Hazır cümleler iki dilde görünür.","Parle te répond. Les phrases rapides s'affichent dans les deux langues.")
+        :chatState.type==="bot"?chatText((chatState.oppName||"Parle")+" sana cevap verir. Hazır cümleler iki dilde görünür.",(chatState.oppName||"Parle")+" te répond. Les phrases rapides s'affichent dans les deux langues.")
         :chatText("Hazır cümleye dokun ya da kendi mesajını yaz. Karşı taraf hazır cümleyi kendi dilinde görür.","Touche une phrase rapide ou écris ton message. L'autre joueur voit la phrase dans sa langue."))+"</span></div>";
   }else{
     let prev=null;
@@ -5034,6 +5145,9 @@ async function deliverChatMessage(msg){
     const server={from:msg.from,name:msg.name,origin:msg.origin,kind:msg.kind,text:msg.text||"",altText:msg.altText||"",lang:msg.lang||"",phraseId:msg.phraseId||"",at:msg.at};
     await fb("chats/"+st.matchId+"/messages/"+msg.id,"PUT",server);
     msg.status="sent";
+    if(st.type==="global"&&(msg.phraseId==="hello"||msg.phraseId==="luck"||/merhaba|bonjour|selam|salut/.test(normalizeChat(msg.text||"")))){
+      setTimeout(()=>{if(chatState===st&&chatState.type==="global"){const bots=activeBotPlayers();if(bots.length)addLocalBotChat(botById(bots[Math.floor(Math.random()*bots.length)][0]),msg.phraseId==="luck"?"luck":"hello");}},1100+Math.random()*900);
+    }
   }catch(e){msg.status="failed";showChatNotice(chatText("Mesaj gitmedi. Balondaki düğmeyle tekrar gönder.","Message non envoyé. Utilise le bouton dans la bulle pour renvoyer."));}
   if(chatState===st)renderChatMessages(true);
 }
@@ -5090,9 +5204,10 @@ async function pollChat(){
       .sort((a,b)=>(a.at-b.at)||String(a.id).localeCompare(String(b.id))).slice(-80);
     const serverIds=new Set(server.map(m=>m.id));
     const pending=st.messages.filter(m=>m.from===me&&(m.status==="sending"||m.status==="failed")&&!serverIds.has(m.id));
+    const localBots=st.type==="global"?(typeof localBotChatMessages!=="undefined"?localBotChatMessages:[]).filter(m=>!serverIds.has(m.id)):[];
     const fresh=server.filter(m=>m.from!==me&&!st.knownIds.has(m.id));
     server.forEach(m=>st.knownIds.add(m.id));
-    st.messages=server.concat(pending).sort((a,b)=>(a.at-b.at)||String(a.id).localeCompare(String(b.id))).slice(-90);
+    st.messages=server.concat(pending,localBots).sort((a,b)=>(a.at-b.at)||String(a.id).localeCompare(String(b.id))).slice(-90);
     if(st.type==="online"){
       st.oppReadAt=+(data.read&&data.read[st.oppId])||0;
       const tv=data.typing&&data.typing[st.oppId];
@@ -5133,6 +5248,32 @@ function showChatPreview(msg){
   clearTimeout(chatPreviewTimer);chatPreviewTimer=setTimeout(hideChatPreview,4200);
 }
 function hideChatPreview(){clearTimeout(chatPreviewTimer);const b=$("chatPreview");if(b)b.classList.add("hidden");}
+
+let localBotChatMessages=[],botGlobalTimer=null,botGlobalCount=0;
+function addLocalBotChat(bot,phraseId){
+ if(!bot||!chatEnabled||!chatState||chatState.type!=="global")return;
+ const phrase=chatPhrase(phraseId)||chatPhrase("hello");
+ const msg={id:"botchat"+Date.now()+"-"+Math.random().toString(36).slice(2,7),from:bot.id,botId:bot.id,
+  name:botFullName(bot)+" 🤖 Bot",origin:bot.origin,kind:"quick",phraseId:phrase.id,
+  text:bot.origin==="fr"?phrase.fr:phrase.tr,altText:bot.origin==="fr"?phrase.tr:phrase.fr,
+  lang:bot.origin,at:now(),status:"sent",localBot:true};
+ localBotChatMessages.push(msg);localBotChatMessages=localBotChatMessages.slice(-30);
+ chatState.messages.push(msg);chatState.knownIds.add(msg.id);
+ if(chatState.open){chatState.lastReadAt=now();lsSet("pt_chat_read_global",String(chatState.lastReadAt));}
+ else{chatState.unread++;showChatPreview(msg);if(!chatState.muted){sfx("chatRecv");try{if(navigator.vibrate)navigator.vibrate(55);}catch(e){}}}
+ paintChatBadge();paintChatHeader();renderChatMessages(false);
+}
+function scheduleGlobalBotChat(){
+ if(botGlobalTimer)return;
+ botGlobalTimer=setTimeout(()=>{
+  botGlobalTimer=null;
+  if(chatEnabled&&chatState&&chatState.type==="global"&&myName&&!document.hidden){
+   const bots=activeBotPlayers();
+   if(bots.length){addLocalBotChat(botById(bots[botGlobalCount%bots.length][0]),["hello","luck","great","wellplayed"][botGlobalCount%4]);botGlobalCount++;}
+  }
+  scheduleGlobalBotChat();
+ },botGlobalCount?150000+Math.random()*90000:45000);
+}
 function scheduleBotReply(sent){
   const st=chatState;if(!st||st.type!=="bot")return;
   st.botTyping=true;paintChatHeader();renderChatMessages(false);
@@ -5140,7 +5281,7 @@ function scheduleBotReply(sent){
   setTimeout(()=>{
     if(chatState!==st)return;
     st.botTyping=false;
-    const msg=Object.assign({id:makeChatId(),from:st.oppId,name:"Parle",origin:"fr",at:now(),status:"sent"},reply);
+    const msg=Object.assign({id:makeChatId(),from:st.oppId,botId:st.oppBotId||"",name:(st.oppName||"Parle")+(st.oppBotId?" 🤖 Bot":""),origin:st.oppOrigin||"fr",at:now(),status:"sent"},reply);
     st.messages.push(msg);st.knownIds.add(msg.id);
     if(st.open||!chatEnabled){st.lastReadAt=now();lsSet("pt_chat_read_"+st.matchId,String(st.lastReadAt));}
     else{st.unread++;showChatPreview(msg);if(!st.muted){sfx("chatRecv");try{if(navigator.vibrate)navigator.vibrate(55);}catch(e){}}}
@@ -5151,13 +5292,14 @@ function botChatReply(sent){
   const quick={hello:"hello",luck:"luck",wellplayed:"thanks",congrats:"thanks",rematch:"yes",where:"",learnfr:"great",learntr:"great",
     slow:"yes",repeat:"yes",funny:"funny",great:"thanks",thanks:"welcome",sorry:"welcome",wait:"yes",yes:"great",no:"welcome",welcome:"thanks",bye:"bye"};
   if(sent.kind==="quick"&&quick[sent.phraseId]){const p=chatPhrase(quick[sent.phraseId]);return{kind:"quick",phraseId:p.id,text:p.fr,altText:p.tr,lang:"fr"};}
+  const botName=(chatState&&chatState.oppName)||"Parle";
   const n=normalizeChat(sent.text);
   const has=(...words)=>words.some(w=>n.includes(w));
   let tr="",fr="";
-  if(sent.phraseId==="where"||has("nereli","d ou viens","tu viens d ou")){tr="Ben Parle! Fransızca ile Türkçe arasında yaşıyorum. 🇫🇷🇹🇷";fr="Je suis Parle ! Je vis entre le français et le turc. 🇫🇷🇹🇷";}
+  if(sent.phraseId==="where"||has("nereli","d ou viens","tu viens d ou")){tr=botName==="Parle"?"Ben Parle! Fransızca ile Türkçe arasında yaşıyorum. 🇫🇷🇹🇷":"Ben "+botName+", oyunun bot oyuncularındanım 🤖 Fransızca ve Türkçe çalışıyorum.";fr=botName==="Parle"?"Je suis Parle ! Je vis entre le français et le turc. 🇫🇷🇹🇷":"Je suis "+botName+", une joueuse bot du jeu 🤖 J'apprends le français et le turc.";}
   else if(has("merhaba","bonjour","selam","salut")){tr="Merhaba! Oyuna hazır mısın? 🎮";fr="Bonjour ! Tu es prêt pour la partie ? 🎮";}
   else if(has("nasilsin","comment ca va","ca va")){tr="Çok iyiyim, kelimelerle doluyum! Sen nasılsın?";fr="Je vais très bien, je suis plein de mots ! Et toi ?";}
-  else if(has("adin ne","ton nom","comment tu t appelles")){tr="Adım Parle. İki dili birbirine bağlıyorum.";fr="Je m'appelle Parle. Je relie les deux langues.";}
+  else if(has("adin ne","ton nom","comment tu t appelles")){tr="Adım "+botName+". İki dili birbirine bağlıyorum.";fr="Je m'appelle "+botName+". Je relie les deux langues.";}
   else if(has("tesekkur","merci")){tr="Rica ederim! Bir kelime daha öğrenelim mi?";fr="Avec plaisir ! On apprend encore un mot ?";}
   else if(has("rovans","revanche","bir daha","rejouer")){tr="Tabii! Sonuç ekranından rövanş isteyebilirsin. 🔁";fr="Bien sûr ! Tu peux demander une revanche depuis l'écran du résultat. 🔁";}
   else if(has("fransizca","francais")){tr="Fransızca için her gün birkaç kelime harika bir başlangıç.";fr="Quelques mots chaque jour, c'est un excellent début en français.";}
@@ -5319,7 +5461,7 @@ function defaultProg(){return{
 };}
 function loadProg(){
  const base=defaultProg();let saved=null;
- try{saved=JSON.parse(localStorage.getItem("pt_progress_v71")||localStorage.getItem("pt_progress_v70")||localStorage.getItem("pt_progress_v69")||"null");}catch(e){}
+ try{saved=JSON.parse(localStorage.getItem("pt_progress_v73")||localStorage.getItem("pt_progress_v72")||localStorage.getItem("pt_progress_v71")||localStorage.getItem("pt_progress_v70")||localStorage.getItem("pt_progress_v69")||"null");}catch(e){}
  if(!saved||typeof saved!=="object")return base;
  base.xp=Math.max(0,+saved.xp||0);base.coins=Math.max(0,+saved.coins||0);
  ["notebook","friends","recent"].forEach(k=>{if(saved[k]&&typeof saved[k]==="object")base[k]=saved[k];});
@@ -5342,7 +5484,7 @@ function loadProg(){
 }
 let PROG=loadProg();
 let hubTab="overview",hubReturn="scrMode",notebookFilter="all",hubPlayersCache=null,hubPlayersAt=0,pendingChallenge=null,pronState=null,pronRecognition=null;
-function saveProg(){try{const txt=JSON.stringify(PROG);localStorage.setItem("pt_progress_v71",txt);localStorage.setItem("pt_progress_v70",txt);localStorage.setItem("pt_progress_v69",txt);}catch(e){}paintProgressDash();}
+function saveProg(){try{const txt=JSON.stringify(PROG);localStorage.setItem("pt_progress_v73",txt);localStorage.setItem("pt_progress_v72",txt);localStorage.setItem("pt_progress_v71",txt);localStorage.setItem("pt_progress_v70",txt);localStorage.setItem("pt_progress_v69",txt);}catch(e){}paintProgressDash();}
 function ensureDailyWeek(){
  const today=dateKey(),wk=weekKey();let changed=false;
  if(PROG.daily.date!==today){PROG.daily={date:today,quests:{play:0,correct:0,listen:0,pron:0,win:0},claimed:{},chestClaimed:false,wordSeen:false};changed=true;}
@@ -5588,17 +5730,19 @@ function hubFriendsHTML(){
  }).join("");
  const recentRows=Object.entries(PROG.recent).sort((a,b)=>(b[1].last||0)-(a[1].last||0)).slice(0,12).map(([id,r])=>{
    const p=players[id],online=playerIsOnline(p);
-   return'<div class="friendRow"><div class="avatar">'+avatarHtml(p&&p.photo,esc((r.name[0]||"?").toUpperCase()))+'</div><div><b>'+flag(r.origin)+esc(r.name)+'</b>'
+   return'<div class="friendRow"><div class="avatar">'+(botById(id)?botAvatarHtml(botById(id)):avatarHtml(p&&p.photo,esc((r.name[0]||"?").toUpperCase())))+'</div><div><b>'+flag(r.origin)+esc(r.name)+(botById(id)?' <span class="botBadge">🤖 Bot</span>':'')+'</b>'
    +'<div class="wordSub">'+r.played+" "+ptText("maç","matchs")+" • "+ptText("Sen ","Toi ")+r.wins+"-"+r.losses+(r.draws?" • "+r.draws+" 🤝":"")+(online?" • 🟢":"")+'</div></div>'
-   +hubFriendBtn(id,r.name,r.origin)
-   +(online&&id!=="bot-parle"?'<button class="miniBtn btnGold" onclick="hubInvite(decodeURIComponent('+jsArg(id)+'),decodeURIComponent('+jsArg(r.name)+'),decodeURIComponent('+jsArg(r.origin||"")+'))">📩</button>':"")+'</div>';
+    +(botById(id)?"":hubFriendBtn(id,r.name,r.origin))
+   +(botById(id)?'<button class="miniBtn btnGold" onclick="hubBotInvite(decodeURIComponent('+jsArg(id)+'))">🤖</button>':online&&id!=="bot-parle"?'<button class="miniBtn btnGold" onclick="hubInvite(decodeURIComponent('+jsArg(id)+'),decodeURIComponent('+jsArg(r.name)+'),decodeURIComponent('+jsArg(r.origin||"")+'))">📩</button>':"")+'</div>';
  }).join("");
- const activeRows=Object.entries(players).filter(([id,p])=>id!==me&&playerIsOnline(p)).slice(0,20).map(([id,p])=>{
+ const activeRows=Object.entries(players).filter(([id,p])=>id!==me&&playerIsOnline(p)).concat(activeBotPlayers())
+  .sort((a,b)=>placeRank(a[1])-placeRank(b[1])||((a[1].isBot?1:0)-(b[1].isBot?1:0))).slice(0,40).map(([id,p])=>{
    const name=playerDisplayName(p);
-   return'<div class="friendRow"><div class="avatar">'+avatarHtml(p.photo,esc((name[0]||"?").toUpperCase()))+'</div><div><b>'+flag(p.origin)+esc(name)+'</b>'
-   +progressPlayerMeta(p)+'<div class="wordSub">🟢 '+esc(playerPlace(p))+'</div></div>'
-   +hubFriendBtn(id,name,p.origin)
-   +'<button class="miniBtn btnGold" onclick="hubInvite(decodeURIComponent('+jsArg(id)+'),decodeURIComponent('+jsArg(name)+'),decodeURIComponent('+jsArg(p.origin||"")+'))">📩</button></div>';
+   return'<div class="friendRow"><div class="avatar">'+(p.isBot?botAvatarHtml(botById(id)):avatarHtml(p.photo,esc((name[0]||"?").toUpperCase())))+'</div><div><b>'+flag(p.origin)+esc(name)+(p.isBot?' <span class="botBadge">🤖 Bot</span>':'')+'</b>'
+   +progressPlayerMeta(p)+'<div class="wordSub">🟢 '+esc(playerPlace(p))+(p.zodiac&&zodiacInfo(p.zodiac)?' • '+zodiacInfo(p.zodiac).icon+' '+esc(zodiacName(zodiacInfo(p.zodiac))):'')+'</div></div>'
+   +(p.isBot?"":hubFriendBtn(id,name,p.origin))
+   +(p.isBot?'<button class="miniBtn btnGold" onclick="hubBotInvite(decodeURIComponent('+jsArg(id)+'))">🤖</button>'
+     :'<button class="miniBtn btnGold" onclick="hubInvite(decodeURIComponent('+jsArg(id)+'),decodeURIComponent('+jsArg(name)+'),decodeURIComponent('+jsArg(p.origin||"")+'))">📩</button>')+'</div>';
  }).join("");
  return'<div class="card hubCard"><h2>💚 '+ptText("Arkadaşlarım","Mes amis")+'</h2>'
  +(friendRows||'<p class="muted">'+ptText("Henüz arkadaş eklemedin. Aktif oyunculardan ➕ ile ekle, sonra tek dokunuşla davet et.","Aucun ami pour le moment. Ajoute un joueur actif avec ➕, puis invite-le en un toucher.")+'</p>')+'</div>'
@@ -5619,6 +5763,11 @@ async function hubInvite(id,name,origin){
  if(match||sentInvite)return;
  await enterMode(mode||"dart");
  chooseInviteDifficulty(id,name,origin||"","lobby");
+}
+async function hubBotInvite(botId){
+ if(match||sentInvite)return;
+ await enterMode(mode||"dart");
+ chooseBotDifficulty(botId);
 }
 function leagueGroupRows(){
  const players=hubPlayersCache||{},wk=weekKey();
