@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <style>
   *{box-sizing:border-box}
-  html,body{margin:0;padding:0;width:100%;min-height:100%;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2b174d;background:linear-gradient(160deg,#fff7fb 0%,#f1eaff 55%,#ffe3f1 100%)}
+  html,body{margin:0;padding:0;width:100%;min-height:100%;overflow-x:hidden;overscroll-behavior:none;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2b174d;background:linear-gradient(160deg,#fff7fb 0%,#f1eaff 55%,#ffe3f1 100%)}
   #parleFrame,#catFrame{position:fixed;inset:0;width:100%;height:100dvh;border:0;background:#fff;display:none;z-index:1}
   .screen{min-height:100dvh;display:flex;align-items:flex-start;justify-content:center;padding:22px 16px calc(28px + env(safe-area-inset-bottom))}
   .hidden{display:none!important}
@@ -325,6 +325,57 @@ catFrame.addEventListener("load",()=>{
       const avatar=doc.querySelector(".topbar .avatar");
       if(avatar){avatar.innerHTML="";const img=doc.createElement("img");img.src=profile.photo;img.alt="";img.style.cssText="width:100%;height:100%;object-fit:cover;border-radius:50%";avatar.appendChild(img);}
     }
+    const fsStyle=doc.createElement("style");
+    fsStyle.textContent=`
+      body.parle-playing{overflow:hidden!important;height:100dvh;overscroll-behavior:none}
+      body.parle-playing .app{max-width:none;width:100%;height:100dvh;box-sizing:border-box;padding:8px 10px calc(8px + env(safe-area-inset-bottom));overflow:hidden}
+      body.parle-playing .backToParle,body.parle-playing .topbar,body.parle-playing .bottomnav,body.parle-playing .gameHint,body.parle-playing #evoStrip{display:none!important}
+      body.parle-playing main{height:100%}
+      body.parle-playing #view-game{height:100%}
+      body.parle-playing #view-game.active{display:flex;flex-direction:column}
+      body.parle-playing .gameTop{margin-top:0}
+      body.parle-playing .scoreBox{padding:6px 9px;min-width:0}
+      body.parle-playing .scoreBox small{font-size:10px}
+      body.parle-playing .scoreBox b{font-size:20px;white-space:nowrap}
+      body.parle-playing .objective{margin-top:8px;padding:8px 11px}
+      body.parle-playing .objectiveTop{font-size:13px}
+      body.parle-playing.parle-duel .objective{display:none!important}
+      body.parle-playing .duelPanel{margin-top:8px;padding:7px 11px}
+      body.parle-playing .duelBar{height:8px;margin-top:6px}
+      body.parle-playing .duelMeta{margin-top:5px;font-size:11px}
+      body.parle-playing .duelScore{font-size:21px;line-height:1.05}
+      body.parle-playing .bossBanner{margin-top:8px;padding:8px 11px;font-size:13px}
+      body.parle-playing .canvasWrap{width:min(calc(100% + 20px),calc((100dvh - 238px)*.65625));min-width:0;margin-top:8px;margin-bottom:11px;margin-left:0;margin-right:0;left:50%;transform:translateX(-50%)}
+      body.parle-playing.parle-duel .canvasWrap{width:min(100%,calc((100dvh - 272px)*.65625))}
+      body.parle-playing.parle-boss .canvasWrap{width:min(100%,calc((100dvh - 298px)*.65625))}
+      body.parle-playing .powerBar{gap:9px;margin-top:auto;padding:7px;background:rgba(255,255,255,.55);border-radius:20px}
+      body.parle-playing .powerBtn{min-height:62px;padding:8px 1px;font-size:10px;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;touch-action:manipulation}
+      body.parle-playing .powerBtn span{font-size:24px}
+      body.parle-playing .toast{bottom:auto;top:74px;max-width:92%;pointer-events:none;font-size:14px;padding:10px 14px}
+      body.parle-playing canvas{touch-action:none}
+    `;
+    doc.head.appendChild(fsStyle);
+    const gameView=doc.getElementById("view-game");
+    const syncPlaying=()=>{
+      try{
+        const playing=!!gameView&&gameView.classList.contains("active");
+        let duel=false;
+        try{duel=!!win.eval('!!(typeof G!=="undefined"&&G&&G.mode==="duel")')}catch(e){}
+        const boss=doc.getElementById("bossBanner");
+        const bossOn=!!boss&&boss.textContent.trim().length>0&&boss.offsetParent!==null;
+        doc.body.classList.toggle("parle-playing",playing);
+        doc.body.classList.toggle("parle-duel",playing&&duel);
+        doc.body.classList.toggle("parle-boss",playing&&bossOn);
+        $("menuFloating").style.display=playing?"none":"";
+        if(playing)win.scrollTo(0,0);
+      }catch(e){}
+    };
+    if(gameView&&win)new win.MutationObserver(syncPlaying).observe(gameView,{attributes:true,attributeFilter:["class","style"]});
+    if(win)win.setInterval(syncPlaying,600);
+    doc.addEventListener("touchmove",e=>{
+      if(doc.body.classList.contains("parle-playing")&&!(e.target.closest&&e.target.closest(".modalOverlay")))e.preventDefault();
+    },{passive:false});
+    syncPlaying();
     const modalBox=doc.getElementById("modalBox");
     if(modalBox&&win){
       new win.MutationObserver(()=>{
