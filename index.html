@@ -62,7 +62,7 @@
   #languageLoading .box{font-weight:1000;font-size:24px;color:#4b2a85;line-height:1.5}
   #languageLoading .spin{font-size:54px;display:block;animation:parleSpin 1.2s linear infinite}
   @keyframes parleSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
-  #menuFloating{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;display:none;border:0;border-radius:999px;padding:12px 16px;font:inherit;font-weight:1000;color:#fff;background:rgba(43,23,77,.90);box-shadow:0 14px 34px rgba(43,23,77,.35);cursor:pointer;backdrop-filter:blur(10px)}
+  #menuFloating{position:fixed;left:10px;bottom:calc(98px + env(safe-area-inset-bottom));z-index:9999;display:none;border:0;border-radius:999px;padding:9px 12px;font-size:14px;font:inherit;font-weight:1000;color:#fff;background:rgba(43,23,77,.90);box-shadow:0 14px 34px rgba(43,23,77,.35);cursor:pointer;backdrop-filter:blur(10px)}
   #menuFloating.show{display:block}
   @media(max-width:430px){h1{font-size:34px}.card{padding:22px 18px;border-radius:26px}.menuBtn{padding:18px}.menuBtn b{font-size:22px}.signGrid{grid-template-columns:repeat(3,1fr)}}
 </style>
@@ -317,7 +317,26 @@ function openCat(){
 catFrame.addEventListener("load",()=>{
   try{
     const doc=catFrame.contentDocument;if(!doc)return;
+    const win=catFrame.contentWindow;
     doc.querySelectorAll('a[href="index.html"],a.backToParle').forEach(a=>a.addEventListener("click",e=>{e.preventDefault();showMenu();}));
+    const duelCard=doc.getElementById("duelHomeCard"),alerts=doc.getElementById("homeAlerts");
+    if(duelCard&&alerts)alerts.before(duelCard);
+    if(profile.photo){
+      const avatar=doc.querySelector(".topbar .avatar");
+      if(avatar){avatar.innerHTML="";const img=doc.createElement("img");img.src=profile.photo;img.alt="";img.style.cssText="width:100%;height:100%;object-fit:cover;border-radius:50%";avatar.appendChild(img);}
+    }
+    const modalBox=doc.getElementById("modalBox");
+    if(modalBox&&win){
+      new win.MutationObserver(()=>{
+        try{
+          const title=(doc.querySelector("#modalBox h2")||{}).textContent||"";
+          if(!/Yeni Kedi|Seviye \d|Kelime Bonusu/.test(title))return;
+          if(win.eval('!!(typeof G!=="undefined"&&G&&G.mode==="duel"&&!G.ended)')){
+            setTimeout(()=>{try{win.eval("closeModal()")}catch(e){}},450);
+          }
+        }catch(e){}
+      }).observe(modalBox,{childList:true,subtree:true});
+    }
   }catch(e){}
 });
 function openLanguage(){
@@ -715,7 +734,25 @@ function setupFrame(){
 }
 frame.addEventListener("load",()=>{
   injected=false;
-  try{const win=frame.contentWindow;if(win&&(location.search.includes("meydan=")||location.hash)){try{win.history.replaceState(null,"",location.pathname+location.search+location.hash);}catch(e){}if(location.search.includes("meydan=")||location.hash.includes("meydan=")){if(typeof win.parseIncomingChallenge==="function")win.parseIncomingChallenge();}else if(typeof win.checkAdminLink==="function")win.checkAdminLink();}}catch(e){}
+  try{
+    const win=frame.contentWindow;
+    if(win){
+      const params=new URLSearchParams(location.search);
+      let raw=params.get("meydan")||"";
+      if(!raw&&location.hash.includes("meydan="))raw=decodeURIComponent(location.hash.split("meydan=")[1].split("&")[0]);
+      if(raw){
+        win.__parleMeydanRaw=raw;
+        if(raw.length<40&&typeof win.loadChallengeById==="function"){
+          win.loadChallengeById(raw).then(c=>{try{win.__parleMeydanChallenge=c;win.eval("pendingChallenge=window.__parleMeydanChallenge;paintChallengeBox();");}catch(e){}}).catch(()=>{});
+        }else{
+          try{win.eval("pendingChallenge=normalizeChallenge(decodeChallenge(window.__parleMeydanRaw));paintChallengeBox();");}catch(e){}
+        }
+      }else if(location.hash){
+        win.__parleHash=location.hash;
+        try{win.eval('if(window.__parleHash==="#"+ADMIN_CODE){localStorage.setItem("pt_admin","1");setTimeout(()=>{showNotifyToast("🔔 Admin cihazı işaretlendi","Bu cihazdan girince telefonuna kendi giriş bildirimin gelmeyecek.");requestAdminNotificationPermission();},350);}');}catch(e){}
+      }
+    }
+  }catch(e){}
   if(frame.style.display==="block")setTimeout(setupFrame,80);
 });
 
