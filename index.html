@@ -271,6 +271,9 @@ $("profileOk").addEventListener("click",()=>{
     return;
   }
   error.classList.remove("show");
+  const linkParams=new URLSearchParams(location.search);
+  if(linkParams.get("challenge")){openCat();return;}
+  if(linkParams.get("meydan")||location.hash.includes("meydan=")){openLanguage();return;}
   showMenu();
 });
 $("btnEditProfile").addEventListener("click",()=>showScreen("profile"));
@@ -599,7 +602,8 @@ function languageEntered(doc,win){
   const formVisible=fields.first&&isVisible(win,fields.first);
   if(formVisible)return false;
   const text=doc.body?doc.body.innerText||"":"";
-  return /Macera Merkezi|Kitaplık|Hikayeler|En çok kazananlar/.test(text);
+  const greeted=profile.firstName&&text.includes(profile.firstName)&&/Merhaba|Bonjour/.test(text);
+  return greeted||/Macera Merkezi|Kitaplık|Hikayeler|En çok kazananlar|Centre d.aventure|Biblioth/.test(text);
 }
 function blockAutoHoroscope(doc,win){
   const phrase=/Günlük burç yorumu|Horoscope du jour/i;
